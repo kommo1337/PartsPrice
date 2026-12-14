@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "schema": 5,
+  "tables": 26,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "exports": [
+    {
+      "version_id": "3A29FD66E0DA4E169365D224E00FA3D7",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\mvp\\exports\\client-v1.pdf",
+      "sha256": "2A8144B3B0F9720B5A7885C0275E0C20020DF3C8F61CF52840DA7D4C895D1AC1",
+      "size_bytes": 55931
+    },
+    {
+      "version_id": "3A29FD66E0DA4E169365D224E00FA3D7",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\mvp\\exports\\client-v1.txt",
+      "sha256": "C01014123539B25099693B55545DF58EC3B85846BF3DCB5E47F5676803C32115",
+      "size_bytes": 2341
+    },
+    {
+      "version_id": "EA8B396EF03F446D9338BFE61B9E468B",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\mvp\\exports\\client-v2.pdf",
+      "sha256": "638E1210CFD994B352D38C53876CFC00534BA11B9C1D4E0CD50E4F6BFC0E8E07",
+      "size_bytes": 55931
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\mvp\\exports\\client-v1.pdf",
+      "pages": 1,
+      "sha256": "2A8144B3B0F9720B5A7885C0275E0C20020DF3C8F61CF52840DA7D4C895D1AC1",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    },
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\mvp\\exports\\client-v2.pdf",
+      "pages": 1,
+      "sha256": "638E1210CFD994B352D38C53876CFC00534BA11B9C1D4E0CD50E4F6BFC0E8E07",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    },
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\mvp\\exports\\layout-long.pdf",
+      "pages": 13,
+      "sha256": "EE88D56B441DDAD3541D59A872FBA0CC6F07ED08322C30D9742A46B1423AD3E4",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    }
+  ],
+  "text_collisions": [],
+  "history_query_plans": {
+    "date": [
+      "SEARCH p USING COVERING INDEX proposal_history_date_id (created_utc>? AND created_utc<?)"
+    ],
+    "client": [
+      "SEARCH p USING COVERING INDEX proposal_history_client_id (client_name=?)"
+    ],
+    "state": [
+      "SEARCH p USING COVERING INDEX proposal_history_state_id (state=?)"
+    ],
+    "number": [
+      "CO-ROUTINE nf",
+      "SEARCH g USING COVERING INDEX proposal_history_number (normalized=?)",
+      "SEARCH p2 USING INDEX proposal_history_active_version (active_version_id=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN nf",
+      "SEARCH p USING COVERING INDEX sqlite_autoindex_proposals_1 (id=?)"
+    ],
+    "supplier": [
+      "CO-ROUTINE sf",
+      "SEARCH l USING COVERING INDEX proposal_history_supplier (supplier=?)",
+      "SEARCH g USING INDEX sqlite_autoindex_proposal_groups_1 (id=?)",
+      "SEARCH v2 USING INDEX sqlite_autoindex_proposal_versions_1 (id=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN sf",
+      "SEARCH p USING COVERING INDEX sqlite_autoindex_proposals_1 (id=?)"
+    ]
+  },
+  "contact_sheet": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\client-export\\renders\\contact.png",
+  "backup_count": 5,
+  "plaintext_markers_absent": true,
+  "contacts_cleared": true,
+  "second_windows_pc": "NOT_RUN",
+  "second_user": "NOT_RUN",
+  "benchmark": "NOT_RUN"
+}

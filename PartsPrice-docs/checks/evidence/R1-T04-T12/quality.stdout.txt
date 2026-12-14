@@ -1,0 +1,11 @@
+"vswhere.exe" �� ���� ����७��� ��� ���譥�
+��������, �ᯮ��塞�� �ணࠬ��� ��� ������ 䠩���.
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+   Compiling partsprice v0.0.0 (C:\PartsPrice)
+    Checking libsqlite3-sys v0.41.0
+    Checking rusqlite v0.44.0
+    Finished `release` profile [optimized] target(s) in 6.04s
+Rust formatting and Clippy: PASS

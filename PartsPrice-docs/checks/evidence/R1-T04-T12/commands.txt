@@ -1,0 +1,16 @@
+Working directory: C:\PartsPrice
+
+python scripts/verify-r1-commercial.py --exe artifacts/r1-t04-t07/PartsPrice.exe --reference PartsPrice-docs/sklad.db --v1-database artifacts/r1-t03/migration-v1-final/v1-upgrade/backups/pre-migration-v1-1797195532780-8928-1.db --v2-database artifacts/r1-t03/migration-v2-final/v2-upgrade/backups/pre-migration-v2-1797195534382-4648-1.db --v3-database artifacts/r1-t03/migration-v2-final/v2-upgrade/partsprice.db --previous-exe artifacts/r1-t04-t07/PartsPrice.exe --pdf-tools artifacts/pdf-tools --baseline-only --expected-schema 4 --output PartsPrice-docs/checks/evidence/R1-T04-T12/final-r1-t04-t07
+
+python scripts/verify-r1-commercial.py --exe artifacts/r1-t08-t12/PartsPrice.exe --reference PartsPrice-docs/sklad.db --v1-database artifacts/r1-t03/migration-v1-final/v1-upgrade/backups/pre-migration-v1-1797195532780-8928-1.db --v2-database artifacts/r1-t03/migration-v2-final/v2-upgrade/backups/pre-migration-v2-1797195534382-4648-1.db --v3-database artifacts/r1-t03/migration-v2-final/v2-upgrade/partsprice.db --previous-exe artifacts/r1-t04-t07/PartsPrice.exe --pdf-tools artifacts/pdf-tools --output PartsPrice-docs/checks/evidence/R1-T04-T12/final-r1-t08-t12
+
+python scripts/verify-ui-smoke.py --exe artifacts/r1-t04-t07/PartsPrice.exe --fixture R1-T04=PartsPrice-docs/checks/evidence/R1-T04-T07/ui-r1-t04 --fixture R1-T05= --fixture R1-T06= --fixture R1-T07=PartsPrice-docs/checks/evidence/R1-T04-T07/ui-r1-t07 --output PartsPrice-docs/checks/evidence/R1-T04-T12/ui-smoke-r1-t04-t07-final
+
+python scripts/verify-ui-smoke.py --exe artifacts/r1-t08-t12/PartsPrice.exe --fixture R1-T08=PartsPrice-docs/checks/evidence/R1-T08-T12/ui-fixtures/ui-r1-t08 --fixture R1-T09= --fixture R1-T10=PartsPrice-docs/checks/evidence/R1-T08-T12/ui-fixtures/ui-r1-t10 --fixture R1-T11=PartsPrice-docs/checks/evidence/R1-T08-T12/ui-fixtures/ui-r1-t11 --fixture R1-T12=PartsPrice-docs/checks/evidence/R1-T08-T12/ui-fixtures/ui-r1-t12 --output PartsPrice-docs/checks/evidence/R1-T04-T12/ui-smoke-r1-t08-t12-final
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check-quality.ps1
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1 -ArtifactName r1-t04-t07 -VerifyExisting
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1 -ArtifactName r1-t08-t12 -VerifyExisting
+
+The runners refuse to overwrite an existing output directory. Choose a new evidence directory for a subsequent run. Full benchmark and USER_UI scenarios were not invoked.

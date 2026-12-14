@@ -1,0 +1,99 @@
+﻿{
+    "task":  "R0-T01",
+    "status":  "PASS",
+    "os":  {
+               "caption":  "Майкрософт Windows 10 Корпоративная LTSC",
+               "version":  "10.0.19044",
+               "build":  "19044",
+               "architecture":  "64-разрядная"
+           },
+    "toolchain":  {
+                      "rustc":  "rustc 1.95.0 (59807616e 2026-04-14)",
+                      "rustc_verbose":  "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+                      "cargo":  "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+                      "target":  "x86_64-pc-windows-msvc",
+                      "crt":  "static",
+                      "linker":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+                      "linker_version":  "14.52.37029.0",
+                      "resource_compiler":  "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe",
+                      "resource_compiler_version":  "10.0.26100.7705 (WinBuild.160101.0800)",
+                      "toolchain_file_sha256":  "3DF7D80887AC8B29BBC4B35FB56FC37992860435DCB91619A65FAD1C32ED85CD",
+                      "cargo_lock_sha256":  "D8321951D622720337AC9F0A7456D9AFC671869720049F681DDC9A8BA5B176A4",
+                      "cargo_config_sha256":  "EA800961ADD9D51D41E7E03854503C066CBE15DC78A71EC767E9110C8A71D472"
+                  },
+    "third_party_cargo_packages":  [
+
+                                   ],
+    "exe":  {
+                "path":  "artifacts/r0-t01/PartsPrice.exe",
+                "size_bytes":  631808,
+                "size_limit_bytes":  2097152,
+                "size_pass":  true,
+                "sha256":  "6F71DBCD9BEF522EDA0E73C607D87729BC62B4C5523448AB3BAAE8B043655840",
+                "machine":  "x64",
+                "subsystem":  "Windows GUI"
+            },
+    "imports":  {
+                    "dlls":  [
+                                 "api-ms-win-core-synch-l1-2-0.dll",
+                                 "KERNEL32.dll",
+                                 "ntdll.dll",
+                                 "USER32.dll"
+                             ],
+                    "allowed_system_dlls":  [
+                                                "KERNEL32.dll",
+                                                "USER32.dll",
+                                                "api-ms-win-core-synch-l1-2-0.dll",
+                                                "ntdll.dll"
+                                            ],
+                    "unexpected":  [
+
+                                   ],
+                    "dynamic_crt":  [
+
+                                    ]
+                },
+    "resources":  {
+                      "items":  [
+                                    {
+                                        "name":  "notices",
+                                        "id":  1000,
+                                        "type":  10,
+                                        "size_bytes":  422653,
+                                        "sha256":  "E4066FA513B1AC805753CB5CCB8E4AA45BE49FDFC77A505E8528D072CBA675D1",
+                                        "matches_source":  true
+                                    },
+                                    {
+                                        "name":  "manifest",
+                                        "id":  1,
+                                        "type":  24,
+                                        "size_bytes":  748,
+                                        "sha256":  "D79A915930B2BD4C712EC9B20D36D7D938FFD750ADAA0B51884D6EE2F45A9FF4",
+                                        "matches_source":  true
+                                    },
+                                    {
+                                        "name":  "version_info",
+                                        "id":  1,
+                                        "type":  16,
+                                        "size_bytes":  600,
+                                        "sha256":  "4823033BD22CF3FD479F345D0458DDF739AD4C20CED5F575F96A3C841787E876"
+                                    }
+                                ],
+                      "total_payload_bytes":  424001,
+                      "external_runtime_resources_required":  false
+                  },
+    "reproducibility":  {
+                            "task":  "R0-T01",
+                            "status":  "PASS",
+                            "first_sha256":  "6F71DBCD9BEF522EDA0E73C607D87729BC62B4C5523448AB3BAAE8B043655840",
+                            "second_sha256":  "6F71DBCD9BEF522EDA0E73C607D87729BC62B4C5523448AB3BAAE8B043655840",
+                            "match":  true
+                        },
+    "runtime":  {
+                    "status":  "PASS",
+                    "menu_licenses_command_id":  1001,
+                    "notices_text_match":  true,
+                    "process_exit_code":  0,
+                    "error":  null
+                }
+}

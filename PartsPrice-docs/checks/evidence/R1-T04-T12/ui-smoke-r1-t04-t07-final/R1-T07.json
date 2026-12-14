@@ -1,0 +1,38 @@
+{
+  "task": "R1-T07",
+  "scope": "window_create_close_smoke_only",
+  "source": {
+    "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\ui-r1-t07\\partsprice.db",
+    "sha256_before": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B",
+    "sha256_after": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B",
+    "pending_recovery_snapshots_removed_from_copy": 0,
+    "prepared_copy_sha256": "7047AF608D648D1B7DC4892A458173521F82211149878CC9511C766CE8581262"
+  },
+  "window": {
+    "title": "PartsPrice — локальные предложения",
+    "input_present": true,
+    "status_present": true,
+    "status": "Готово. Выберите sklad.db; сеть не используется.",
+    "native_list_count": 1,
+    "list_row_count": 0,
+    "visible_child_controls": 17,
+    "other_visible_windows": [],
+    "dpi": 96,
+    "monitor_count": 1,
+    "primary_display": [
+      1920,
+      1080
+    ]
+  },
+  "exit_code": 0,
+  "database_after": {
+    "exists": true,
+    "schema": 4,
+    "quick_check": "ok",
+    "foreign_key_check": [],
+    "drafts": 0,
+    "sha256": "7047AF608D648D1B7DC4892A458173521F82211149878CC9511C766CE8581262"
+  },
+  "process_exited": true,
+  "status": "PASS"
+}

@@ -1,0 +1,1 @@
+Independent SQLite inspection: 84 schema objects, quick_check=ok

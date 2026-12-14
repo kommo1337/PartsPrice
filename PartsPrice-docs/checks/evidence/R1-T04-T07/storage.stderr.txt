@@ -1,0 +1,12 @@
+R0T03 phase: directory
+R0T03 phase: opened
+R0T03 phase: storage dropped; checkpoint
+R0T03 phase: checkpoint complete
+R0T03 phase: corruption rejected
+R0T03 phase: restored
+R0T03 phase: restored dropped
+R0T03 phase: migration opened
+R0T03 phase: migration dropped
+R0T03 phase: failed migration returned
+R0T03 phase: future schema opened
+R0T03 phase: migrations complete; log test

@@ -1,0 +1,49 @@
+﻿{
+    "task":  "R0-T03",
+    "process_exit_code":  0,
+    "elapsed_ms":  25196,
+    "private_bytes_peak_sampled":  4943872,
+    "private_bytes_limit":  100663296,
+    "memory_pass":  true,
+    "sampling_interval_ms":  20,
+    "exe_sha256":  "2D0BB121B060E6F3FE0B7DB240E437FCA7951A07762E2858C902952FCBE88DD6",
+    "schema_source_sha256":  "B2EC028B1FC03B9E46A3FB50A0E67B3DDF78AE09AA22D7EF71BD0C4615E5F54E",
+    "database":  {
+                     "size_bytes":  294912,
+                     "sha256":  "AA23CC382A9162B74E131C6430AD1A8120E2A216E82AFB17CB1AE546563E3657"
+                 },
+    "backups":  [
+                    {
+                        "name":  "partsprice-backup-1797195479248-23756-5.db",
+                        "size_bytes":  294912,
+                        "sha256":  "AE1C7D5CE23EBE4B2555FA750F2FE81A76464B794BFC3843CEB5C9E42F5DE149"
+                    },
+                    {
+                        "name":  "partsprice-backup-1797195480000-23756-7.db",
+                        "size_bytes":  294912,
+                        "sha256":  "9CCAC9E830E535D3E57CFD90C0CF6333AA2E826D818F6F7DB7A9BDD108FFC63F"
+                    },
+                    {
+                        "name":  "partsprice-backup-1797195480770-23756-9.db",
+                        "size_bytes":  294912,
+                        "sha256":  "600A061F8DDE7251FA9B74F69615EE26C656AC6B4D34BF1E33D5096688AAEA3B"
+                    },
+                    {
+                        "name":  "partsprice-backup-1797195481522-23756-11.db",
+                        "size_bytes":  294912,
+                        "sha256":  "099BDCB33043F6DA9671C7119168829F97C3CE1ED87A184B5101AD128A2CAB81"
+                    },
+                    {
+                        "name":  "partsprice-backup-1797195482237-23756-13.db",
+                        "size_bytes":  294912,
+                        "sha256":  "C7DF83642D533B9ADB48239F3CC1C8F80B45E86EFF02D98E2748880E031B6863"
+                    },
+                    {
+                        "name":  "replaced-database-1797195483088-23756-17.db",
+                        "size_bytes":  294912,
+                        "sha256":  "ED771DA5340BC9A78BAEAEBE6F3A776D7DFA4EF959BAF2D1544C3FEC259D96D9"
+                    }
+                ],
+    "stdout":  "{\"status\":\"PASS\",\"schema_version\":3,\"tables\":23,\"pragmas\":\"foreign_keys=1;journal_mode=wal;synchronous=2;cache_size=-2000;schema=3;connections=2\",\"rollback\":true,\"schema_constraints\":true,\"commit_failure_rolled_back\":true,\"backup_while_reading\":true,\"backup_rotation\":5,\"corrupt_backup_rejected\":true,\"disk_full_rolled_back\":true,\"second_writer_rejected\":true,\"network_path_rejected\":true,\"migration_pass\":true,\"migration_rollback\":true,\"future_schema_read_only\":true,\"corrupt_database_rejected\":true,\"restore_pass\":true,\"temporary_recovery\":true,\"log_rotation\":true}",
+    "stderr":  "R0T03 phase: directory\nR0T03 phase: opened\nR0T03 phase: storage dropped; checkpoint\nR0T03 phase: checkpoint complete\nR0T03 phase: corruption rejected\nR0T03 phase: restored\nR0T03 phase: restored dropped\nR0T03 phase: migration opened\nR0T03 phase: migration dropped\nR0T03 phase: failed migration returned\nR0T03 phase: future schema opened\nR0T03 phase: migrations complete; log test"
+}

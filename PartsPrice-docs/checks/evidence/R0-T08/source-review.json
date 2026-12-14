@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13",
+  "task": "R0-T08",
+  "suppliers": [
+    {
+      "name": "Rossko",
+      "passport": "docs/suppliers/ROSSKO.md",
+      "official_sources": [
+        {
+          "url": "https://pvl.rossko.ru/api_guide/",
+          "observed": "Public guide describes GetSearch, GetCheckoutDetails, GetCheckout and GetOrders; KEY1/KEY2 are required; printed service WSDL URLs use HTTP"
+        },
+        {
+          "url": "https://pvl.rossko.ru/service/v1/GetSearch?wsdl",
+          "observed": "HTTPS retrieval did not yield a validated WSDL document; no availability or schema conclusion was inferred"
+        }
+      ],
+      "credentials_provided": false,
+      "authorized_read_only_call": "NOT_RUN",
+      "https_endpoint_and_current_schema_verified": false,
+      "safe_order_environment": false,
+      "capabilities": "ALL_FALSE",
+      "state": "Не настроен"
+    },
+    {
+      "name": "АвтоРусь",
+      "passport": "docs/suppliers/AUTORUS.md",
+      "official_sources": [
+        {
+          "url": "https://b2b.autorus.ru/",
+          "observed": "Security Check; public notice instructs automated clients to request official MCP endpoint and Bearer API key from support"
+        },
+        {
+          "url": "https://b2b.autorus.ru/llms.txt",
+          "observed": "Security Check; integration guide was not obtained and was not parsed"
+        }
+      ],
+      "security_check_bypassed": false,
+      "endpoint_provided": false,
+      "bearer_key_provided": false,
+      "authorized_read_only_call": "NOT_RUN",
+      "capabilities": "ALL_FALSE",
+      "state": "Требуется действие пользователя"
+    },
+    {
+      "name": "Armtek",
+      "passport": "docs/suppliers/ARMTEK.md",
+      "official_sources": [
+        {
+          "url": "https://armtek.ru/",
+          "observed": "Official public site identified; current developer contract was not found in project materials or checked official-domain search results"
+        },
+        {
+          "url": "https://armtek.ru/about-company",
+          "observed": "Official company page; no verified API contract or access was supplied"
+        },
+        {
+          "url": "https://armtek.ru/wholesale",
+          "observed": "Official wholesale page; no verified developer schema or test access was supplied"
+        }
+      ],
+      "third_party_legacy_description_used": false,
+      "credentials_provided": false,
+      "authorized_read_only_call": "NOT_RUN",
+      "capabilities": "ALL_FALSE",
+      "state": "Не настроен"
+    }
+  ],
+  "supplier_contact_requests_sent": [],
+  "real_orders_created": 0,
+  "enabled_adapters": 0,
+  "at_72": "NOT_APPLICABLE for all three: access/capability not confirmed; obstacle recorded"
+}

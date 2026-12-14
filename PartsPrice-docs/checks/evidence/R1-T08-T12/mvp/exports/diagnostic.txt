@@ -1,0 +1,21 @@
+PartsPrice diagnostic preview
+format=1
+target=x86_64-pc-windows-msvc
+rustc 1.95.0 (59807616e 2026-04-14)
+foreign_keys=1;journal_mode=wal;synchronous=2;cache_size=-2000;schema=5;connections=2
+proposals=235
+versions=2
+lines=6
+protected_secrets=4
+migrations=1
+backups=2
+network_telemetry=disabled
+sklad_included=false
+contacts_included=false
+full_responses_included=false
+event_codes:
+CONTACT_ANONYMIZED=1
+HISTORY_DELETED=1
+redaction_example:
+https://example.invalid/path?token=[REDACTED]&part=A1
+Authorization:[REDACTED]

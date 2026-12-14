@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "schema_before": 2,
+  "schema_after": 3,
+  "counts": {
+    "settings": 0,
+    "proposals": 4,
+    "proposal_versions": 4,
+    "export_records": 4
+  },
+  "migration_history": [
+    2,
+    3
+  ],
+  "pre_migration_backup_schema": 2,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "source_unchanged": true,
+  "source_sha256": "83F7E2CBEFC8FB9198E2D45794C041258DB98CE5DB569174E0E9F77CDF95D839",
+  "exe_sha256": "2D0BB121B060E6F3FE0B7DB240E437FCA7951A07762E2858C902952FCBE88DD6"
+}

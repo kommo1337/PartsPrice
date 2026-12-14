@@ -1,0 +1,1024 @@
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Выдано: 14.12.2026 09:50 (UTC+03:00)
+
+Действительно до: 15.12.2026 09:50 (UTC+03:00)
+
+Клиент: PERSONAL_NAME_MARKER_71
+
+Контакт: PERSONAL_CONTACT_MARKER_71
+
+Выбрано 30 из 30
+
+Осн. Наименование / срок                        Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Группа 1: LONG-UNICODE-00-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 0;          CLIENT-A-LONG-00         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-00-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 0;
+         дополнительный текст для               CLIENT-A-LONG-00         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-00-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 2: LONG-UNICODE-01-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 1;          CLIENT-A-LONG-01         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-01-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 1;
+         дополнительный текст для               CLIENT-A-LONG-01         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-01-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 3: LONG-UNICODE-02-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Страница 1 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                        Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом                                           90.00     Не указана
+         слов без обрезания; строка 2;          CLIENT-A-LONG-02         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-02-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+— Альтернатива / Alternative with a long        VWXYZ
+         brand and part description; строка 2;
+         дополнительный текст для               Бренд Unicode            Запр. 2
+         многостраничной проверки Layout
+         Unicode                                CLIENT-A-LONG-02         Заказ 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              Исходный:                Факт. 0 шт.
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  LONG-UNICODE-02-ОЧЕНЬ-Д
+         Срок: Не указан
+                                                ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 4: LONG-UNICODE-03-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 3;          CLIENT-A-LONG-03         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-03-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 3;
+         дополнительный текст для               CLIENT-A-LONG-03         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-03-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 5: LONG-UNICODE-04-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 4;          CLIENT-A-LONG-04         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-04-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Страница 2 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                        Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 4;
+         дополнительный текст для               CLIENT-A-LONG-04         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-04-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 6: LONG-UNICODE-05-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 5;          CLIENT-A-LONG-05         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-05-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 5;
+         дополнительный текст для               CLIENT-A-LONG-05         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-05-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 7: LONG-UNICODE-06-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 6;          CLIENT-A-LONG-06         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-06-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 6;
+         дополнительный текст для               CLIENT-A-LONG-06         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-06-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 8: LONG-UNICODE-07-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Страница 3 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                        Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом                                           90.00     Не указана
+         слов без обрезания; строка 7;          CLIENT-A-LONG-07         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-07-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+— Альтернатива / Alternative with a long        VWXYZ
+         brand and part description; строка 7;
+         дополнительный текст для               Бренд Unicode            Запр. 2
+         многостраничной проверки Layout
+         Unicode                                CLIENT-A-LONG-07         Заказ 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              Исходный:                Факт. 0 шт.
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  LONG-UNICODE-07-ОЧЕНЬ-Д
+         Срок: Не указан
+                                                ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 9: LONG-UNICODE-08-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 8;          CLIENT-A-LONG-08         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-08-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+— Альтернатива / Alternative with a long        Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 8;
+         дополнительный текст для               CLIENT-A-LONG-08         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE              LONG-UNICODE-08-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                  ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Группа 10: LONG-UNICODE-09-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное         Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 9;          CLIENT-A-LONG-09         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout        Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                            LONG-UNICODE-09-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:            ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                        Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                VWXYZ
+
+Страница 4 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 9;
+         дополнительный текст для                CLIENT-A-LONG-09         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-09-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 11: LONG-UNICODE-10-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 10;          CLIENT-A-LONG-10         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-10-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 10;
+         дополнительный текст для                CLIENT-A-LONG-10         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-10-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 12: LONG-UNICODE-11-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 11;          CLIENT-A-LONG-11         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-11-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 11;
+         дополнительный текст для                CLIENT-A-LONG-11         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-11-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 13: LONG-UNICODE-12-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Страница 5 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом                                            90.00     Не указана
+         слов без обрезания; строка 12;          CLIENT-A-LONG-12         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-12-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+— Альтернатива / Alternative with a long         VWXYZ
+         brand and part description; строка 12;
+         дополнительный текст для                Бренд Unicode            Запр. 2
+         многостраничной проверки Layout
+         Unicode                                 CLIENT-A-LONG-12         Заказ 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               Исходный:                Факт. 0 шт.
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   LONG-UNICODE-12-ОЧЕНЬ-Д
+         Срок: Не указан
+                                                 ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 14: LONG-UNICODE-13-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 13;          CLIENT-A-LONG-13         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-13-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 13;
+         дополнительный текст для                CLIENT-A-LONG-13         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-13-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 15: LONG-UNICODE-14-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 14;          CLIENT-A-LONG-14         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-14-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Страница 6 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 14;
+         дополнительный текст для                CLIENT-A-LONG-14         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-14-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 16: LONG-UNICODE-15-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 15;          CLIENT-A-LONG-15         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-15-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 15;
+         дополнительный текст для                CLIENT-A-LONG-15         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-15-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 17: LONG-UNICODE-16-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 16;          CLIENT-A-LONG-16         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-16-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 16;
+         дополнительный текст для                CLIENT-A-LONG-16         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-16-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 18: LONG-UNICODE-17-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Страница 7 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом                                            90.00     Не указана
+         слов без обрезания; строка 17;          CLIENT-A-LONG-17         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-17-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+— Альтернатива / Alternative with a long         VWXYZ
+         brand and part description; строка 17;
+         дополнительный текст для                Бренд Unicode            Запр. 2
+         многостраничной проверки Layout
+         Unicode                                 CLIENT-A-LONG-17         Заказ 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               Исходный:                Факт. 0 шт.
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   LONG-UNICODE-17-ОЧЕНЬ-Д
+         Срок: Не указан
+                                                 ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 19: LONG-UNICODE-18-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 18;          CLIENT-A-LONG-18         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-18-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 18;
+         дополнительный текст для                CLIENT-A-LONG-18         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-18-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 20: LONG-UNICODE-19-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 19;          CLIENT-A-LONG-19         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-19-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Страница 8 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 19;
+         дополнительный текст для                CLIENT-A-LONG-19         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-19-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 21: LONG-UNICODE-20-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 20;          CLIENT-A-LONG-20         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-20-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 20;
+         дополнительный текст для                CLIENT-A-LONG-20         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-20-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 22: LONG-UNICODE-21-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 21;          CLIENT-A-LONG-21         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-21-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 21;
+         дополнительный текст для                CLIENT-A-LONG-21         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-21-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 23: LONG-UNICODE-22-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Страница 9 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом                                            90.00     Не указана
+         слов без обрезания; строка 22;          CLIENT-A-LONG-22         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-22-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+— Альтернатива / Alternative with a long         VWXYZ
+         brand and part description; строка 22;
+         дополнительный текст для                Бренд Unicode            Запр. 2
+         многостраничной проверки Layout
+         Unicode                                 CLIENT-A-LONG-22         Заказ 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               Исходный:                Факт. 0 шт.
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   LONG-UNICODE-22-ОЧЕНЬ-Д
+         Срок: Не указан
+                                                 ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 24: LONG-UNICODE-23-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 23;          CLIENT-A-LONG-23         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-23-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 23;
+         дополнительный текст для                CLIENT-A-LONG-23         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-23-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 25: LONG-UNICODE-24-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 24;          CLIENT-A-LONG-24         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-24-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Страница 10 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 24;
+         дополнительный текст для                CLIENT-A-LONG-24         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-24-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 26: LONG-UNICODE-25-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 25;          CLIENT-A-LONG-25         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-25-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 25;
+         дополнительный текст для                CLIENT-A-LONG-25         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-25-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 27: LONG-UNICODE-26-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 26;          CLIENT-A-LONG-26         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-26-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 26;
+         дополнительный текст для                CLIENT-A-LONG-26         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-26-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 28: LONG-UNICODE-27-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Страница 11 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом                                            90.00     Не указана
+         слов без обрезания; строка 27;          CLIENT-A-LONG-27         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-27-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+— Альтернатива / Alternative with a long         VWXYZ
+         brand and part description; строка 27;
+         дополнительный текст для                Бренд Unicode            Запр. 2
+         многостраничной проверки Layout
+         Unicode                                 CLIENT-A-LONG-27         Заказ 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               Исходный:                Факт. 0 шт.
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   LONG-UNICODE-27-ОЧЕНЬ-Д
+         Срок: Не указан
+                                                 ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 29: LONG-UNICODE-28-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 28;          CLIENT-A-LONG-28         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-28-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2      90.00     Не указана
+         brand and part description; строка 28;
+         дополнительный текст для                CLIENT-A-LONG-28         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-28-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Группа 30: LONG-UNICODE-29-ОЧЕНЬ-ДЛИННЫЙ-ИСХОДНЫЙ-НОМЕР-ABCDEFGHIJKLMNOPQRSTUVWXYZ; запрошено 2
+
+шт.
+
+Да Фильтр масляный Oil filter — длинное          Бренд Unicode            Запр. 2      100.00    200.00
+         наименование с Unicode и переносом
+         слов без обрезания; строка 29;          CLIENT-A-LONG-29         Заказ 2 шт.
+         дополнительный текст для
+         многостраничной проверки Layout         Исходный:                Факт. 2 шт.
+         Unicode
+         Совпадение:                             LONG-UNICODE-29-ОЧЕНЬ-Д
+         NUMBER_MATCH_UNKNOWN_TYPE
+         Источник: MANUAL; OPERATOR:             ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         проверяемое основание
+         Срок: Не указан                         Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Страница 12 из 13
+Предложение PP-1797231044937-CD1B75FC / версия 1
+
+Осн. Наименование / срок                         Бренд / номер            Количество   Цена RUB  Сумма RUB
+                                                                                       90.00     Не указана
+— Альтернатива / Alternative with a long         Бренд Unicode            Запр. 2
+         brand and part description; строка 29;
+         дополнительный текст для                CLIENT-A-LONG-29         Заказ 0 шт.
+         многостраничной проверки Layout
+         Unicode                                 Исходный:                Факт. 0 шт.
+         Совпадение:
+         NUMBER_MATCH_UNKNOWN_TYPE               LONG-UNICODE-29-ОЧЕНЬ-Д
+         Источник: MANUAL; OPERATOR:
+         проверяемое основание                   ЛИННЫЙ-ИСХОДНЫЙ-НОМЕ
+         Срок: Не указан
+                                                 Р-ABCDEFGHIJKLMNOPQRSTU
+
+                                                 VWXYZ
+
+Итого по выбранным вариантам: 6000.00 RUB
+
+Выбрано 30 из 30
+Комментарий: Unicode комментарий; условия клиенту
+Наличие и цену необходимо подтвердить перед заказом.
+
+Страница 13 из 13
+

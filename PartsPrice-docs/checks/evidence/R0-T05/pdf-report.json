@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "exe": "C:\\PartsPrice\\artifacts\\r0-t08\\PartsPrice.exe",
+  "exe_sha256": "316614860F4DB73E2D3E270DA1B93E82651BBB2736CA137D06BB4E7EE53B46BA",
+  "fixtures": [
+    {
+      "pages": 3,
+      "path": "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\proposal-3.pdf",
+      "sha256": "DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C",
+      "size_bytes": 92421,
+      "generation_us": 10093,
+      "peak_private_bytes": 3780608,
+      "font_embedded": true,
+      "unicode_copy_pypdf_xpdf_pymupdf": true,
+      "text_overlap": false,
+      "atomic_collision_preserved": true,
+      "render_contact": "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\renders\\contact-3.png"
+    },
+    {
+      "pages": 10,
+      "path": "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\proposal-10.pdf",
+      "sha256": "5286A8ACE40A7A04D778DC906A3BA2634BF3134F5599DFDBE0D5B58C6FCC9226",
+      "size_bytes": 218524,
+      "generation_us": 40218,
+      "peak_private_bytes": 4112384,
+      "font_embedded": true,
+      "unicode_copy_pypdf_xpdf_pymupdf": true,
+      "text_overlap": false,
+      "atomic_collision_preserved": true,
+      "render_contact": "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\renders\\contact-10.png"
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r0-t08\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\own-3",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\proposal-3.pdf",
+        "3"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"path\":\"C:\\\\PartsPrice\\\\artifacts\\\\r0-t08\\\\pdf\\\\proposal-3.pdf\",\"sha256\":\"DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C\",\"size_bytes\":92421,\"pages\":3,\"generation_us\":10093,\"registered\":true}\n",
+      "stderr": "",
+      "elapsed_ms": 721.703,
+      "peak_private_bytes": 3780608
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r0-t08\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\own-3",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\proposal-3.pdf",
+        "3"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "PDF_PUBLISH: Невозможно создать файл, так как он уже существует. (os error 183)\n",
+      "elapsed_ms": 55.404,
+      "peak_private_bytes": 3465216
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r0-t08\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\own-10",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\proposal-10.pdf",
+        "10"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"path\":\"C:\\\\PartsPrice\\\\artifacts\\\\r0-t08\\\\pdf\\\\proposal-10.pdf\",\"sha256\":\"5286A8ACE40A7A04D778DC906A3BA2634BF3134F5599DFDBE0D5B58C6FCC9226\",\"size_bytes\":218524,\"pages\":10,\"generation_us\":40218,\"registered\":true}\n",
+      "stderr": "",
+      "elapsed_ms": 654.835,
+      "peak_private_bytes": 4112384
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r0-t08\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\own-10",
+        "C:\\PartsPrice\\artifacts\\r0-t08\\pdf\\proposal-10.pdf",
+        "10"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "PDF_PUBLISH: Невозможно создать файл, так как он уже существует. (os error 183)\n",
+      "elapsed_ms": 98.069,
+      "peak_private_bytes": 5283840
+    }
+  ],
+  "second_windows_pc": "NOT_RUN: no second PC supplied"
+}

@@ -1,0 +1,517 @@
+{
+  "sqlite_inspection_version": "3.50.4",
+  "user_version": 4,
+  "quick_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_check": [],
+  "tables": 23,
+  "objects": [
+    {
+      "type": "index",
+      "name": "active_order_attempts",
+      "table": "order_attempts",
+      "sql": "CREATE INDEX active_order_attempts ON order_attempts(order_id, state)"
+    },
+    {
+      "type": "index",
+      "name": "analog_source_lookup",
+      "table": "analog_links",
+      "sql": "CREATE INDEX analog_source_lookup ON analog_links(normalization_version, source_normalized, source_number_type, target_normalized, target_number_type)"
+    },
+    {
+      "type": "index",
+      "name": "one_active_order_attempt",
+      "table": "order_attempts",
+      "sql": "CREATE UNIQUE INDEX one_active_order_attempt ON order_attempts(order_id)\nWHERE state IN ('CREATED', 'SUBMITTING')"
+    },
+    {
+      "type": "index",
+      "name": "one_active_stock_snapshot",
+      "table": "stock_snapshots",
+      "sql": "CREATE UNIQUE INDEX one_active_stock_snapshot ON stock_snapshots(active) WHERE active = 1"
+    },
+    {
+      "type": "index",
+      "name": "one_primary_proposal_line",
+      "table": "proposal_lines",
+      "sql": "CREATE UNIQUE INDEX one_primary_proposal_line ON proposal_lines(group_id) WHERE is_primary = 1"
+    },
+    {
+      "type": "index",
+      "name": "order_event_history",
+      "table": "order_events",
+      "sql": "CREATE INDEX order_event_history ON order_events(order_id, created_utc)"
+    },
+    {
+      "type": "index",
+      "name": "proposal_history_client",
+      "table": "proposals",
+      "sql": "CREATE INDEX proposal_history_client ON proposals(client_name, created_utc)"
+    },
+    {
+      "type": "index",
+      "name": "proposal_history_date",
+      "table": "proposals",
+      "sql": "CREATE INDEX proposal_history_date ON proposals(created_utc, id)"
+    },
+    {
+      "type": "index",
+      "name": "proposal_history_number",
+      "table": "proposal_groups",
+      "sql": "CREATE INDEX proposal_history_number ON proposal_groups(normalized, version_id)"
+    },
+    {
+      "type": "index",
+      "name": "proposal_history_state",
+      "table": "proposals",
+      "sql": "CREATE INDEX proposal_history_state ON proposals(state, created_utc)"
+    },
+    {
+      "type": "index",
+      "name": "proposal_history_supplier",
+      "table": "proposal_lines",
+      "sql": "CREATE INDEX proposal_history_supplier ON proposal_lines(supplier, group_id)"
+    },
+    {
+      "type": "index",
+      "name": "search_request_number",
+      "table": "search_requests",
+      "sql": "CREATE INDEX search_request_number ON search_requests(normalization_version, normalized, search_id)"
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_analog_links_1",
+      "table": "analog_links",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_drafts_1",
+      "table": "drafts",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_export_records_1",
+      "table": "export_records",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_order_attempts_1",
+      "table": "order_attempts",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_order_events_1",
+      "table": "order_events",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_price_rules_1",
+      "table": "price_rules",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_proposal_groups_1",
+      "table": "proposal_groups",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_proposal_lines_1",
+      "table": "proposal_lines",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_proposal_versions_1",
+      "table": "proposal_versions",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_proposal_versions_2",
+      "table": "proposal_versions",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_proposals_1",
+      "table": "proposals",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_proposals_2",
+      "table": "proposals",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_protected_secrets_1",
+      "table": "protected_secrets",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_protected_secrets_2",
+      "table": "protected_secrets",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_recent_requests_1",
+      "table": "recent_requests",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_search_requests_1",
+      "table": "search_requests",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_searches_1",
+      "table": "searches",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_searches_2",
+      "table": "searches",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_settings_1",
+      "table": "settings",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_source_capabilities_1",
+      "table": "source_capabilities",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_sources_1",
+      "table": "sources",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_stock_items_1",
+      "table": "stock_items",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_stock_items_2",
+      "table": "stock_items",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_stock_items_3",
+      "table": "stock_items",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_stock_numbers_1",
+      "table": "stock_numbers",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_stock_snapshots_1",
+      "table": "stock_snapshots",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_supplier_order_lines_1",
+      "table": "supplier_order_lines",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_supplier_orders_1",
+      "table": "supplier_orders",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_supplier_orders_2",
+      "table": "supplier_orders",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "stock_number_item",
+      "table": "stock_numbers",
+      "sql": "CREATE INDEX stock_number_item ON stock_numbers(snapshot_id, stock_item_id)"
+    },
+    {
+      "type": "index",
+      "name": "stock_number_lookup",
+      "table": "stock_numbers",
+      "sql": "CREATE INDEX stock_number_lookup ON stock_numbers(normalization_version, normalized, number_type)"
+    },
+    {
+      "type": "index",
+      "name": "supplier_order_history",
+      "table": "supplier_orders",
+      "sql": "CREATE INDEX supplier_order_history ON supplier_orders(source_id)"
+    },
+    {
+      "type": "table",
+      "name": "analog_links",
+      "table": "analog_links",
+      "sql": "CREATE TABLE analog_links (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    source_raw TEXT NOT NULL,\n    source_normalized TEXT NOT NULL,\n    source_number_type TEXT NOT NULL,\n    source_brand TEXT,\n    target_raw TEXT NOT NULL,\n    target_normalized TEXT NOT NULL,\n    target_number_type TEXT NOT NULL,\n    target_brand TEXT,\n    direction TEXT NOT NULL,\n    relation_type TEXT NOT NULL,\n    source_id BLOB REFERENCES sources(id),\n    relation_id TEXT,\n    observed_utc INTEGER NOT NULL,\n    reversible INTEGER NOT NULL CHECK(reversible IN (0, 1)),\n    provenance TEXT NOT NULL,\n    basis TEXT NOT NULL,\n    normalization_version TEXT NOT NULL DEFAULT 'parts-number-v1' CHECK(normalization_version = 'parts-number-v1'),\n    CHECK(direction = 'FROM_TO'),\n    CHECK(source_number_type IN ('OEM', 'ARTICLE', 'ANALOG', 'SUPPLIER')),\n    CHECK(target_number_type IN ('OEM', 'ARTICLE', 'ANALOG', 'SUPPLIER')),\n    CHECK(provenance IN ('OPERATOR', 'LOCAL_STOCK', 'ONLINE_API', 'ONLINE_HTML'))\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "drafts",
+      "table": "drafts",
+      "sql": "CREATE TABLE drafts (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    version INTEGER NOT NULL,\n    raw_lines_json TEXT NOT NULL,\n    quantities_json TEXT NOT NULL,\n    manual_offers_json TEXT NOT NULL,\n    main_selections_json TEXT NOT NULL,\n    manual_prices_json TEXT NOT NULL,\n    contact_name TEXT,\n    contact_value TEXT,\n    comment TEXT,\n    autosave_utc INTEGER NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "export_records",
+      "table": "export_records",
+      "sql": "CREATE TABLE export_records (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    version_id BLOB NOT NULL REFERENCES proposal_versions(id),\n    path TEXT NOT NULL,\n    sha256 BLOB NOT NULL CHECK(length(sha256) = 32),\n    created_utc INTEGER NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "order_attempts",
+      "table": "order_attempts",
+      "sql": "CREATE TABLE order_attempts (\n    attempt_id BLOB PRIMARY KEY CHECK(length(attempt_id) = 16),\n    order_id BLOB NOT NULL REFERENCES supplier_orders(order_id),\n    method TEXT NOT NULL,\n    payload_sha256 BLOB NOT NULL CHECK(length(payload_sha256) = 32),\n    created_utc INTEGER NOT NULL,\n    state TEXT NOT NULL,\n    source_profile TEXT NOT NULL,\n    external_id TEXT\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "order_events",
+      "table": "order_events",
+      "sql": "CREATE TABLE order_events (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    order_id BLOB NOT NULL REFERENCES supplier_orders(order_id),\n    attempt_id BLOB REFERENCES order_attempts(attempt_id),\n    event_type TEXT NOT NULL,\n    payload TEXT NOT NULL,\n    source TEXT NOT NULL,\n    created_utc INTEGER NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "price_rules",
+      "table": "price_rules",
+      "sql": "CREATE TABLE price_rules (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    level TEXT NOT NULL CHECK(level IN ('GLOBAL', 'SOURCE', 'SUPPLIER')),\n    source_id BLOB REFERENCES sources(id),\n    supplier TEXT,\n    from_kop INTEGER NOT NULL CHECK(from_kop BETWEEN 0 AND 99999999999),\n    to_kop INTEGER CHECK(to_kop IS NULL OR (to_kop > from_kop AND to_kop <= 100000000000)),\n    margin_bp INTEGER NOT NULL CHECK(margin_bp BETWEEN 0 AND 1000000),\n    minimum_kop INTEGER NOT NULL CHECK(minimum_kop BETWEEN 0 AND 99999999999),\n    fixed_kop INTEGER NOT NULL CHECK(fixed_kop BETWEEN 0 AND 99999999999),\n    round_step_kop INTEGER NOT NULL CHECK(round_step_kop BETWEEN 0 AND 99999999999),\n    CHECK((level = 'GLOBAL' AND source_id IS NULL AND supplier IS NULL)\n       OR (level = 'SOURCE' AND source_id IS NOT NULL AND supplier IS NULL)\n       OR (level = 'SUPPLIER' AND source_id IS NULL AND supplier IS NOT NULL))\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "proposal_groups",
+      "table": "proposal_groups",
+      "sql": "CREATE TABLE proposal_groups (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    version_id BLOB NOT NULL REFERENCES proposal_versions(id),\n    request_group_id BLOB NOT NULL CHECK(length(request_group_id) = 16),\n    raw TEXT NOT NULL,\n    normalized TEXT NOT NULL,\n    requested_qty INTEGER NOT NULL CHECK(requested_qty BETWEEN 1 AND 9999),\n    stock_flag INTEGER NOT NULL CHECK(stock_flag IN (0, 1)),\n    stock_issue_state TEXT NOT NULL DEFAULT 'NONE' CHECK(stock_issue_state IN ('NONE', 'PENDING', 'ISSUED_BY_OPERATOR'))\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "proposal_lines",
+      "table": "proposal_lines",
+      "sql": "CREATE TABLE proposal_lines (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    group_id BLOB NOT NULL REFERENCES proposal_groups(id),\n    is_primary INTEGER NOT NULL CHECK(is_primary IN (0, 1)),\n    is_alternative INTEGER NOT NULL CHECK(is_alternative IN (0, 1)),\n    requested_qty INTEGER NOT NULL CHECK(requested_qty BETWEEN 1 AND 9999),\n    offered_qty INTEGER NOT NULL CHECK(offered_qty >= 0),\n    order_qty INTEGER NOT NULL CHECK(order_qty >= 0),\n    actual_items INTEGER NOT NULL DEFAULT 0 CHECK(actual_items >= 0),\n    order_unit TEXT NOT NULL,\n    package_item_qty INTEGER NOT NULL CHECK(package_item_qty > 0),\n    price_kop INTEGER CHECK(price_kop IS NULL OR (typeof(price_kop) = 'integer' AND price_kop BETWEEN 0 AND 99999999999)),\n    total_kop INTEGER CHECK(total_kop IS NULL OR (typeof(total_kop) = 'integer' AND total_kop BETWEEN 0 AND 99999999999)),\n    currency TEXT NOT NULL CHECK(currency = 'RUB'),\n    price_basis TEXT NOT NULL,\n    price_origin TEXT NOT NULL,\n    delivery_unit TEXT NOT NULL,\n    delivery_min INTEGER CHECK(delivery_min >= 0),\n    delivery_max INTEGER CHECK(delivery_max >= 0 AND delivery_min <= delivery_max),\n    delivery_raw TEXT,\n    incomplete INTEGER NOT NULL CHECK(incomplete IN (0, 1)),\n    search_id BLOB,\n    request_group_id BLOB,\n    source_id BLOB REFERENCES sources(id),\n    source_type TEXT NOT NULL,\n    supplier TEXT NOT NULL,\n    warehouse TEXT,\n    supplier_offer_id TEXT,\n    external_url TEXT,\n    warehouse_id TEXT,\n    requested_raw TEXT NOT NULL,\n    requested_normalized TEXT NOT NULL,\n    requested_type TEXT NOT NULL,\n    search_mode TEXT NOT NULL,\n    brand TEXT,\n    offered_raw TEXT NOT NULL,\n    offered_normalized TEXT NOT NULL,\n    offered_type TEXT,\n    name TEXT NOT NULL,\n    match_type TEXT NOT NULL,\n    availability_status TEXT NOT NULL,\n    exact_qty INTEGER CHECK(exact_qty >= 0),\n    lower_bound_qty INTEGER CHECK(lower_bound_qty >= 0),\n    availability_raw TEXT,\n    minimum_order_qty INTEGER NOT NULL CHECK(minimum_order_qty >= 0),\n    order_step_qty INTEGER NOT NULL CHECK(order_step_qty > 0),\n    step_semantics TEXT NOT NULL,\n    maximum_qty INTEGER CHECK(maximum_qty >= 0),\n    observed_utc INTEGER NOT NULL,\n    expires_utc INTEGER,\n    observed_raw TEXT,\n    provenance TEXT NOT NULL,\n    analog_provenance TEXT,\n    missing_fields_json TEXT NOT NULL,\n    diagnostic TEXT,\n    purchase_snapshot_json TEXT NOT NULL,\n    rule_snapshot_json TEXT NOT NULL,\n    source_attempt_id BLOB CHECK(source_attempt_id IS NULL OR length(source_attempt_id) = 16),\n    duplicate_count INTEGER NOT NULL DEFAULT 1 CHECK(duplicate_count > 0),\n    duplicate_conflict INTEGER NOT NULL DEFAULT 0 CHECK(duplicate_conflict IN (0, 1)),\n    quantity_confirmed INTEGER NOT NULL DEFAULT 0 CHECK(quantity_confirmed IN (0, 1)),\n    partial_confirmed INTEGER NOT NULL DEFAULT 0 CHECK(partial_confirmed IN (0, 1)),\n    comment TEXT,\n    CHECK(is_primary = 0 OR is_alternative = 0)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "proposal_versions",
+      "table": "proposal_versions",
+      "sql": "CREATE TABLE proposal_versions (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    proposal_id BLOB NOT NULL REFERENCES proposals(id),\n    version_number INTEGER NOT NULL CHECK(version_number > 0),\n    issued_utc INTEGER,\n    superseded_by BLOB REFERENCES proposal_versions(id),\n    commercial_snapshot_json TEXT NOT NULL,\n    contact_name TEXT,\n    contact_value TEXT,\n    validity_hours INTEGER NOT NULL DEFAULT 24 CHECK(validity_hours BETWEEN 1 AND 720),\n    valid_until_utc INTEGER,\n    comment TEXT,\n    total_kop INTEGER NOT NULL DEFAULT 0 CHECK(total_kop BETWEEN 0 AND 99999999999),\n    selected_groups INTEGER NOT NULL DEFAULT 0 CHECK(selected_groups >= 0),\n    group_count INTEGER NOT NULL DEFAULT 0 CHECK(group_count >= selected_groups),\n    incomplete_warning TEXT,\n    UNIQUE(proposal_id, version_number)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "proposals",
+      "table": "proposals",
+      "sql": "CREATE TABLE proposals (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    proposal_number TEXT NOT NULL UNIQUE,\n    active_version_id BLOB REFERENCES proposal_versions(id),\n    state TEXT NOT NULL,\n    created_utc INTEGER NOT NULL,\n    updated_utc INTEGER NOT NULL,\n    client_name TEXT,\n    client_contact TEXT,\n    valid_until_utc INTEGER,\n    comment TEXT\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "protected_secrets",
+      "table": "protected_secrets",
+      "sql": "CREATE TABLE protected_secrets (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    secret_type TEXT NOT NULL,\n    profile_id TEXT NOT NULL UNIQUE,\n    ciphertext BLOB NOT NULL CHECK(length(ciphertext) > 0)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "recent_requests",
+      "table": "recent_requests",
+      "sql": "CREATE TABLE recent_requests (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    raw_request TEXT NOT NULL,\n    created_utc INTEGER NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "schema_migrations",
+      "table": "schema_migrations",
+      "sql": "CREATE TABLE schema_migrations (\n    version INTEGER PRIMARY KEY,\n    applied_utc INTEGER NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "search_requests",
+      "table": "search_requests",
+      "sql": "CREATE TABLE search_requests (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    search_id BLOB NOT NULL REFERENCES searches(search_id),\n    request_group_id BLOB NOT NULL CHECK(length(request_group_id) = 16),\n    raw TEXT NOT NULL,\n    normalized TEXT NOT NULL,\n    normalization_version TEXT NOT NULL,\n    selected_type TEXT NOT NULL,\n    requested_qty INTEGER NOT NULL CHECK(requested_qty BETWEEN 1 AND 9999),\n    state TEXT NOT NULL,\n    error_code TEXT\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "searches",
+      "table": "searches",
+      "sql": "CREATE TABLE searches (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    search_id BLOB NOT NULL UNIQUE CHECK(length(search_id) = 16),\n    started_utc INTEGER NOT NULL,\n    ended_utc INTEGER,\n    mode TEXT NOT NULL,\n    overall_limit INTEGER NOT NULL,\n    deadline_ms INTEGER NOT NULL CHECK(deadline_ms BETWEEN 5000 AND 60000),\n    status TEXT NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "settings",
+      "table": "settings",
+      "sql": "CREATE TABLE settings (\n    key TEXT PRIMARY KEY,\n    value TEXT NOT NULL,\n    version INTEGER NOT NULL DEFAULT 1,\n    stock_canonical_path TEXT\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "source_capabilities",
+      "table": "source_capabilities",
+      "sql": "CREATE TABLE source_capabilities (\n    source_id BLOB NOT NULL REFERENCES sources(id),\n    capability TEXT NOT NULL,\n    enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0, 1)),\n    evidence_source TEXT,\n    verified_utc INTEGER,\n    protocol TEXT,\n    reason TEXT,\n    PRIMARY KEY(source_id, capability),\n    CHECK((enabled = 0 AND reason IS NOT NULL) OR (enabled = 1 AND evidence_source IS NOT NULL AND verified_utc IS NOT NULL AND protocol IS NOT NULL))\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "sources",
+      "table": "sources",
+      "sql": "CREATE TABLE sources (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    source_type TEXT NOT NULL,\n    supplier TEXT NOT NULL,\n    state TEXT NOT NULL,\n    passport_version TEXT,\n    credentials_profile TEXT,\n    last_success_utc INTEGER\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "stock_items",
+      "table": "stock_items",
+      "sql": "CREATE TABLE stock_items (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    snapshot_id BLOB NOT NULL REFERENCES stock_snapshots(id),\n    external_id TEXT NOT NULL,\n    name TEXT NOT NULL,\n    location TEXT,\n    available_qty INTEGER NOT NULL CHECK(available_qty >= 0),\n    source_item_id INTEGER,\n    brand TEXT,\n    metadata_json TEXT NOT NULL DEFAULT '{}',\n    UNIQUE(snapshot_id, external_id),\n    UNIQUE(snapshot_id, source_item_id)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "stock_numbers",
+      "table": "stock_numbers",
+      "sql": "CREATE TABLE stock_numbers (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    snapshot_id BLOB REFERENCES stock_snapshots(id),\n    stock_item_id BLOB REFERENCES stock_items(id),\n    raw TEXT NOT NULL,\n    normalized TEXT NOT NULL,\n    normalization_version TEXT NOT NULL,\n    number_type TEXT NOT NULL,\n    source_number_id INTEGER,\n    CHECK((snapshot_id IS NOT NULL) + (stock_item_id IS NOT NULL) = 1)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "stock_snapshots",
+      "table": "stock_snapshots",
+      "sql": "CREATE TABLE stock_snapshots (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    canonical_path TEXT NOT NULL,\n    file_identity TEXT NOT NULL,\n    size_bytes INTEGER NOT NULL CHECK(size_bytes >= 0),\n    last_write_utc INTEGER NOT NULL,\n    read_utc INTEGER NOT NULL,\n    generation INTEGER NOT NULL,\n    counters_json TEXT NOT NULL,\n    warnings_json TEXT NOT NULL,\n    sha256 BLOB NOT NULL CHECK(length(sha256) = 32),\n    staging INTEGER NOT NULL CHECK(staging IN (0, 1)),\n    active INTEGER NOT NULL CHECK(active IN (0, 1)),\n    CHECK(staging = 0 OR active = 0)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "supplier_order_lines",
+      "table": "supplier_order_lines",
+      "sql": "CREATE TABLE supplier_order_lines (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    order_id BLOB NOT NULL REFERENCES supplier_orders(order_id),\n    proposal_line_id BLOB NOT NULL REFERENCES proposal_lines(id),\n    brand TEXT,\n    number TEXT NOT NULL,\n    supplier_offer_id TEXT,\n    requested_qty INTEGER NOT NULL CHECK(requested_qty BETWEEN 1 AND 9999),\n    ordered_qty INTEGER NOT NULL CHECK(ordered_qty >= 0),\n    confirmed_qty INTEGER CHECK(confirmed_qty >= 0),\n    rejected_qty INTEGER CHECK(rejected_qty >= 0),\n    reason TEXT,\n    actual_price_kop INTEGER CHECK(typeof(actual_price_kop) = 'integer'),\n    actual_delivery_unit TEXT,\n    actual_delivery_min INTEGER,\n    actual_delivery_max INTEGER,\n    external_line_id TEXT\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "supplier_orders",
+      "table": "supplier_orders",
+      "sql": "CREATE TABLE supplier_orders (\n    id BLOB PRIMARY KEY CHECK(length(id) = 16),\n    order_id BLOB NOT NULL UNIQUE CHECK(length(order_id) = 16),\n    supplier TEXT NOT NULL,\n    source_id BLOB NOT NULL REFERENCES sources(id),\n    source_version_id BLOB NOT NULL REFERENCES proposal_versions(id),\n    original_snapshot_json TEXT NOT NULL,\n    original_conditions_json TEXT NOT NULL,\n    current_conditions_json TEXT,\n    remote_state TEXT NOT NULL,\n    local_state TEXT NOT NULL,\n    local_cancel_utc INTEGER,\n    local_cancel_comment TEXT,\n    external_order_id TEXT\n) STRICT"
+    },
+    {
+      "type": "trigger",
+      "name": "analog_links_validate_insert",
+      "table": "analog_links",
+      "sql": "CREATE TRIGGER analog_links_validate_insert BEFORE INSERT ON analog_links\nWHEN NEW.direction<>'FROM_TO' OR NEW.normalization_version<>'parts-number-v1'\n  OR NEW.source_number_type NOT IN ('OEM','ARTICLE','ANALOG','SUPPLIER')\n  OR NEW.target_number_type NOT IN ('OEM','ARTICLE','ANALOG','SUPPLIER')\n  OR NEW.provenance NOT IN ('OPERATOR','LOCAL_STOCK','ONLINE_API','ONLINE_HTML')\nBEGIN SELECT RAISE(ABORT, 'invalid analog link'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "export_records_guard_delete",
+      "table": "export_records",
+      "sql": "CREATE TRIGGER export_records_guard_delete BEFORE DELETE ON export_records\nBEGIN SELECT RAISE(ABORT, 'export records are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "export_records_guard_update",
+      "table": "export_records",
+      "sql": "CREATE TRIGGER export_records_guard_update BEFORE UPDATE ON export_records\nBEGIN SELECT RAISE(ABORT, 'export records are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "order_events_no_delete",
+      "table": "order_events",
+      "sql": "CREATE TRIGGER order_events_no_delete BEFORE DELETE ON order_events\nBEGIN SELECT RAISE(ABORT, 'order events are append only'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "order_events_no_update",
+      "table": "order_events",
+      "sql": "CREATE TRIGGER order_events_no_update BEFORE UPDATE ON order_events\nBEGIN SELECT RAISE(ABORT, 'order events are append only'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "price_rules_no_overlap",
+      "table": "price_rules",
+      "sql": "CREATE TRIGGER price_rules_no_overlap BEFORE INSERT ON price_rules\nWHEN EXISTS (\n    SELECT 1 FROM price_rules existing\n    WHERE existing.level = NEW.level\n      AND existing.source_id IS NEW.source_id\n      AND existing.supplier IS NEW.supplier\n      AND (existing.to_kop IS NULL OR existing.to_kop > NEW.from_kop)\n      AND (NEW.to_kop IS NULL OR NEW.to_kop > existing.from_kop)\n)\nBEGIN SELECT RAISE(ABORT, 'overlapping price rule'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "price_rules_no_overlap_update",
+      "table": "price_rules",
+      "sql": "CREATE TRIGGER price_rules_no_overlap_update BEFORE UPDATE OF level, source_id, supplier, from_kop, to_kop ON price_rules\nWHEN EXISTS (\n    SELECT 1 FROM price_rules existing\n    WHERE existing.id <> OLD.id\n      AND existing.level = NEW.level\n      AND existing.source_id IS NEW.source_id\n      AND existing.supplier IS NEW.supplier\n      AND (existing.to_kop IS NULL OR existing.to_kop > NEW.from_kop)\n      AND (NEW.to_kop IS NULL OR NEW.to_kop > existing.from_kop)\n)\nBEGIN SELECT RAISE(ABORT, 'overlapping price rule'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_groups_guard_delete",
+      "table": "proposal_groups",
+      "sql": "CREATE TRIGGER proposal_groups_guard_delete BEFORE DELETE ON proposal_groups\nWHEN EXISTS(SELECT 1 FROM proposal_versions v WHERE v.id=OLD.version_id AND v.issued_utc IS NOT NULL)\nBEGIN SELECT RAISE(ABORT, 'issued proposal groups are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_groups_guard_insert",
+      "table": "proposal_groups",
+      "sql": "CREATE TRIGGER proposal_groups_guard_insert BEFORE INSERT ON proposal_groups\nWHEN EXISTS(SELECT 1 FROM proposal_versions v WHERE v.id=NEW.version_id AND v.issued_utc IS NOT NULL)\nBEGIN SELECT RAISE(ABORT, 'issued proposal groups are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_groups_guard_update",
+      "table": "proposal_groups",
+      "sql": "CREATE TRIGGER proposal_groups_guard_update BEFORE UPDATE ON proposal_groups\nWHEN EXISTS(SELECT 1 FROM proposal_versions v WHERE v.id=OLD.version_id AND v.issued_utc IS NOT NULL)\nAND NOT (\n    OLD.stock_issue_state='PENDING' AND NEW.stock_issue_state='ISSUED_BY_OPERATOR'\n    AND NEW.id IS OLD.id AND NEW.version_id IS OLD.version_id\n    AND NEW.request_group_id IS OLD.request_group_id AND NEW.raw IS OLD.raw\n    AND NEW.normalized IS OLD.normalized AND NEW.requested_qty IS OLD.requested_qty\n    AND NEW.stock_flag IS OLD.stock_flag\n)\nBEGIN SELECT RAISE(ABORT, 'issued proposal groups are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_lines_guard_delete",
+      "table": "proposal_lines",
+      "sql": "CREATE TRIGGER proposal_lines_guard_delete BEFORE DELETE ON proposal_lines\nWHEN EXISTS(SELECT 1 FROM proposal_groups g JOIN proposal_versions v ON v.id=g.version_id WHERE g.id=OLD.group_id AND v.issued_utc IS NOT NULL)\nBEGIN SELECT RAISE(ABORT, 'issued proposal lines are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_lines_guard_insert",
+      "table": "proposal_lines",
+      "sql": "CREATE TRIGGER proposal_lines_guard_insert BEFORE INSERT ON proposal_lines\nWHEN EXISTS(SELECT 1 FROM proposal_groups g JOIN proposal_versions v ON v.id=g.version_id WHERE g.id=NEW.group_id AND v.issued_utc IS NOT NULL)\nBEGIN SELECT RAISE(ABORT, 'issued proposal lines are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_lines_guard_update",
+      "table": "proposal_lines",
+      "sql": "CREATE TRIGGER proposal_lines_guard_update BEFORE UPDATE ON proposal_lines\nWHEN EXISTS(SELECT 1 FROM proposal_groups g JOIN proposal_versions v ON v.id=g.version_id WHERE g.id=OLD.group_id AND v.issued_utc IS NOT NULL)\nBEGIN SELECT RAISE(ABORT, 'issued proposal lines are immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_versions_guard_delete",
+      "table": "proposal_versions",
+      "sql": "CREATE TRIGGER proposal_versions_guard_delete BEFORE DELETE ON proposal_versions\nWHEN OLD.issued_utc IS NOT NULL\nBEGIN SELECT RAISE(ABORT, 'issued proposal version is immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "proposal_versions_guard_update",
+      "table": "proposal_versions",
+      "sql": "CREATE TRIGGER proposal_versions_guard_update BEFORE UPDATE ON proposal_versions\nWHEN OLD.issued_utc IS NOT NULL AND NOT (\n    OLD.superseded_by IS NULL AND NEW.superseded_by IS NOT NULL\n    AND NEW.id IS OLD.id AND NEW.proposal_id IS OLD.proposal_id\n    AND NEW.version_number IS OLD.version_number AND NEW.issued_utc IS OLD.issued_utc\n    AND NEW.commercial_snapshot_json IS OLD.commercial_snapshot_json\n    AND NEW.contact_name IS OLD.contact_name AND NEW.contact_value IS OLD.contact_value\n    AND NEW.validity_hours IS OLD.validity_hours AND NEW.valid_until_utc IS OLD.valid_until_utc\n    AND NEW.comment IS OLD.comment AND NEW.total_kop IS OLD.total_kop\n    AND NEW.selected_groups IS OLD.selected_groups AND NEW.group_count IS OLD.group_count\n    AND NEW.incomplete_warning IS OLD.incomplete_warning\n)\nBEGIN SELECT RAISE(ABORT, 'issued proposal version is immutable'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "source_capabilities_reason_insert",
+      "table": "source_capabilities",
+      "sql": "CREATE TRIGGER source_capabilities_reason_insert BEFORE INSERT ON source_capabilities\nWHEN NEW.enabled = 0 AND NEW.reason IS NULL\nBEGIN SELECT RAISE(ABORT, 'disabled capability requires a reason'); END"
+    },
+    {
+      "type": "trigger",
+      "name": "source_capabilities_reason_update",
+      "table": "source_capabilities",
+      "sql": "CREATE TRIGGER source_capabilities_reason_update BEFORE UPDATE ON source_capabilities\nWHEN NEW.enabled = 0 AND NEW.reason IS NULL\nBEGIN SELECT RAISE(ABORT, 'disabled capability requires a reason'); END"
+    }
+  ]
+}

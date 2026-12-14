@@ -1,0 +1,8 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+AT-67 automated checks: PASS
+Report: C:\PartsPrice\artifacts\r1-t04-t07\pe-report.json
+Imports: ADVAPI32.dll, api-ms-win-core-synch-l1-2-0.dll, bcrypt.dll, bcryptprimitives.dll, Cabinet.dll, COMCTL32.dll, COMDLG32.dll, GDI32.dll, KERNEL32.dll, ntdll.dll, ole32.dll, USER32.dll, WINHTTP.dll
+Size: 1803776 bytes
+SHA-256: E208ACC0D20B02CFA1C066D61B0683114320A6977A836BDD9468038FC4EDC4DB

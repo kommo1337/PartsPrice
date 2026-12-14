@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "schema": 5,
+  "tables": 26,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "exports": [
+    {
+      "version_id": "16D2C9F1115B408AB9EA7295CFB65ED0",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\mvp\\exports\\client-v1.pdf",
+      "sha256": "D95A88E70B468663824099FE991018BE905E20C225D1BB750AF35E410090E47F",
+      "size_bytes": 55931
+    },
+    {
+      "version_id": "16D2C9F1115B408AB9EA7295CFB65ED0",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\mvp\\exports\\client-v1.txt",
+      "sha256": "BB5CD12D52DF1EE858735385CE93EA2AA032F4216BE9846CAD999A3FF3BE0D1E",
+      "size_bytes": 2341
+    },
+    {
+      "version_id": "9B1BAA4839334358A878DCCAB522888B",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\mvp\\exports\\client-v2.pdf",
+      "sha256": "E212622DF86C2DA34FFB53FD16137C02C9E54EA86BD35485224B32E84F48B59B",
+      "size_bytes": 55931
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\mvp\\exports\\client-v1.pdf",
+      "pages": 1,
+      "sha256": "D95A88E70B468663824099FE991018BE905E20C225D1BB750AF35E410090E47F",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    },
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\mvp\\exports\\client-v2.pdf",
+      "pages": 1,
+      "sha256": "E212622DF86C2DA34FFB53FD16137C02C9E54EA86BD35485224B32E84F48B59B",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    },
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\mvp\\exports\\layout-long.pdf",
+      "pages": 13,
+      "sha256": "28379EF2DAF5FC5454C9DDE77C2EFC297B7C32188AB332D8D770729CCD71A704",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    }
+  ],
+  "text_collisions": [],
+  "history_query_plans": {
+    "date": [
+      "SEARCH p USING COVERING INDEX proposal_history_date_id (created_utc>? AND created_utc<?)"
+    ],
+    "client": [
+      "SEARCH p USING COVERING INDEX proposal_history_client_id (client_name=?)"
+    ],
+    "state": [
+      "SEARCH p USING COVERING INDEX proposal_history_state_id (state=?)"
+    ],
+    "number": [
+      "CO-ROUTINE nf",
+      "SEARCH g USING COVERING INDEX proposal_history_number (normalized=?)",
+      "SEARCH p2 USING INDEX proposal_history_active_version (active_version_id=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN nf",
+      "SEARCH p USING COVERING INDEX sqlite_autoindex_proposals_1 (id=?)"
+    ],
+    "supplier": [
+      "CO-ROUTINE sf",
+      "SEARCH l USING COVERING INDEX proposal_history_supplier (supplier=?)",
+      "SEARCH g USING INDEX sqlite_autoindex_proposal_groups_1 (id=?)",
+      "SEARCH v2 USING INDEX sqlite_autoindex_proposal_versions_1 (id=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN sf",
+      "SEARCH p USING COVERING INDEX sqlite_autoindex_proposals_1 (id=?)"
+    ]
+  },
+  "contact_sheet": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T08-T12\\client-export\\renders\\contact.png",
+  "backup_count": 5,
+  "plaintext_markers_absent": true,
+  "contacts_cleared": true,
+  "second_windows_pc": "NOT_RUN",
+  "second_user": "NOT_RUN",
+  "benchmark": "NOT_RUN"
+}

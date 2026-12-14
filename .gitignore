@@ -1,0 +1,15 @@
+/target/
+/artifacts/
+
+# Real warehouse database (local only)
+/PartsPrice-docs/sklad.db
+
+# Runtime SQLite files and generated test databases
+*.db
+*.db-wal
+*.db-shm
+
+# Runtime logs and Python cache
+*.log
+__pycache__/
+*.py[cod]

@@ -1,0 +1,49 @@
+﻿{
+    "status":  "MEASURED",
+    "exe":  "C:\\PartsPrice\\artifacts\\r0-t08\\PartsPrice.exe",
+    "exe_sha256":  "316614860F4DB73E2D3E270DA1B93E82651BBB2736CA137D06BB4E7EE53B46BA",
+    "warm_window_open_ms":  829.005,
+    "baseline_private_bytes":  4333568,
+    "cycles":  [
+                   {
+                       "cycle":  1,
+                       "before_private_bytes":  4333568,
+                       "peak_private_bytes":  5083136,
+                       "after_private_bytes":  4382720,
+                       "elapsed_ms":  199.876,
+                       "status":  "PDF: 3 страниц; SHA-256 DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C; 92421 байт; зарегистрирован.",
+                       "pdf_sha256":  "DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C",
+                       "pdf_size_bytes":  92421
+                   },
+                   {
+                       "cycle":  2,
+                       "before_private_bytes":  4382720,
+                       "peak_private_bytes":  5083136,
+                       "after_private_bytes":  4526080,
+                       "elapsed_ms":  767.54,
+                       "status":  "PDF: 3 страниц; SHA-256 DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C; 92421 байт; зарегистрирован.",
+                       "pdf_sha256":  "DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C",
+                       "pdf_size_bytes":  92421
+                   },
+                   {
+                       "cycle":  3,
+                       "before_private_bytes":  4526080,
+                       "peak_private_bytes":  5079040,
+                       "after_private_bytes":  4558848,
+                       "elapsed_ms":  524.533,
+                       "status":  "PDF: 3 страниц; SHA-256 DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C; 92421 байт; зарегистрирован.",
+                       "pdf_sha256":  "DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C",
+                       "pdf_size_bytes":  92421
+                   }
+               ],
+    "peak_private_bytes":  5083136,
+    "monotonic_after_growth":  true,
+    "close_during_pdf":  {
+                             "exit_code":  0,
+                             "pdf_count_after_close":  4,
+                             "temporary_files_after_close":  0,
+                             "export_records":  4,
+                             "registered_hashes":  4
+                         },
+    "acceptance":  "Development warm UI series; five cold OS restarts and minimum HDD stand remain required"
+}

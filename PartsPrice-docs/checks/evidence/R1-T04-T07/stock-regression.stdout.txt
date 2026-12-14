@@ -1,0 +1,1 @@
+{"status": "PASS", "report": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\stock-regression\\stock-report.json", "rejected": 23, "max_private_bytes": 6520832}

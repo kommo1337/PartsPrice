@@ -1,0 +1,418 @@
+{
+  "requests": [
+    {
+      "role": "valid",
+      "path": "/ok",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/ok/0",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/ok/1",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/ok/2",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/ok/3",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/cross",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/downgrade",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/many/0",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/many/1",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/many/2",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/redirect/many/3",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/seconds",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/seconds",
+      "number": 2,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/seconds",
+      "number": 3,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/http-date",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/http-date",
+      "number": 2,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/beyond-deadline",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/503",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/503",
+      "number": 2,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/503",
+      "number": 3,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/retry/500",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/slow",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    {
+      "role": "valid",
+      "path": "/large",
+      "number": 1,
+      "header_names": [
+        "Authorization",
+        "Connection",
+        "Cookie",
+        "Host",
+        "User-Agent",
+        "X-Api-Key"
+      ],
+      "credential_header_names": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    }
+  ]
+}

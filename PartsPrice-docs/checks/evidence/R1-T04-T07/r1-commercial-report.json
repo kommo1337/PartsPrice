@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "exe": "C:\\PartsPrice\\artifacts\\r1-t04-t07\\PartsPrice.exe",
+  "exe_sha256": "E208ACC0D20B02CFA1C066D61B0683114320A6977A836BDD9468038FC4EDC4DB",
+  "commercial": {
+    "status": "PASS",
+    "schema": 4,
+    "direct_analog_rows": 3,
+    "transitive_blocked": true,
+    "reverse_blocked": true,
+    "provenance_conflicts": true,
+    "availability": true,
+    "delivery": true,
+    "dedup": true,
+    "factory_zero_markup": true,
+    "integer_formula": true,
+    "non_rub_rejected": true,
+    "match_mismatch_rejected": true,
+    "expiry_boundary": true,
+    "stock_manual_recalc_preserved": true,
+    "rule_priority_fallback": true,
+    "package_moq_partial": true,
+    "selected_total_kop": 4000,
+    "incomplete_warning": true,
+    "version_immutability": true,
+    "export_immutability": true,
+    "stock_zero_confirmation": true,
+    "stock_axis": true,
+    "mixed_close_guard": true,
+    "quick_check": "ok",
+    "foreign_key_violations": 0
+  },
+  "notices_runtime": {
+    "status": "PASS",
+    "size_bytes": 458520,
+    "sha256": "83FB1AD229755ADF29960CA931256213A675E240050E999A57D83892D0244FBB"
+  },
+  "unicode_database_path": true,
+  "storage": {
+    "status": "PASS",
+    "schema_version": 4,
+    "tables": 23,
+    "pragmas": "foreign_keys=1;journal_mode=wal;synchronous=2;cache_size=-2000;schema=4;connections=2",
+    "rollback": true,
+    "schema_constraints": true,
+    "commit_failure_rolled_back": true,
+    "backup_while_reading": true,
+    "backup_rotation": 5,
+    "corrupt_backup_rejected": true,
+    "disk_full_rolled_back": true,
+    "second_writer_rejected": true,
+    "network_path_rejected": true,
+    "migration_pass": true,
+    "migration_rollback": true,
+    "future_schema_read_only": true,
+    "corrupt_database_rejected": true,
+    "restore_pass": true,
+    "temporary_recovery": true,
+    "log_rotation": true
+  },
+  "migrations": {
+    "1": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\migration-v1\\migration-v1-v4.json",
+    "2": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\migration-v2\\migration-v2-v4.json",
+    "3": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\migration-v3\\migration-v3-v4.json"
+  },
+  "local_regression": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\local-regression\\r1-local-report.json",
+  "stock_regression": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\stock-regression\\stock-report.json",
+  "pdf_regression": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\pdf-regression\\pdf-report.json",
+  "sources": {
+    "stock": {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\sklad.db",
+      "sha256_before": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+      "sha256_after": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5"
+    },
+    "v1": {
+      "path": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v1-final\\v1-upgrade\\backups\\pre-migration-v1-1797195532780-8928-1.db",
+      "sha256_before": "6098CFFDEEE7E30C735F3181915C49E129C19F9BD25611203AD0053FE71588D5",
+      "sha256_after": "6098CFFDEEE7E30C735F3181915C49E129C19F9BD25611203AD0053FE71588D5"
+    },
+    "v2": {
+      "path": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\backups\\pre-migration-v2-1797195534382-4648-1.db",
+      "sha256_before": "031CFB4C330CAA4A9B7BB7AE2739D3E7C3E8C76C1E0C019FE27C3EA0CE526342",
+      "sha256_after": "031CFB4C330CAA4A9B7BB7AE2739D3E7C3E8C76C1E0C019FE27C3EA0CE526342"
+    },
+    "v3": {
+      "path": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\partsprice.db",
+      "sha256_before": "56F7AD579181E94E250307A0779F07FE2A95218411112599853EA3E76AA6B5A6",
+      "sha256_after": "56F7AD579181E94E250307A0779F07FE2A95218411112599853EA3E76AA6B5A6"
+    }
+  },
+  "stock_fixture": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T07\\fixtures\\sklad.db",
+  "source_unchanged": true,
+  "ui_scenario": "NOT_RUN: USER_UI belongs to the user",
+  "benchmark": "NOT_RUN: FINAL_BENCHMARK at end of development"
+}

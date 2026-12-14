@@ -1,0 +1,200 @@
+﻿{
+    "task":  "R1-T03",
+    "status":  "PASS",
+    "error":  null,
+    "os":  {
+               "caption":  "Майкрософт Windows 10 Корпоративная LTSC",
+               "version":  "10.0.19044",
+               "build":  "19044",
+               "architecture":  "64-разрядная"
+           },
+    "monitor_count":  1,
+    "exe_sha256":  "2D0BB121B060E6F3FE0B7DB240E437FCA7951A07762E2858C902952FCBE88DD6",
+    "startup_runs":  [
+                         {
+                             "iteration":  1,
+                             "visible_ms":  100,
+                             "private_bytes":  6516736,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  2,
+                             "visible_ms":  104,
+                             "private_bytes":  6561792,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  3,
+                             "visible_ms":  99,
+                             "private_bytes":  6721536,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  4,
+                             "visible_ms":  78,
+                             "private_bytes":  6680576,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  5,
+                             "visible_ms":  80,
+                             "private_bytes":  6651904,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         }
+                     ],
+    "startup_scope":  "five warm launches in the same boot; cold reboot series belongs to the physical stand",
+    "worker_cycles":  [
+                          {
+                              "cycle":  1,
+                              "before":  5857280,
+                              "after":  5857280,
+                              "sampled_peak":  6627328
+                          },
+                          {
+                              "cycle":  2,
+                              "before":  5857280,
+                              "after":  5857280,
+                              "sampled_peak":  6627328
+                          },
+                          {
+                              "cycle":  3,
+                              "before":  5857280,
+                              "after":  5857280,
+                              "sampled_peak":  6627328
+                          }
+                      ],
+    "sampled_private_bytes_peak":  6627328,
+    "ordinary_memory_limit":  67108864,
+    "peak_memory_limit":  100663296,
+    "sort_iterations_ms":  [
+                               17.3301,
+                               13.408900000000001,
+                               13.4634,
+                               15.131200000000002,
+                               17.4588,
+                               15.006200000000002,
+                               16.500500000000002,
+                               15.845400000000001,
+                               15.7291,
+                               13.630600000000001,
+                               15.9901,
+                               15.2984,
+                               18.4842,
+                               15.249400000000001,
+                               13.350900000000001,
+                               18.165300000000002,
+                               18.0961,
+                               15.8711,
+                               13.521500000000001,
+                               13.378400000000001,
+                               13.0707,
+                               13.188500000000001,
+                               13.2455,
+                               16.7275,
+                               13.0778,
+                               15.323400000000001,
+                               13.2966,
+                               13.4137,
+                               13.2826,
+                               13.3236
+                           ],
+    "sort_p95_ms":  18.165300000000002,
+    "dpi_results":  [
+                        {
+                            "dpi_sent":  96,
+                            "visible_controls":  15,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  884,
+                            "client_height":  541,
+                            "pass":  true
+                        },
+                        {
+                            "dpi_sent":  120,
+                            "visible_controls":  15,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  1109,
+                            "client_height":  691,
+                            "pass":  true
+                        },
+                        {
+                            "dpi_sent":  144,
+                            "visible_controls":  15,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  1334,
+                            "client_height":  841,
+                            "pass":  true
+                        },
+                        {
+                            "dpi_sent":  96,
+                            "visible_controls":  15,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  884,
+                            "client_height":  541,
+                            "pass":  true
+                        }
+                    ],
+    "dpi_scope":  "synthetic WM_DPICHANGED at 100/125/150%; physical monitor transitions not tested",
+    "accessible_names":  {
+                             "input":  "Toyota 17801-F0060\r\nToyota17801F0060;2\r\n\r\n---",
+                             "start":  "Искать склад",
+                             "list":  "Технические строки"
+                         },
+    "msaa_names":  {
+                       "input":  "Номера деталей. Ctrl+Enter запускает локальный поиск склада",
+                       "start":  "Искать склад",
+                       "list":  "Результаты локального складского поиска"
+                   },
+    "checks":  {
+                   "accessible_names":  true,
+                   "native_list":  true,
+                   "status_before_enter":  "Готово. Выберите sklad.db; сеть не используется.",
+                   "status_after_enter":  "Выполняется проверка файла и локальный поиск склада…",
+                   "input_retained_after_enter":  true,
+                   "enter_focus_handle":  20514474,
+                   "expected_input_handle":  20514474,
+                   "enter_starts_stock_search":  true,
+                   "r1_duplicate_groups_six_rows":  true,
+                   "r1_manual_price":  true,
+                   "r1_explicit_type_filter":  true,
+                   "r1_single_line_enter":  true,
+                   "enter_starts_worker":  true,
+                   "tab_forward_handle":  17499548,
+                   "expected_type_handle":  17499548,
+                   "tab_forward":  true,
+                   "escape_cancels":  true,
+                   "ui_responsive_during_worker":  true,
+                   "three_worker_cycles":  true,
+                   "no_monotonic_memory_growth":  true,
+                   "virtual_5000_rows":  true,
+                   "no_window_per_row":  true,
+                   "list_focus_after_navigation":  14094882,
+                   "expected_list_handle":  14094882,
+                   "initial_selection_copy":  "9\tТехническая строка 9\t9\tВиртуальный список",
+                   "selection_status":  "Скопированы только технические данные выбранной строки.",
+                   "sort_p95_under_100ms":  true,
+                   "selection_preserved":  true,
+                   "keyboard_copy":  true,
+                   "dpi_100_125_150_layout":  true,
+                   "per_monitor_v2_manifest":  true,
+                   "r1_source_unchanged":  true,
+                   "no_network_traffic":  true,
+                   "second_instance_rejected":  true,
+                   "no_service_or_autorun":  true,
+                   "clean_exit":  true,
+                   "memory_under_budget":  true,
+                   "all":  true
+               }
+}

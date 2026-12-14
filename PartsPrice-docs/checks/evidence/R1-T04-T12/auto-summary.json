@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "recorded_date": "2026-12-14",
+  "scope": "Automatic rerun requested for R1-T04…R1-T12 on the pinned executables",
+  "suites": {
+    "R1-T04-T07": {
+      "auto": "PASS",
+      "auto_phases": 12,
+      "schema": 4,
+      "report": "final-r1-t04-t07/r1-commercial-report.json",
+      "runner_log": "auto-r1-t04-t07.stdout.txt",
+      "ui_smoke": "PASS",
+      "ui_smoke_tasks": ["R1-T04", "R1-T05", "R1-T06", "R1-T07"],
+      "ui_smoke_report": "ui-smoke-r1-t04-t07-final/ui-smoke-report.json",
+      "exe_sha256": "E208ACC0D20B02CFA1C066D61B0683114320A6977A836BDD9468038FC4EDC4DB"
+    },
+    "R1-T08-T12": {
+      "auto": "PASS",
+      "auto_phases": 16,
+      "schema": 5,
+      "tables": 26,
+      "report": "final-r1-t08-t12/r1-commercial-report.json",
+      "runner_log": "auto-r1-t08-t12.stdout.txt",
+      "ui_smoke": "PASS",
+      "ui_smoke_tasks": ["R1-T08", "R1-T09", "R1-T10", "R1-T11", "R1-T12"],
+      "ui_smoke_report": "ui-smoke-r1-t08-t12-final/ui-smoke-report.json",
+      "exe_sha256": "80E1A3522A1EFDB84581B546E0D0C6C04F260414997B9400503C1F3FFFDD7D6D"
+    }
+  },
+  "quality": {
+    "cargo_fmt": "PASS",
+    "clippy_d_warnings": "PASS",
+    "log": "quality.stdout.txt"
+  },
+  "pe": {
+    "R1-T04-T07": {
+      "status": "PASS",
+      "size_bytes": 1803776,
+      "sha256": "E208ACC0D20B02CFA1C066D61B0683114320A6977A836BDD9468038FC4EDC4DB",
+      "reproducibility": "PASS",
+      "runtime_smoke": "PASS",
+      "report": "pe-r1-t04-t07/pe-report.json",
+      "log": "at67-r1-t04-t07.stdout.txt"
+    },
+    "R1-T08-T12": {
+      "status": "PASS",
+      "size_bytes": 2036224,
+      "sha256": "80E1A3522A1EFDB84581B546E0D0C6C04F260414997B9400503C1F3FFFDD7D6D",
+      "reproducibility": "PASS",
+      "runtime_smoke": "PASS",
+      "report": "pe-r1-t08-t12/pe-report.json",
+      "log": "at67-r1-t08-t12.stdout.txt"
+    }
+  },
+  "client_pdf": {
+    "status": "PASS",
+    "layout_pages": 13,
+    "unicode_readers": ["pypdf", "PyMuPDF", "Xpdf"],
+    "text_collisions": [],
+    "report": "final-r1-t08-t12/client-export/client-export-report.json"
+  },
+  "smoke_scope": "Noninteractive native window creation, controls inspection, close, exit code, quick_check/FK and absence of an empty recovery snapshot",
+  "fixture_preparation": "Four stateful source fixtures contained one pending recovery snapshot each. The startup recovery dialog was confirmed by HWND. Only disposable smoke copies were cleared before create-close; source fixture hashes remained unchanged.",
+  "source_stock": {
+    "path": "../../../sklad.db",
+    "sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+    "unchanged": true
+  },
+  "rerun_notes": [
+    "The retained R1-T04-T07 self-test intentionally creates schema 4 on both executables; the initial rerun harness incorrectly expected schema 5 there.",
+    "Independent SQLite and migration checks now accept an explicit expected schema; their default remains schema 5.",
+    "verify-release.ps1 can verify an existing pinned PE without replacing it.",
+    "Initial failures were harness/fixture setup issues; final AUTO, AT-67 and nine UI-smoke runs passed on unchanged executables."
+  ],
+  "task_results": {
+    "R1-T04": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T05": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T06": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T07": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T08": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T09": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T10": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T11": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"},
+    "R1-T12": {"auto": "PASS", "ui_smoke": "PASS", "user_ui": "NOT_RUN", "status": "IMPLEMENTED"}
+  },
+  "user_ui": "NOT_RUN",
+  "second_windows_pc": "NOT_RUN",
+  "second_user": "NOT_RUN",
+  "hid": "NOT_RUN",
+  "physical_monitor_transitions": "NOT_RUN",
+  "final_benchmark": "NOT_RUN"
+}

@@ -1,0 +1,156 @@
+
+Dump of file C:\PartsPrice\artifacts\r0-t01\PartsPrice.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    KERNEL32.dll
+             140022000 Import Address Table
+             1400304E0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         2A5 GetModuleHandleW
+                         1BE FindResourceW
+                         5C7 SizeofResource
+                         3FA LoadResource
+                         40E LockResource
+                         28D GetLastError
+                          14 AddVectoredExceptionHandler
+                         5AB SetThreadStackGuarantee
+                         245 GetCurrentThread
+                         2E4 GetProcessHeap
+                         380 HeapFree
+                         383 HeapReAlloc
+                         246 GetCurrentThreadId
+                         578 SetLastError
+                         264 GetEnvironmentVariableW
+                         23A GetCurrentDirectoryW
+                         509 RtlCaptureContext
+                         241 GetCurrentProcess
+                         511 RtlLookupFunctionEntry
+                         626 WaitForSingleObjectEx
+                         3F4 LoadLibraryA
+                         2DD GetProcAddress
+                         68E lstrlenW
+                         242 GetCurrentProcessId
+                          F3 CreateMutexA
+                          9D CloseHandle
+                         4E6 ReleaseMutex
+                         64C WideCharToMultiByte
+                         518 RtlVirtualUnwind
+                         303 GetStdHandle
+                         225 GetConsoleMode
+                         229 GetConsoleOutputCP
+                         625 WaitForSingleObject
+                         423 MultiByteToWideChar
+                         65F WriteConsoleW
+                         37C HeapAlloc
+                         2A2 GetModuleHandleA
+                         1D0 FormatMessageW
+                         186 ExitProcess
+                          E6 CreateFileW
+                         569 SetFilePointerEx
+                         1C8 FlushFileBuffers
+                         385 HeapSize
+                         3E4 LCMapStringW
+                          B3 CompareStringW
+                         3F6 LoadLibraryExW
+                         61A VirtualProtect
+                         308 GetStringTypeW
+                         27A GetFileType
+                         593 SetStdHandle
+                         55A SetEnvironmentVariableW
+                         1D3 FreeEnvironmentStringsW
+                         262 GetEnvironmentStringsW
+                         1EA GetCPInfo
+                         2C6 GetOEMCP
+                         481 QueryPerformanceCounter
+                         31A GetSystemTimeAsFileTime
+                         39A InitializeSListHead
+                         5B8 SetUnhandledExceptionFilter
+                         301 GetStartupInfoW
+                         3B8 IsProcessorFeaturePresent
+                         517 RtlUnwindEx
+                         1C2 FlsAlloc
+                         1C4 FlsGetValue
+                         1C6 FlsSetValue
+                         1C3 FlsFree
+                         153 EncodePointer
+                         498 RaiseException
+                         157 EnterCriticalSection
+                         3F0 LeaveCriticalSection
+                         397 InitializeCriticalSectionEx
+                         12F DeleteCriticalSection
+                         513 RtlPcToFileHeader
+                         660 WriteFile
+                         2A1 GetModuleFileNameW
+                         5D8 TerminateProcess
+                         1D4 FreeLibrary
+                         2A4 GetModuleHandleExW
+                         1FF GetCommandLineA
+                         200 GetCommandLineW
+                         3B0 IsDebuggerPresent
+                         5FB UnhandledExceptionFilter
+                         19D FindClose
+                         1A3 FindFirstFileExW
+                         1B4 FindNextFileW
+                         3BE IsValidCodePage
+                         1DB GetACP
+
+    USER32.dll
+             1400222C0 Import Address Table
+             1400307A0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         299 MessageBoxW
+                         2BD PostQuitMessage
+                         29F MoveWindow
+                          7A CreateWindowExW
+                         394 SetWindowLongPtrW
+                          AB DefWindowProcW
+                         1F6 GetWindowLongPtrW
+                          C1 DispatchMessageW
+                         3D2 TranslateMessage
+                         193 GetMessageW
+                         3EC UpdateWindow
+                         3B1 ShowWindow
+                          B6 DestroyMenu
+                           C AppendMenuW
+                          75 CreatePopupMenu
+                          74 CreateMenu
+                         2EF RegisterClassW
+                         267 LoadCursorW
+                         39D SetWindowTextW
+                         32D SendMessageW
+
+    api-ms-win-core-synch-l1-2-0.dll
+             140022368 Import Address Table
+             140030848 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 WakeByAddressSingle
+                           0 WakeByAddressAll
+                           0 WaitOnAddress
+
+    ntdll.dll
+             140022388 Import Address Table
+             140030868 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         52C RtlNtStatusToDosError
+                         2A7 NtWriteFile
+
+  Summary
+
+        2000 .data
+        1000 .fptable
+        2000 .pdata
+       10000 .rdata
+        1000 .reloc
+       68000 .rsrc
+       21000 .text

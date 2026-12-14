@@ -1,0 +1,73 @@
+﻿{
+    "os":  {
+               "caption":  "Майкрософт Windows 10 Корпоративная LTSC",
+               "version":  "10.0.19044",
+               "build":  "19044",
+               "architecture":  "64-разрядная"
+           },
+    "computer":  {
+                     "model":  "MS-7D20",
+                     "ram_bytes":  34251907072,
+                     "free_ram_bytes":  16944541696
+                 },
+    "cpu":  {
+                "name":  "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+                "cores":  8,
+                "logical_processors":  16,
+                "max_clock_mhz":  2904
+            },
+    "disks":  [
+                  {
+                      "Number":  2,
+                      "FriendlyName":  "NE-512",
+                      "BusType":  "NVMe",
+                      "Size":  512110190592,
+                      "HealthStatus":  "Healthy"
+                  },
+                  {
+                      "Number":  0,
+                      "FriendlyName":  "TOSHIBA HDWD220",
+                      "BusType":  "SATA",
+                      "Size":  2000398934016,
+                      "HealthStatus":  "Healthy"
+                  }
+              ],
+    "partitions":  [
+                       {
+                           "DiskNumber":  2,
+                           "PartitionNumber":  1,
+                           "DriveLetter":  null,
+                           "Size":  104857600
+                       },
+                       {
+                           "DiskNumber":  2,
+                           "PartitionNumber":  2,
+                           "DriveLetter":  null,
+                           "Size":  16777216
+                       },
+                       {
+                           "DiskNumber":  2,
+                           "PartitionNumber":  3,
+                           "DriveLetter":  "C",
+                           "Size":  511439782912
+                       },
+                       {
+                           "DiskNumber":  2,
+                           "PartitionNumber":  4,
+                           "DriveLetter":  null,
+                           "Size":  546308096
+                       },
+                       {
+                           "DiskNumber":  0,
+                           "PartitionNumber":  1,
+                           "DriveLetter":  "D",
+                           "Size":  2000397795328
+                       }
+                   ],
+    "antivirus":  {
+                      "product_version":  "4.18.26020.6",
+                      "signature_version":  null
+                  },
+    "background":  "NOT_CONTROLLED: no standardized office document/browser scenario on development run",
+    "acceptance":  "NOT_NFR_015: 8 cores, 32 GiB RAM and system NVMe; required physical two-core 4 GiB local HDD stand"
+}

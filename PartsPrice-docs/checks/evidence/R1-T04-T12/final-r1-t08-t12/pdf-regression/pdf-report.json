@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "exe": "C:\\PartsPrice\\artifacts\\r1-t08-t12\\PartsPrice.exe",
+  "exe_sha256": "80E1A3522A1EFDB84581B546E0D0C6C04F260414997B9400503C1F3FFFDD7D6D",
+  "fixtures": [
+    {
+      "pages": 3,
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\proposal-3.pdf",
+      "sha256": "DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C",
+      "size_bytes": 92421,
+      "generation_us": 11717,
+      "peak_private_bytes": 4919296,
+      "font_embedded": true,
+      "unicode_copy_pypdf_xpdf_pymupdf": true,
+      "text_overlap": false,
+      "atomic_collision_preserved": true,
+      "render_contact": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\renders\\contact-3.png"
+    },
+    {
+      "pages": 10,
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\proposal-10.pdf",
+      "sha256": "5286A8ACE40A7A04D778DC906A3BA2634BF3134F5599DFDBE0D5B58C6FCC9226",
+      "size_bytes": 218524,
+      "generation_us": 33359,
+      "peak_private_bytes": 5636096,
+      "font_embedded": true,
+      "unicode_copy_pypdf_xpdf_pymupdf": true,
+      "text_overlap": false,
+      "atomic_collision_preserved": true,
+      "render_contact": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\renders\\contact-10.png"
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r1-t08-t12\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\own-3",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\proposal-3.pdf",
+        "3"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"path\":\"C:\\\\PartsPrice\\\\PartsPrice-docs\\\\checks\\\\evidence\\\\R1-T04-T12\\\\final-r1-t08-t12\\\\pdf-regression\\\\proposal-3.pdf\",\"sha256\":\"DD1685097E36827E9DBF43598923E83D6B9EECD3363B4935DAA14AA6EB5C250C\",\"size_bytes\":92421,\"pages\":3,\"generation_us\":11717,\"registered\":true}\n",
+      "stderr": "",
+      "elapsed_ms": 861.57,
+      "peak_private_bytes": 4919296
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r1-t08-t12\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\own-3",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\proposal-3.pdf",
+        "3"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "PDF_PUBLISH: Невозможно создать файл, так как он уже существует. (os error 183)\n",
+      "elapsed_ms": 62.762,
+      "peak_private_bytes": 4370432
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r1-t08-t12\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\own-10",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\proposal-10.pdf",
+        "10"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"path\":\"C:\\\\PartsPrice\\\\PartsPrice-docs\\\\checks\\\\evidence\\\\R1-T04-T12\\\\final-r1-t08-t12\\\\pdf-regression\\\\proposal-10.pdf\",\"sha256\":\"5286A8ACE40A7A04D778DC906A3BA2634BF3134F5599DFDBE0D5B58C6FCC9226\",\"size_bytes\":218524,\"pages\":10,\"generation_us\":33359,\"registered\":true}\n",
+      "stderr": "",
+      "elapsed_ms": 426.179,
+      "peak_private_bytes": 5636096
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r1-t08-t12\\PartsPrice.exe",
+        "--r0-t05",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\own-10",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T04-T12\\final-r1-t08-t12\\pdf-regression\\proposal-10.pdf",
+        "10"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "PDF_PUBLISH: Невозможно создать файл, так как он уже существует. (os error 183)\n",
+      "elapsed_ms": 133.52,
+      "peak_private_bytes": 5115904
+    }
+  ],
+  "second_windows_pc": "NOT_RUN: no second PC supplied"
+}

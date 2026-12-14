@@ -1,0 +1,15 @@
+﻿rustc 1.95.0 (59807616e 2026-04-14)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: x86_64-pc-windows-msvc
+release: 1.95.0
+LLVM version: 22.1.2
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+link.exe: C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe
+link.exe version: 14.52.37029.0
+rc.exe: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+rc.exe version: 10.0.26100.7705 (WinBuild.160101.0800)
+PE: C:\PartsPrice\artifacts\r0-t04\PartsPrice.exe
+Size: 2076160 bytes
+SHA-256: E5B6D4423C5F59D64CD4C53FC93EAE376B1DD26761501D4EFF67794A82CF8E52

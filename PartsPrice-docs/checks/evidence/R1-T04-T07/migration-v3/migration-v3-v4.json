@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "schema_before": 3,
+  "schema_after": 4,
+  "counts": {
+    "settings": 0,
+    "proposals": 5,
+    "proposal_versions": 5,
+    "proposal_groups": 1,
+    "proposal_lines": 1,
+    "export_records": 4,
+    "analog_links": 1,
+    "price_rules": 1
+  },
+  "migration_history": [
+    2,
+    3,
+    4
+  ],
+  "legacy_line": [
+    123,
+    "LEGACY-OFFER",
+    null,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "derived_version": [
+    1,
+    0,
+    0,
+    "Итог не является полной стоимостью всех запрошенных запчастей"
+  ],
+  "analog_normalization_version": "parts-number-v1",
+  "price_rules_preserved": true,
+  "commercial_snapshot_preserved": true,
+  "foreign_targets": [
+    "proposal_lines",
+    "supplier_orders"
+  ],
+  "pre_migration_backup_schema": 3,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "source_unchanged": true,
+  "source_sha256": "56F7AD579181E94E250307A0779F07FE2A95218411112599853EA3E76AA6B5A6",
+  "exe_sha256": "E208ACC0D20B02CFA1C066D61B0683114320A6977A836BDD9468038FC4EDC4DB"
+}

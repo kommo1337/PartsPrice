@@ -1,0 +1,192 @@
+﻿{
+    "task":  "R0-T02",
+    "status":  "PASS_PROTOTYPE",
+    "error":  null,
+    "os":  {
+               "caption":  "Майкрософт Windows 10 Корпоративная LTSC",
+               "version":  "10.0.19044",
+               "build":  "19044",
+               "architecture":  "64-разрядная"
+           },
+    "monitor_count":  1,
+    "exe_sha256":  "E5B6D4423C5F59D64CD4C53FC93EAE376B1DD26761501D4EFF67794A82CF8E52",
+    "startup_runs":  [
+                         {
+                             "iteration":  1,
+                             "visible_ms":  92,
+                             "private_bytes":  2908160,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  2,
+                             "visible_ms":  50,
+                             "private_bytes":  2916352,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  3,
+                             "visible_ms":  54,
+                             "private_bytes":  2936832,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  4,
+                             "visible_ms":  65,
+                             "private_bytes":  2949120,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         },
+                         {
+                             "iteration":  5,
+                             "visible_ms":  53,
+                             "private_bytes":  2932736,
+                             "exit_code":  0,
+                             "kind":  "warm_same_boot"
+                         }
+                     ],
+    "startup_scope":  "five warm launches in the same boot; cold reboot series belongs to the physical stand",
+    "worker_cycles":  [
+                          {
+                              "cycle":  1,
+                              "before":  2908160,
+                              "after":  2908160,
+                              "sampled_peak":  2953216
+                          },
+                          {
+                              "cycle":  2,
+                              "before":  2908160,
+                              "after":  2908160,
+                              "sampled_peak":  2953216
+                          },
+                          {
+                              "cycle":  3,
+                              "before":  2908160,
+                              "after":  2908160,
+                              "sampled_peak":  2953216
+                          }
+                      ],
+    "sampled_private_bytes_peak":  2953216,
+    "ordinary_memory_limit":  67108864,
+    "peak_memory_limit":  100663296,
+    "sort_iterations_ms":  [
+                               13.5746,
+                               6.0671,
+                               6.2055000000000007,
+                               5.9598,
+                               6.3558,
+                               5.7908,
+                               6.0100000000000007,
+                               6.0899,
+                               5.9948000000000006,
+                               6.0079,
+                               6.5846,
+                               6.1576,
+                               6.3562,
+                               5.4030000000000005,
+                               6.0298000000000007,
+                               5.8671000000000006,
+                               6.0906,
+                               6.0307,
+                               5.8224,
+                               5.1725,
+                               5.7711000000000006,
+                               6.8891,
+                               6.5351,
+                               6.2932000000000006,
+                               6.059,
+                               6.5052,
+                               5.8033,
+                               6.7742,
+                               5.7009,
+                               6.0205
+                           ],
+    "sort_p95_ms":  6.8891,
+    "dpi_results":  [
+                        {
+                            "dpi_sent":  96,
+                            "visible_controls":  11,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  884,
+                            "client_height":  541,
+                            "pass":  true
+                        },
+                        {
+                            "dpi_sent":  120,
+                            "visible_controls":  11,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  1109,
+                            "client_height":  691,
+                            "pass":  true
+                        },
+                        {
+                            "dpi_sent":  144,
+                            "visible_controls":  11,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  1334,
+                            "client_height":  841,
+                            "pass":  true
+                        },
+                        {
+                            "dpi_sent":  96,
+                            "visible_controls":  11,
+                            "clipped_controls":  [
+
+                                                 ],
+                            "client_width":  884,
+                            "client_height":  541,
+                            "pass":  true
+                        }
+                    ],
+    "dpi_scope":  "synthetic WM_DPICHANGED at 100/125/150%; physical monitor transitions not tested",
+    "accessible_names":  {
+                             "input":  "",
+                             "start":  "Фоновая проверка",
+                             "list":  "Технические строки"
+                         },
+    "msaa_names":  {
+                       "input":  "Номер детали. Enter запускает локальную фоновую проверку",
+                       "start":  "Фоновая проверка",
+                       "list":  "Технические строки, не коммерческие данные"
+                   },
+    "checks":  {
+                   "accessible_names":  true,
+                   "native_list":  true,
+                   "status_before_enter":  "Готово. Сеть не используется.",
+                   "status_after_enter":  "Выполняется локальная проверка; Enter и Tab доступны, Esc отменяет.",
+                   "input_retained_after_enter":  true,
+                   "enter_focus_handle":  10948776,
+                   "expected_input_handle":  10948776,
+                   "enter_starts_worker":  true,
+                   "tab_forward":  true,
+                   "escape_cancels":  true,
+                   "ui_responsive_during_worker":  true,
+                   "three_worker_cycles":  true,
+                   "no_monotonic_memory_growth":  true,
+                   "virtual_5000_rows":  true,
+                   "no_window_per_row":  true,
+                   "list_focus_after_navigation":  26150526,
+                   "expected_list_handle":  26150526,
+                   "initial_selection_copy":  "9\tТехническая строка 9\t9\tВиртуальный список",
+                   "selection_status":  "Скопированы только технические данные выбранной строки.",
+                   "sort_p95_under_100ms":  true,
+                   "selection_preserved":  true,
+                   "keyboard_copy":  true,
+                   "dpi_100_125_150_layout":  true,
+                   "per_monitor_v2_manifest":  true,
+                   "no_network_traffic":  true,
+                   "second_instance_rejected":  true,
+                   "no_service_or_autorun":  true,
+                   "clean_exit":  true,
+                   "memory_under_budget":  true,
+                   "all":  true
+               }
+}

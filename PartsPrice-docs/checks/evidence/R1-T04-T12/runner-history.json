@@ -1,0 +1,45 @@
+{
+  "status": "RESOLVED",
+  "final_report": "auto-summary.json",
+  "entries": [
+    {
+      "run": "auto-r1-t08-t12",
+      "failed_phase": "commercial postcondition",
+      "cause": "The new runner expected schema 5 from the retained R1-T04-T07 self-test, whose contract intentionally remains schema 4.",
+      "resolution": "Corrected the harness assertion; production executables were unchanged."
+    },
+    {
+      "run": "auto-r1-t04-t07",
+      "failed_phase": "inspect-commercial",
+      "cause": "The independent SQLite inspector had a fixed schema 5 expectation.",
+      "resolution": "Added an explicit expected schema with default 5 and used schema 4 for the historical candidate."
+    },
+    {
+      "run": "rerun-r1-t04-t07",
+      "failed_phase": "summary serialization",
+      "cause": "The v4 fixture executable was only assigned in the schema 5 branch; all functional phases had already passed.",
+      "resolution": "Made the path unconditional and the v4 report fields nullable for the baseline suite."
+    },
+    {
+      "run": "rerun-r1-t08-t12",
+      "failed_phase": "migration-v4 invocation",
+      "cause": "The common migration invocation added expected-schema, but verify-v4-migration.py did not yet accept it.",
+      "resolution": "Added the schema 5 parameter to the v4 verifier."
+    },
+    {
+      "run": "ui-smoke-r1-t08-t12",
+      "failed_tasks": ["R1-T08", "R1-T10", "R1-T11", "R1-T12"],
+      "cause": "Each stateful source fixture contained one pending recovery snapshot. A #32770 recovery dialog was confirmed before the main window became visible.",
+      "resolution": "Removed the snapshot only from disposable smoke copies for noninteractive create-close; source hashes remained unchanged. Final smoke passed for all five tasks."
+    }
+  ],
+  "removed_intermediate_directories": [
+    "auto-r1-t04-t07",
+    "auto-r1-t08-t12",
+    "rerun-r1-t04-t07",
+    "rerun-r1-t08-t12",
+    "ui-smoke-old-runner-check",
+    "ui-smoke-r1-t04-t07",
+    "ui-smoke-r1-t08-t12"
+  ]
+}

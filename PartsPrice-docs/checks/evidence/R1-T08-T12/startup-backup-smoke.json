@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "fixtures": {
+    "r1-t08": {
+      "sha256": "2290EBBF8E999D5830DB020108725E6F1DA14B6651754EC98DEC9BE5DF6570E1",
+      "active_version": [
+        2,
+        42000,
+        2,
+        3
+      ],
+      "stock_path_valid": true
+    },
+    "r1-t10": {
+      "sha256": "2290EBBF8E999D5830DB020108725E6F1DA14B6651754EC98DEC9BE5DF6570E1",
+      "active_version": [
+        2,
+        42000,
+        2,
+        3
+      ],
+      "stock_path_valid": true
+    },
+    "r1-t11": {
+      "sha256": "2290EBBF8E999D5830DB020108725E6F1DA14B6651754EC98DEC9BE5DF6570E1",
+      "active_version": [
+        2,
+        42000,
+        2,
+        3
+      ],
+      "stock_path_valid": true
+    },
+    "r1-t12": {
+      "sha256": "2290EBBF8E999D5830DB020108725E6F1DA14B6651754EC98DEC9BE5DF6570E1",
+      "active_version": [
+        2,
+        42000,
+        2,
+        3
+      ],
+      "stock_path_valid": true
+    }
+  },
+  "background_backup_after_window": true,
+  "startup_backup_count": 1,
+  "revision_matches_last_backup": true
+}

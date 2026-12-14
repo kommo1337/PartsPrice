@@ -1,0 +1,2 @@
+﻿{"status":"PASS","schema_version":3,"tables":23,"pragmas":"foreign_keys=1;journal_mode=wal;synchronous=2;cache_size=-2000;schema=3;connections=2","rollback":true,"schema_constraints":true,"commit_failure_rolled_back":true,"backup_while_reading":true,"backup_rotation":5,"corrupt_backup_rejected":true,"disk_full_rolled_back":true,"second_writer_rejected":true,"network_path_rejected":true,"migration_pass":true,"migration_rollback":true,"future_schema_read_only":true,"corrupt_database_rejected":true,"restore_pass":true,"temporary_recovery":true,"log_rotation":true}
+

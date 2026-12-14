@@ -1,0 +1,696 @@
+{
+  "source": "PartsPrice-docs/sklad.db",
+  "size_bytes": 49152,
+  "sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+  "last_write_time_ns": 1793789751571114400,
+  "access": "SQLite URI mode=ro&immutable=1",
+  "sqlite_inspection_version": "3.50.4",
+  "quick_check": [
+    "ok"
+  ],
+  "foreign_key_check": [],
+  "journal_mode": "delete",
+  "user_version": 0,
+  "application_id": 0,
+  "migrations": [
+    {
+      "MigrationId": "20261101110457_InitialCreate",
+      "ProductVersion": "8.0.22"
+    },
+    {
+      "MigrationId": "20261101122728_AddPhysicalParameters",
+      "ProductVersion": "8.0.22"
+    },
+    {
+      "MigrationId": "20261101161028_OptimizeSearchIndexes",
+      "ProductVersion": "8.0.22"
+    }
+  ],
+  "schema": [
+    {
+      "type": "index",
+      "name": "IX_Items_Code",
+      "tbl_name": "Items",
+      "sql": "CREATE UNIQUE INDEX \"IX_Items_Code\" ON \"Items\" (\"Code\")"
+    },
+    {
+      "type": "index",
+      "name": "IX_Operations_ItemId",
+      "tbl_name": "Operations",
+      "sql": "CREATE INDEX \"IX_Operations_ItemId\" ON \"Operations\" (\"ItemId\")"
+    },
+    {
+      "type": "index",
+      "name": "IX_PartNumbers_ItemId",
+      "tbl_name": "PartNumbers",
+      "sql": "CREATE INDEX \"IX_PartNumbers_ItemId\" ON \"PartNumbers\" (\"ItemId\")"
+    },
+    {
+      "type": "index",
+      "name": "IX_PartNumbers_NumberNormalized",
+      "tbl_name": "PartNumbers",
+      "sql": "CREATE INDEX \"IX_PartNumbers_NumberNormalized\" ON \"PartNumbers\" (\"NumberNormalized\")"
+    },
+    {
+      "type": "index",
+      "name": "IX_PartNumbers_NumberType_NumberNormalized",
+      "tbl_name": "PartNumbers",
+      "sql": "CREATE INDEX \"IX_PartNumbers_NumberType_NumberNormalized\" ON \"PartNumbers\" (\"NumberType\", \"NumberNormalized\")"
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex___EFMigrationsHistory_1",
+      "tbl_name": "__EFMigrationsHistory",
+      "sql": null
+    },
+    {
+      "type": "table",
+      "name": "Items",
+      "tbl_name": "Items",
+      "sql": "CREATE TABLE \"Items\" (\r\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Items\" PRIMARY KEY AUTOINCREMENT,\r\n    \"Code\" TEXT NOT NULL,\r\n    \"Name\" TEXT NOT NULL,\r\n    \"Manufacturer\" TEXT NULL,\r\n    \"Unit\" TEXT NOT NULL,\r\n    \"CarApplicability\" TEXT NULL,\r\n    \"Comment\" TEXT NULL\r\n, \"Diameter\" TEXT NULL, \"Thickness\" TEXT NULL, \"Width\" TEXT NULL)"
+    },
+    {
+      "type": "table",
+      "name": "Operations",
+      "tbl_name": "Operations",
+      "sql": "CREATE TABLE \"Operations\" (\r\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Operations\" PRIMARY KEY AUTOINCREMENT,\r\n    \"OperationType\" TEXT NOT NULL,\r\n    \"ItemId\" INTEGER NOT NULL,\r\n    \"Quantity\" INTEGER NOT NULL,\r\n    \"CreatedAt\" TEXT NOT NULL,\r\n    \"Comment\" TEXT NULL,\r\n    CONSTRAINT \"FK_Operations_Items_ItemId\" FOREIGN KEY (\"ItemId\") REFERENCES \"Items\" (\"Id\") ON DELETE CASCADE\r\n)"
+    },
+    {
+      "type": "table",
+      "name": "PartNumbers",
+      "tbl_name": "PartNumbers",
+      "sql": "CREATE TABLE \"PartNumbers\" (\r\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK_PartNumbers\" PRIMARY KEY AUTOINCREMENT,\r\n    \"ItemId\" INTEGER NOT NULL,\r\n    \"NumberType\" TEXT NOT NULL,\r\n    \"NumberRaw\" TEXT NOT NULL,\r\n    \"NumberNormalized\" TEXT NOT NULL,\r\n    \"Comment\" TEXT NULL,\r\n    CONSTRAINT \"FK_PartNumbers_Items_ItemId\" FOREIGN KEY (\"ItemId\") REFERENCES \"Items\" (\"Id\") ON DELETE CASCADE\r\n)"
+    },
+    {
+      "type": "table",
+      "name": "__EFMigrationsHistory",
+      "tbl_name": "__EFMigrationsHistory",
+      "sql": "CREATE TABLE \"__EFMigrationsHistory\" (\r\n    \"MigrationId\" TEXT NOT NULL CONSTRAINT \"PK___EFMigrationsHistory\" PRIMARY KEY,\r\n    \"ProductVersion\" TEXT NOT NULL\r\n)"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "tbl_name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    }
+  ],
+  "counts": {
+    "Items": 7,
+    "PartNumbers": 43,
+    "Operations": 7
+  },
+  "number_types": [
+    {
+      "NumberType": "OEM",
+      "count": 42
+    },
+    {
+      "NumberType": "Аналог",
+      "count": 1
+    }
+  ],
+  "operation_types": [
+    {
+      "OperationType": "Приход",
+      "Quantity": 1,
+      "count": 1
+    },
+    {
+      "OperationType": "Приход",
+      "Quantity": 2,
+      "count": 1
+    },
+    {
+      "OperationType": "Приход",
+      "Quantity": 3,
+      "count": 3
+    },
+    {
+      "OperationType": "Приход",
+      "Quantity": 4,
+      "count": 1
+    },
+    {
+      "OperationType": "Приход",
+      "Quantity": 7,
+      "count": 1
+    }
+  ],
+  "units": [
+    {
+      "Unit": "Шт",
+      "count": 7
+    }
+  ],
+  "items": [
+    {
+      "Id": 1,
+      "Code": "OFL0011",
+      "Name": "Масляный фильтр",
+      "Manufacturer": "MANN-Filter",
+      "Unit": "Шт",
+      "CarApplicability": "Skoda",
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    },
+    {
+      "Id": 2,
+      "Code": "JL19-0",
+      "Name": "Рулевая тяга",
+      "Manufacturer": "JIKU",
+      "Unit": "Шт",
+      "CarApplicability": "SKODA Jesko 1.4",
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    },
+    {
+      "Id": 3,
+      "Code": "OM37910",
+      "Name": "Масляный фильтр",
+      "Manufacturer": "BIG-Filter",
+      "Unit": "Шт",
+      "CarApplicability": "Polo V",
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    },
+    {
+      "Id": 12,
+      "Code": "KLF1256",
+      "Name": "Салонный фильтр угольный",
+      "Manufacturer": "HifloFilter",
+      "Unit": "Шт",
+      "CarApplicability": "Кокояка",
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    },
+    {
+      "Id": 13,
+      "Code": "FL1233",
+      "Name": "Масляный фильтр",
+      "Manufacturer": "MAn",
+      "Unit": "Шт",
+      "CarApplicability": null,
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    },
+    {
+      "Id": 14,
+      "Code": "FL79821",
+      "Name": "Масляный фильтр",
+      "Manufacturer": "HifloFilter",
+      "Unit": "Шт",
+      "CarApplicability": "Honda Jaz",
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    },
+    {
+      "Id": 15,
+      "Code": "MA4770",
+      "Name": "Фильтр воздушный",
+      "Manufacturer": "Marshall",
+      "Unit": "Шт",
+      "CarApplicability": "LEXUS ES VII, TOYOTA CAMRY VIII, TOYOTA HIGHLANDER IV, TOYOTA RAV4 V",
+      "Comment": null,
+      "Diameter": null,
+      "Thickness": null,
+      "Width": null
+    }
+  ],
+  "part_numbers": [
+    {
+      "Id": 1,
+      "ItemId": 1,
+      "NumberType": "OEM",
+      "NumberRaw": "Z09712DDA",
+      "NumberNormalized": "Z09712DDA",
+      "Comment": null
+    },
+    {
+      "Id": 2,
+      "ItemId": 1,
+      "NumberType": "OEM",
+      "NumberRaw": "JDJA-8ADFF",
+      "NumberNormalized": "JDJA8ADFF",
+      "Comment": null
+    },
+    {
+      "Id": 3,
+      "ItemId": 3,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-25020",
+      "NumberNormalized": "TOYOTA1780125020",
+      "Comment": null
+    },
+    {
+      "Id": 4,
+      "ItemId": 3,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-F0050",
+      "NumberNormalized": "TOYOTA17801F0050",
+      "Comment": null
+    },
+    {
+      "Id": 5,
+      "ItemId": 3,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-F0060",
+      "NumberNormalized": "TOYOTA17801F0060",
+      "Comment": null
+    },
+    {
+      "Id": 6,
+      "ItemId": 3,
+      "NumberType": "Аналог",
+      "NumberRaw": "56996",
+      "NumberNormalized": "56996",
+      "Comment": null
+    },
+    {
+      "Id": 7,
+      "ItemId": 1,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-F0060",
+      "NumberNormalized": "TOYOTA17801F0060",
+      "Comment": null
+    },
+    {
+      "Id": 11,
+      "ItemId": 12,
+      "NumberType": "OEM",
+      "NumberRaw": "OE123441",
+      "NumberNormalized": "OE123441",
+      "Comment": null
+    },
+    {
+      "Id": 12,
+      "ItemId": 13,
+      "NumberType": "OEM",
+      "NumberRaw": "ываывааыаывываыва",
+      "NumberNormalized": "ЫВАЫВААЫАЫВЫВАЫВА",
+      "Comment": null
+    },
+    {
+      "Id": 13,
+      "ItemId": 13,
+      "NumberType": "OEM",
+      "NumberRaw": "выа",
+      "NumberNormalized": "ВЫА",
+      "Comment": null
+    },
+    {
+      "Id": 14,
+      "ItemId": 13,
+      "NumberType": "OEM",
+      "NumberRaw": "ыва",
+      "NumberNormalized": "ЫВА",
+      "Comment": null
+    },
+    {
+      "Id": 15,
+      "ItemId": 13,
+      "NumberType": "OEM",
+      "NumberRaw": "вы",
+      "NumberNormalized": "ВЫ",
+      "Comment": null
+    },
+    {
+      "Id": 16,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 48820-06040",
+      "NumberNormalized": "TOYOTA4882006040",
+      "Comment": null
+    },
+    {
+      "Id": 17,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 48820-0E010",
+      "NumberNormalized": "TOYOTA488200E010",
+      "Comment": null
+    },
+    {
+      "Id": 18,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 48820-28050",
+      "NumberNormalized": "TOYOTA4882028050",
+      "Comment": null
+    },
+    {
+      "Id": 19,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 48820-33030",
+      "NumberNormalized": "TOYOTA4882033030",
+      "Comment": null
+    },
+    {
+      "Id": 20,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "BMW MD322508",
+      "NumberNormalized": "BMWMD322508",
+      "Comment": null
+    },
+    {
+      "Id": 21,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Bedford 94430411",
+      "NumberNormalized": "BEDFORD94430411",
+      "Comment": null
+    },
+    {
+      "Id": 22,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Chery/Exeed SMD136466V",
+      "NumberNormalized": "CHERYEXEEDSMD136466V",
+      "Comment": null
+    },
+    {
+      "Id": 23,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Chrysler 4186165",
+      "NumberNormalized": "CHRYSLER4186165",
+      "Comment": null
+    },
+    {
+      "Id": 24,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Citroen/Peugeot 1680086980",
+      "NumberNormalized": "CITROENPEUGEOT1680086980",
+      "Comment": null
+    },
+    {
+      "Id": 25,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Fiat/Alfa/Lancia 4294838",
+      "NumberNormalized": "FIATALFALANCIA4294838",
+      "Comment": null
+    },
+    {
+      "Id": 26,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Ford 5021023",
+      "NumberNormalized": "FORD5021023",
+      "Comment": null
+    },
+    {
+      "Id": 27,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "GM 650393",
+      "NumberNormalized": "GM650393",
+      "Comment": null
+    },
+    {
+      "Id": 28,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "GMC 93156093",
+      "NumberNormalized": "GMC93156093",
+      "Comment": null
+    },
+    {
+      "Id": 29,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Great Wall SMD136466",
+      "NumberNormalized": "GREATWALLSMD136466",
+      "Comment": null
+    },
+    {
+      "Id": 30,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Haval/GWM SMD136466",
+      "NumberNormalized": "HAVALGWMSMD136466",
+      "Comment": null
+    },
+    {
+      "Id": 31,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Honda 15410-MJ0-405",
+      "NumberNormalized": "HONDA15410MJ0405",
+      "Comment": null
+    },
+    {
+      "Id": 32,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Hyundai/Kia ORF0323802B",
+      "NumberNormalized": "HYUNDAIKIAORF0323802B",
+      "Comment": null
+    },
+    {
+      "Id": 33,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Isuzu K4662010",
+      "NumberNormalized": "ISUZUK4662010",
+      "Comment": null
+    },
+    {
+      "Id": 34,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Komatsu 12915035151",
+      "NumberNormalized": "KOMATSU12915035151",
+      "Comment": null
+    },
+    {
+      "Id": 35,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Pitwork AY100-MT029",
+      "NumberNormalized": "PITWORKAY100MT029",
+      "Comment": null
+    },
+    {
+      "Id": 36,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Proton 414505",
+      "NumberNormalized": "PROTON414505",
+      "Comment": null
+    },
+    {
+      "Id": 37,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Vauxhall 97209306",
+      "NumberNormalized": "VAUXHALL97209306",
+      "Comment": null
+    },
+    {
+      "Id": 38,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "Volvo 650393",
+      "NumberNormalized": "VOLVO650393",
+      "Comment": null
+    },
+    {
+      "Id": 39,
+      "ItemId": 14,
+      "NumberType": "OEM",
+      "NumberRaw": "ZOTYE T6001017011001B112714",
+      "NumberNormalized": "ZOTYET6001017011001B112714",
+      "Comment": null
+    },
+    {
+      "Id": 40,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-25020",
+      "NumberNormalized": "TOYOTA1780125020",
+      "Comment": null
+    },
+    {
+      "Id": 41,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-F0050",
+      "NumberNormalized": "TOYOTA17801F0050",
+      "Comment": null
+    },
+    {
+      "Id": 42,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801-F0060",
+      "NumberNormalized": "TOYOTA17801F0060",
+      "Comment": null
+    },
+    {
+      "Id": 43,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "Chery/Exeed A211109111",
+      "NumberNormalized": "CHERYEXEEDA211109111",
+      "Comment": null
+    },
+    {
+      "Id": 44,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 17801F0070",
+      "NumberNormalized": "TOYOTA17801F0070",
+      "Comment": null
+    },
+    {
+      "Id": 45,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "A 266 094 00 04",
+      "NumberNormalized": "A2660940004",
+      "Comment": null
+    },
+    {
+      "Id": 46,
+      "ItemId": 15,
+      "NumberType": "OEM",
+      "NumberRaw": "Toyota 1780125020TM",
+      "NumberNormalized": "TOYOTA1780125020TM",
+      "Comment": null
+    }
+  ],
+  "operations": [
+    {
+      "Id": 1,
+      "OperationType": "Приход",
+      "ItemId": 2,
+      "Quantity": 4,
+      "CreatedAt": "2026-11-01 15:48:27.1994863",
+      "Comment": null
+    },
+    {
+      "Id": 2,
+      "OperationType": "Приход",
+      "ItemId": 2,
+      "Quantity": 1,
+      "CreatedAt": "2026-11-01 17:31:17.9147124",
+      "Comment": null
+    },
+    {
+      "Id": 3,
+      "OperationType": "Приход",
+      "ItemId": 3,
+      "Quantity": 3,
+      "CreatedAt": "2026-11-01 19:51:12.8599632",
+      "Comment": null
+    },
+    {
+      "Id": 4,
+      "OperationType": "Приход",
+      "ItemId": 3,
+      "Quantity": 7,
+      "CreatedAt": "2026-11-01 20:08:02.9265443",
+      "Comment": null
+    },
+    {
+      "Id": 5,
+      "OperationType": "Приход",
+      "ItemId": 1,
+      "Quantity": 3,
+      "CreatedAt": "2026-11-01 20:28:13.3311407",
+      "Comment": null
+    },
+    {
+      "Id": 6,
+      "OperationType": "Приход",
+      "ItemId": 14,
+      "Quantity": 3,
+      "CreatedAt": "2026-11-04 12:46:31.1170547",
+      "Comment": null
+    },
+    {
+      "Id": 7,
+      "OperationType": "Приход",
+      "ItemId": 15,
+      "Quantity": 2,
+      "CreatedAt": "2026-11-04 12:51:20.6889279",
+      "Comment": null
+    }
+  ],
+  "expected_stock": [
+    {
+      "Code": "OFL0011",
+      "Name": "Масляный фильтр",
+      "operations": 1,
+      "available_qty": 3
+    },
+    {
+      "Code": "JL19-0",
+      "Name": "Рулевая тяга",
+      "operations": 2,
+      "available_qty": 5
+    },
+    {
+      "Code": "OM37910",
+      "Name": "Масляный фильтр",
+      "operations": 2,
+      "available_qty": 10
+    },
+    {
+      "Code": "KLF1256",
+      "Name": "Салонный фильтр угольный",
+      "operations": 0,
+      "available_qty": 0
+    },
+    {
+      "Code": "FL1233",
+      "Name": "Масляный фильтр",
+      "operations": 0,
+      "available_qty": 0
+    },
+    {
+      "Code": "FL79821",
+      "Name": "Масляный фильтр",
+      "operations": 1,
+      "available_qty": 3
+    },
+    {
+      "Code": "MA4770",
+      "Name": "Фильтр воздушный",
+      "operations": 1,
+      "available_qty": 2
+    }
+  ],
+  "normalized_examples": {
+    "JDJA-8ADFF": "jdja8adff",
+    "Toyota 17801-25020": "toyota1780125020",
+    "A 266 094 00 04": "a2660940004"
+  },
+  "reference_assertions": {
+    "source_sha256": true,
+    "quick_check": true,
+    "foreign_keys": true,
+    "migrations": true,
+    "counts": true,
+    "operation_types": true,
+    "number_types": true,
+    "units": true,
+    "expected_quantities": true,
+    "unique_codes": true
+  }
+}

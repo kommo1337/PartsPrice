@@ -1,0 +1,5 @@
+requirements: 323
+acceptance tests: 75
+implementation tasks: 42
+source numbered points covered: 350/350
+OK: documentation structural checks passed
