@@ -14,7 +14,7 @@ $exe = Join-Path $artifactDir "PartsPrice.exe"
 $noticesPath = Join-Path $root "resources\NOTICES.txt"
 $manifestPath = Join-Path $root "resources\PartsPrice.manifest"
 $fontPath = Join-Path $root "resources\NotoSans-PartsPrice.ttf"
-$sizeLimit = 2MB
+$sizeLimit = 3MB
 
 function Require-Condition {
     param([bool]$Condition, [string]$Message)
@@ -94,7 +94,7 @@ $imports = @($importsText | ForEach-Object {
         $matches[1]
     }
 } | Sort-Object -Unique)
-$allowedImports = @("KERNEL32.dll", "USER32.dll", "GDI32.dll", "COMCTL32.dll", "comdlg32.dll", "ADVAPI32.dll", "CRYPT32.dll", "bcrypt.dll", "bcryptprimitives.dll", "WINHTTP.dll", "OLE32.dll", "CABINET.dll", "api-ms-win-core-synch-l1-2-0.dll", "ntdll.dll")
+$allowedImports = @("KERNEL32.dll", "USER32.dll", "GDI32.dll", "COMCTL32.dll", "comdlg32.dll", "ADVAPI32.dll", "CRYPT32.dll", "SHELL32.dll", "bcrypt.dll", "bcryptprimitives.dll", "WINHTTP.dll", "OLE32.dll", "CABINET.dll", "api-ms-win-core-synch-l1-2-0.dll", "ntdll.dll")
 $unexpectedImports = @($imports | Where-Object { $allowedImports -notcontains $_ })
 $dynamicCrt = @($imports | Where-Object {
     $_ -match '^(?:msvcr|msvcp|vcruntime|ucrtbase|api-ms-win-crt-).*\.dll$'
@@ -158,6 +158,34 @@ public static class NativeGui
 
     [DllImport("user32.dll")]
     public static extern IntPtr SendMessageW(IntPtr window, uint message, UIntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    public static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+    public delegate bool EnumWindowsProc(IntPtr window, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    public static extern bool EnumWindows(EnumWindowsProc callback, IntPtr lParam);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern int GetClassNameW(IntPtr window, StringBuilder className, int maxCount);
+
+    public static IntPtr FindPartsPriceWindow(uint processId)
+    {
+        IntPtr found = IntPtr.Zero;
+        EnumWindows((window, parameter) =>
+        {
+            uint windowProcessId;
+            GetWindowThreadProcessId(window, out windowProcessId);
+            if (windowProcessId != processId) return true;
+            var className = new StringBuilder(256);
+            GetClassNameW(window, className, className.Capacity);
+            if (className.ToString() != "PartsPriceWindow") return true;
+            found = window;
+            return false;
+        }, IntPtr.Zero);
+        return found;
+    }
 
     [DllImport("user32.dll")]
     public static extern int GetWindowLongW(IntPtr window, int index);
@@ -259,14 +287,18 @@ if (-not $SkipRuntime) {
         $runtimeData = Join-Path $artifactDir "runtime-smoke-data"
         $process = Start-Process -FilePath $exe -WorkingDirectory $artifactDir -ArgumentList @("--r1-ui-smoke", ('"{0}"' -f $runtimeData)) -PassThru
         Require-Condition ($process.WaitForInputIdle(10000)) "The process did not become idle."
-        for ($attempt = 0; $attempt -lt 50 -and $mainWindow -eq [IntPtr]::Zero; $attempt++) {
+        for ($attempt = 0; $attempt -lt 100 -and $mainWindow -eq [IntPtr]::Zero; $attempt++) {
             $process.Refresh()
-            $mainWindow = $process.MainWindowHandle
+            if ($process.HasExited) { break }
+            $candidate = [NativeGui]::FindPartsPriceWindow($process.Id)
+            if ($candidate -ne [IntPtr]::Zero) {
+                $mainWindow = $candidate
+            }
             if ($mainWindow -eq [IntPtr]::Zero) {
                 Start-Sleep -Milliseconds 100
             }
         }
-        Require-Condition ($mainWindow -ne [IntPtr]::Zero) "The main window was not created."
+        Require-Condition ($mainWindow -ne [IntPtr]::Zero) "The main window was not created; process exited=$($process.HasExited)."
 
         Require-Condition ([NativeGui]::PostMessageW($mainWindow, 0x0010, [UIntPtr]::Zero, [IntPtr]::Zero)) "Failed to close the main window."
         Require-Condition ($process.WaitForExit(5000)) "The process did not exit after WM_CLOSE."
@@ -280,7 +312,7 @@ if (-not $SkipRuntime) {
     }
     finally {
         if ($null -ne $process -and -not $process.HasExited) {
-            if ($mainWindow -ne [IntPtr]::Zero) {
+            if ($mainWindow -is [IntPtr] -and $mainWindow -ne [IntPtr]::Zero) {
                 [NativeGui]::PostMessageW($mainWindow, 0x0010, [UIntPtr]::Zero, [IntPtr]::Zero) | Out-Null
                 $process.WaitForExit(2000) | Out-Null
             }

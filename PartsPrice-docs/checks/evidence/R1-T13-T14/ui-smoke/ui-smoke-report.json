@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "scope": "noninteractive window create/inspect/close only; no USER_UI scenario, HID, visual/DPI acceptance or benchmark",
+  "exe": "C:\\PartsPrice\\artifacts\\r1-t13-t14\\PartsPrice.exe",
+  "exe_sha256": "1B9C9BF4875BC491C799871C72C8F6356C97DAA0E84882A2B8E91B84F63EB8B7",
+  "os": "Windows-10-10.0.19044-SP0",
+  "windows_version": [
+    10,
+    0,
+    19044,
+    2,
+    ""
+  ],
+  "user_ui": "NOT_RUN",
+  "benchmark": "NOT_RUN",
+  "results": [
+    {
+      "task": "R1-T13",
+      "scope": "window_create_close_smoke_only",
+      "source": {
+        "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\ui-fixtures\\ui-r1-t10\\partsprice.db",
+        "sha256_before": "37667397386B10B85A8379B7B32C8FAB07B1A25E776F6E6C58C80BBB74E598AF",
+        "sha256_after": "37667397386B10B85A8379B7B32C8FAB07B1A25E776F6E6C58C80BBB74E598AF",
+        "pending_recovery_snapshots_removed_from_copy": 1,
+        "prepared_copy_sha256": "109B408628259514D2DD477EDF6D0CCC9FF45630B7CA6BE5590E90F11A1E582D"
+      },
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Проверка изменений и backup выполняются после открытия окна в фоне…",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "EA0E89ECD22E8A67802D04810779D3BEFDDAA8A6CE290586CB8F959BB2CCEBEB"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    },
+    {
+      "task": "R1-T14",
+      "scope": "window_create_close_smoke_only",
+      "source": {
+        "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\ui-fixtures\\ui-r1-t11\\partsprice.db",
+        "sha256_before": "37667397386B10B85A8379B7B32C8FAB07B1A25E776F6E6C58C80BBB74E598AF",
+        "sha256_after": "37667397386B10B85A8379B7B32C8FAB07B1A25E776F6E6C58C80BBB74E598AF",
+        "pending_recovery_snapshots_removed_from_copy": 1,
+        "prepared_copy_sha256": "109B408628259514D2DD477EDF6D0CCC9FF45630B7CA6BE5590E90F11A1E582D"
+      },
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Проверка изменений и backup выполняются после открытия окна в фоне…",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "EA0E89ECD22E8A67802D04810779D3BEFDDAA8A6CE290586CB8F959BB2CCEBEB"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    }
+  ]
+}

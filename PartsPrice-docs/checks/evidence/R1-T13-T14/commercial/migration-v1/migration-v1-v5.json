@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v1-final\\v1-upgrade\\backups\\pre-migration-v1-1797195532780-8928-1.db",
+  "source_sha256": "6098CFFDEEE7E30C735F3181915C49E129C19F9BD25611203AD0053FE71588D5",
+  "settings_preserved": 6,
+  "schema_before": 1,
+  "schema_after": 5,
+  "migration_history": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pre_migration_backup": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\migration-v1\\v1-upgrade\\backups\\pre-migration-v1-1797275140299-21452-1.db",
+  "pre_migration_backup_schema": 1,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "source_unchanged": true,
+  "exe_sha256": "1B9C9BF4875BC491C799871C72C8F6356C97DAA0E84882A2B8E91B84F63EB8B7"
+}

@@ -4,7 +4,9 @@ mod accessibility;
 mod analogs;
 mod bench;
 mod client;
+mod coordinator;
 mod db;
+mod errors;
 mod forms;
 mod history;
 mod http;
@@ -12,13 +14,17 @@ mod input;
 mod mvp_selftest;
 mod numbers;
 mod offers;
+mod ops_selftest;
 mod pdf;
 mod pricing;
 mod proposals;
+mod r2_selftest;
 mod recovery;
+mod response;
 mod security;
 mod selftest;
 mod sha256;
+mod sources;
 mod stock;
 mod ui;
 mod win32;
@@ -76,6 +82,105 @@ fn run() -> Result<u8, String> {
         }
         .map_err(|error| error.to_string())?;
         println!("{report}");
+        return Ok(0);
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t02-read")
+    {
+        if !(3..=5).contains(&arguments.len()) {
+            return Err(
+                "Usage: PartsPrice.exe --r2-t02-read <https-url> [deadline-ms] [--post-read-only]"
+                    .to_string(),
+            );
+        }
+        let url = arguments[2]
+            .to_str()
+            .ok_or_else(|| "The URL must be Unicode".to_string())?;
+        let deadline =
+            arguments
+                .get(3)
+                .and_then(|value| value.to_str())
+                .map_or(Ok(5000), |value| {
+                    value
+                        .parse::<u64>()
+                        .map_err(|_| "Deadline must be milliseconds".to_string())
+                })?;
+        let post = arguments
+            .get(4)
+            .is_some_and(|value| value == "--post-read-only");
+        if arguments.len() == 5 && !post {
+            return Err("Unknown read-only option".to_string());
+        }
+        let (report, success) = http::r2_diagnostic(url, deadline, post);
+        println!("{report}");
+        return Ok(if success { 0 } else { 2 });
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t02-cancel")
+    {
+        if !(3..=4).contains(&arguments.len()) {
+            return Err(
+                "Usage: PartsPrice.exe --r2-t02-cancel <https-loopback-url> [cancel-after-ms]"
+                    .to_string(),
+            );
+        }
+        let url = arguments[2]
+            .to_str()
+            .ok_or_else(|| "The URL must be Unicode".to_string())?;
+        let delay_ms =
+            arguments
+                .get(3)
+                .and_then(|value| value.to_str())
+                .map_or(Ok(50), |value| {
+                    value
+                        .parse::<u64>()
+                        .map_err(|_| "Cancel delay must be milliseconds".to_string())
+                })?;
+        if !(1..=5000).contains(&delay_ms) {
+            return Err("Cancel delay must be between 1 and 5000 ms".to_string());
+        }
+        let (report, cancelled) = http::r2_cancel_diagnostic(url, delay_ms);
+        println!("{report}");
+        return Ok(if cancelled { 2 } else { 1 });
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t01-t04")
+    {
+        if arguments.len() != 3 {
+            return Err("Usage: PartsPrice.exe --r2-t01-t04 <absolute-test-directory>".to_string());
+        }
+        println!(
+            "{}",
+            r2_selftest::run(std::path::Path::new(&arguments[2]))
+                .map_err(|error| error.to_string())?
+        );
+        return Ok(0);
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t02-deadline")
+    {
+        if arguments.len() != 2 {
+            return Err("Usage: PartsPrice.exe --r2-t02-deadline".to_string());
+        }
+        println!(
+            "{}",
+            r2_selftest::deadline_report().map_err(|error| error.to_string())?
+        );
+        return Ok(0);
+    }
+    if arguments.get(1).is_some_and(|value| value == "--r1-t13") {
+        if arguments.len() != 3 {
+            return Err("Usage: PartsPrice.exe --r1-t13 <absolute-test-directory>".to_string());
+        }
+        println!(
+            "{}",
+            ops_selftest::run(std::path::Path::new(&arguments[2]))
+                .map_err(|error| error.to_string())?
+        );
         return Ok(0);
     }
     if arguments

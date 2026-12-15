@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "phases": {
+    "notices": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 21.541
+    },
+    "commercial": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 3015.407
+    },
+    "mvp": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 8717.868
+    },
+    "ops": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 1140.594
+    },
+    "client-export": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 3228.522
+    },
+    "v4-fixture": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 3091.19
+    },
+    "storage": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 7613.088
+    },
+    "unicode-path": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 508.864
+    },
+    "inspect-commercial": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 61.928
+    },
+    "inspect-storage": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 62.367
+    },
+    "migration-v1": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 1355.823
+    },
+    "migration-v2": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 1204.244
+    },
+    "migration-v3": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 1252.237
+    },
+    "migration-v4": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 934.317
+    },
+    "local-regression": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 2238.803
+    },
+    "stock-regression": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 15959.557
+    },
+    "pdf-regression": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 6439.0
+    }
+  }
+}

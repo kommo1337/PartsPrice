@@ -160,6 +160,13 @@ const ID_RECENT: usize = 1151;
 const ID_GROUP_TOGGLE: usize = 1152;
 const ID_ORDERS: usize = 1153;
 const ID_INPUT_MODE: usize = 1154;
+const ID_SOURCES: usize = 1155;
+const ID_SOURCE_CHECK: usize = 1156;
+const ID_SOURCE_ENABLE: usize = 1157;
+const ID_SOURCE_DISABLE: usize = 1158;
+const ID_SOURCE_CAPABILITY: usize = 1159;
+const ID_SOURCE_FALLBACK: usize = 1160;
+const ID_SOURCE_RETRY: usize = 1161;
 const NOTICES_RESOURCE_ID: usize = 1000;
 const RT_RCDATA: usize = 10;
 const DEMO_ROWS: usize = 5000;
@@ -248,6 +255,7 @@ enum Job {
         indices: Vec<u32>,
     },
     StockImport(std::path::PathBuf),
+    SourceCheck([u8; 16]),
     StockSearch {
         batch: crate::input::Batch,
         number_type: crate::input::NumberType,
@@ -273,6 +281,7 @@ enum WorkerMessage {
     },
     StockReady(Result<crate::db::StockSearchResult, String>),
     StockImported(Result<String, String>),
+    SourceChecked(Result<crate::sources::CheckResult, String>),
 }
 
 #[derive(Default)]
@@ -318,6 +327,9 @@ struct App {
     suspend_dirty: bool,
     diagnostic_preview: Option<String>,
     multiline_input: bool,
+    online_search: Option<crate::coordinator::Search>,
+    online_receiver: Option<Receiver<crate::coordinator::Event>>,
+    online_view: crate::coordinator::View,
 }
 
 impl App {
@@ -358,6 +370,9 @@ impl App {
             suspend_dirty: false,
             diagnostic_preview: None,
             multiline_input: true,
+            online_search: None,
+            online_receiver: None,
+            online_view: crate::coordinator::View::default(),
         }
     }
 
@@ -904,7 +919,7 @@ impl App {
     }
 
     fn set_status(&self, text: &str) {
-        let text = wide(text);
+        let text = wide(&crate::errors::present(text));
         unsafe {
             SetWindowTextW(self.controls.status, text.as_ptr());
         }
@@ -1104,6 +1119,7 @@ impl App {
     }
 
     fn start_search(&mut self) {
+        self.stop_online();
         let input = unsafe { GetDlgItem(self.window, 1201) };
         let text = match control_text(input) {
             Ok(text) => text,
@@ -1195,6 +1211,7 @@ impl App {
         let include_analogs =
             unsafe { SendMessageW(self.controls.search_mode, CB_GETCURSEL, 0, 0) } == 1;
         self.set_status(&status);
+        self.start_online();
         self.start_job(
             Job::StockSearch {
                 batch,
@@ -1203,6 +1220,448 @@ impl App {
             },
             "Выполняется проверка файла и локальный поиск склада…",
         );
+    }
+
+    fn start_online(&mut self) {
+        let (sender, receiver) = mpsc::channel();
+        let sources = self
+            .storage
+            .lock()
+            .map_err(|_| "Хранилище недоступно".to_string())
+            .and_then(|storage| {
+                crate::sources::Registry::load(&storage)
+                    .map(|registry| registry.searchable_sources(&storage))
+                    .map_err(|error| error.to_string())
+            });
+        let sources = match sources {
+            Ok(sources) => sources,
+            Err(error) => {
+                self.set_status(&error);
+                return;
+            }
+        };
+        match crate::coordinator::Search::start(
+            self.draft.groups.clone(),
+            sources,
+            crate::coordinator::DEFAULT_DEADLINE_MS,
+            sender,
+        ) {
+            Ok(search) => {
+                self.online_view.begin(search.id);
+                self.online_receiver = Some(receiver);
+                self.online_search = Some(search);
+            }
+            Err(error) => self.set_status(&error),
+        }
+    }
+
+    fn stop_online(&mut self) {
+        if let Some(mut search) = self.online_search.take() {
+            search.shutdown();
+            for (_, (state, _)) in self.online_view.states.iter_mut() {
+                if !state.terminal() {
+                    *state = crate::coordinator::SourceState::Cancelled;
+                }
+            }
+        }
+        if let Some(receiver) = self.online_receiver.take() {
+            for event in receiver.try_iter() {
+                self.online_view.apply(event);
+            }
+        }
+        self.merge_online_rows();
+    }
+
+    fn poll_online(&mut self) {
+        let events: Vec<_> = self
+            .online_receiver
+            .as_ref()
+            .map(|receiver| receiver.try_iter().take(256).collect())
+            .unwrap_or_default();
+        let mut changed = false;
+        for event in events {
+            changed |= self.online_view.apply(event);
+        }
+        if changed {
+            self.merge_online_rows();
+            let summary = self.source_summary();
+            self.set_status(&summary);
+        }
+    }
+
+    fn sync_online_choice(&mut self) {
+        for selected in self.draft.offers.iter().filter(|offer| {
+            matches!(
+                offer.source_type,
+                crate::offers::SourceType::OnlineApi | crate::offers::SourceType::OnlineHtml
+            )
+        }) {
+            if let Some(row) = self
+                .online_view
+                .previous
+                .iter_mut()
+                .chain(self.online_view.rows.iter_mut())
+                .find(|row| row.id == selected.id)
+            {
+                row.primary = selected.primary;
+                row.in_proposal = selected.in_proposal;
+                row.order_qty = selected.order_qty;
+                row.actual_items = selected.actual_items;
+                row.partial_confirmed = selected.partial_confirmed;
+                row.quantity_confirmed = selected.quantity_confirmed;
+                row.sale_price_kop = selected.sale_price_kop;
+                row.price_origin = selected.price_origin;
+                row.rule_snapshot_json = selected.rule_snapshot_json.clone();
+            }
+        }
+    }
+
+    fn merge_online_rows(&mut self) {
+        if self.online_view.search_id.is_none() {
+            return;
+        }
+        self.sync_online_choice();
+        self.draft.offers.retain(|offer| {
+            !matches!(
+                offer.source_type,
+                crate::offers::SourceType::OnlineApi | crate::offers::SourceType::OnlineHtml
+            )
+        });
+        self.draft.offers.extend(self.online_view.all_rows());
+        if self.stock_view {
+            self.refresh_commercial_list();
+        }
+    }
+
+    fn source_summary(&self) -> String {
+        if !self.online_view.attempts.is_empty() {
+            let (complete, total, active) = self.online_view.progress();
+            let (queued, workers, _) = self
+                .online_search
+                .as_ref()
+                .map_or((0, 0, 0), |search| search.progress());
+            let remaining = self
+                .online_search
+                .as_ref()
+                .map_or(0, |search| search.remaining_ms());
+            let counted: usize = self.online_view.counts.values().sum();
+            let mut text = format!(
+                "Источники: {complete}/{total}; активно {active}; очередь {queued}; workers {workers}; строк {}; учтено {counted}; прежних {}; остаток {remaining} мс{}",
+                self.online_view.rows.len(),
+                self.online_view.previous.len(),
+                if self.online_view.incomplete {
+                    "; набор неполный"
+                } else {
+                    ""
+                }
+            );
+            if let Some((state, reason)) = self
+                .online_view
+                .states
+                .values()
+                .find(|(_, reason)| reason.is_some())
+            {
+                text.push_str(&format!(
+                    "; {}{}",
+                    state.as_str(),
+                    reason
+                        .as_ref()
+                        .map(|reason| format!(": {reason}"))
+                        .unwrap_or_default()
+                ));
+            }
+            return text;
+        }
+        self.storage
+            .lock()
+            .ok()
+            .and_then(|storage| {
+                crate::sources::Registry::load(&storage)
+                    .ok()
+                    .map(|registry| registry.report(&storage))
+            })
+            .unwrap_or_else(|| "Состояние источников недоступно".to_string())
+    }
+
+    fn selected_source(
+        &self,
+    ) -> Result<Option<(crate::sources::Registry, crate::sources::SourceConfig)>, String> {
+        let storage = self
+            .storage
+            .lock()
+            .map_err(|_| "Хранилище недоступно".to_string())?;
+        let registry =
+            crate::sources::Registry::load(&storage).map_err(|error| error.to_string())?;
+        let current = registry
+            .sources()
+            .iter()
+            .find(|source| source.supplier == "Rossko")
+            .or_else(|| registry.sources().first())
+            .ok_or_else(|| "SOURCE_NOT_FOUND".to_string())?;
+        let supplier = current.supplier.clone();
+        let values = crate::forms::edit(
+            self.window,
+            "Выбор источника",
+            vec![crate::forms::Field::choice(
+                "Поставщик",
+                &supplier,
+                &["Rossko", "АвтоРусь", "Armtek"],
+            )],
+        )?;
+        let Some(values) = values else {
+            return Ok(None);
+        };
+        let source = registry
+            .sources()
+            .iter()
+            .find(|source| source.supplier == values[0])
+            .cloned()
+            .ok_or_else(|| "SOURCE_NOT_FOUND".to_string())?;
+        Ok(Some((registry, source)))
+    }
+
+    fn sources_dialog(&mut self) {
+        let Some((registry, source)) = (match self.selected_source() {
+            Ok(value) => value,
+            Err(error) => {
+                self.set_status(&error);
+                return;
+            }
+        }) else {
+            return;
+        };
+        let capabilities = crate::sources::CAPABILITIES
+            .iter()
+            .map(|name| {
+                let capability = &source.capabilities[*name];
+                format!(
+                    "{name}={}; {}; evidence={:?}; verified_utc={:?}; protocol={:?}",
+                    capability.enabled,
+                    capability.reason,
+                    capability.evidence,
+                    capability.verified_utc,
+                    capability.protocol
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let fields = vec![
+            crate::forms::Field::readonly(
+                "Поставщик / паспорт",
+                format!(
+                    "{} / {} / {}",
+                    source.supplier, source.passport_version, source.state
+                ),
+            ),
+            crate::forms::Field::readonly(
+                "Тип / последний успех UTC ms",
+                format!("{} / {:?}", source.source_type, source.last_success_utc),
+            ),
+            crate::forms::Field::text(
+                "Credentials profile (не секрет)",
+                source.credentials_profile.clone().unwrap_or_default(),
+            ),
+            crate::forms::Field::password("Новый секрет; пусто — сохранить существующий", ""),
+            crate::forms::Field::text(
+                "Timeout, секунды (5…60)",
+                source.timeout_seconds.to_string(),
+            ),
+            crate::forms::Field::readonly_multiline("Capability: unknown = false", capabilities),
+        ];
+        match crate::forms::edit(
+            self.window,
+            "Источник: включение только после VERIFIED passport",
+            fields,
+        ) {
+            Ok(Some(mut values)) => {
+                let result = (|| {
+                    let timeout = values[4]
+                        .parse::<u64>()
+                        .map_err(|_| "SOURCE_DEADLINE_RANGE: timeout 5…60 секунд".to_string())?;
+                    let storage = self
+                        .storage
+                        .lock()
+                        .map_err(|_| "Хранилище недоступно".to_string())?;
+                    registry
+                        .save_timeout(&storage, source.id, timeout)
+                        .map_err(|error| error.to_string())?;
+                    let secret = std::mem::take(&mut values[3]);
+                    if !secret.is_empty() {
+                        registry
+                            .save_access(
+                                &storage,
+                                source.id,
+                                std::mem::take(&mut values[2]),
+                                "API_KEY".to_string(),
+                                crate::security::SecretBuffer::new(secret.into_bytes())
+                                    .map_err(|error| error.to_string())?,
+                            )
+                            .map_err(|error| error.to_string())?;
+                    }
+                    Ok::<_, String>(())
+                })();
+                for value in &mut values {
+                    for byte in unsafe { value.as_bytes_mut() } {
+                        unsafe { std::ptr::write_volatile(byte, 0) };
+                    }
+                }
+                match result {
+                    Ok(()) => self.set_status("Настройки сохранены. Секрет передаётся только через DPAPI; VERIFIED passport и успешная read-only проверка всё ещё обязательны для включения."),
+                    Err(error) => self.set_status(&error),
+                }
+            }
+            Ok(None) => {}
+            Err(error) => self.set_status(&error),
+        }
+    }
+
+    fn check_source(&mut self) {
+        let selected = self.selected_source();
+        match selected {
+            Ok(Some((_, source))) => self.start_job(Job::SourceCheck(source.id), "Явная read-only проверка выполняется вне UI; UNVERIFIED паспорт отклоняется до сети…"),
+            Ok(None) => {}
+            Err(error) => self.set_status(&error),
+        }
+    }
+
+    fn set_source_enabled(&mut self, enabled: bool) {
+        match self.selected_source() {
+            Ok(Some((registry, source))) => {
+                let result = self
+                    .storage
+                    .lock()
+                    .map_err(|_| "Хранилище недоступно".to_string())
+                    .and_then(|storage| {
+                        if enabled {
+                            registry.enable(&storage, source.id)
+                        } else {
+                            registry.disable(&storage, source.id)
+                        }
+                        .map_err(|error| error.to_string())
+                    });
+                match result {
+                    Ok(()) if enabled => self.set_status("Источник включён после проверки паспорта, доступов, HTTPS и connection check."),
+                    Ok(()) => self.set_status("Источник отключён; ручной fallback и локальные функции остаются доступными."),
+                    Err(error) => self.set_status(&error),
+                }
+            }
+            Ok(None) => {}
+            Err(error) => self.set_status(&error),
+        }
+    }
+
+    fn capability_dialog(&mut self) {
+        let selected = self.selected_source();
+        let Some((registry, source)) = (match selected {
+            Ok(value) => value,
+            Err(error) => {
+                self.set_status(&error);
+                return;
+            }
+        }) else {
+            return;
+        };
+        match crate::forms::edit(
+            self.window,
+            "Отдельная capability; unknown = false",
+            vec![
+                crate::forms::Field::choice(
+                    "Capability",
+                    "SEARCH_EXACT",
+                    &crate::sources::CAPABILITIES,
+                ),
+                crate::forms::Field::choice(
+                    "Разрешить только при evidence + проверке",
+                    "false",
+                    &["false", "true"],
+                ),
+            ],
+        ) {
+            Ok(Some(values)) => {
+                let result = self
+                    .storage
+                    .lock()
+                    .map_err(|_| "Хранилище недоступно".to_string())
+                    .and_then(|storage| {
+                        registry
+                            .set_capability(&storage, source.id, &values[0], values[1] == "true")
+                            .map_err(|error| error.to_string())
+                    });
+                match result {
+                    Ok(()) => self.set_status("Capability сохранена с evidence либо причиной false; неизвестное не разрешается."),
+                    Err(error) => self.set_status(&error),
+                }
+            }
+            Ok(None) => {}
+            Err(error) => self.set_status(&error),
+        }
+    }
+
+    fn retry_source(&mut self) {
+        let failed = self
+            .online_view
+            .states
+            .iter()
+            .find(|(_, (state, _))| {
+                matches!(
+                    state,
+                    crate::coordinator::SourceState::Error
+                        | crate::coordinator::SourceState::Timeout
+                        | crate::coordinator::SourceState::Unavailable
+                )
+            })
+            .map(|(id, _)| *id);
+        let Some(id) = failed else {
+            self.set_status("SOURCE_RETRY_STATE: выберите failed/timeout источник текущего поиска; остальные источники не вызываются.");
+            return;
+        };
+        let attempt = self.online_view.attempts.get(&id).copied();
+        let adapter = self
+            .storage
+            .lock()
+            .ok()
+            .and_then(|storage| {
+                crate::sources::Registry::load(&storage)
+                    .ok()
+                    .map(|registry| registry.searchable_sources(&storage))
+            })
+            .unwrap_or_default()
+            .into_iter()
+            .find(|source| source.id == id);
+        match (self.online_search.as_ref(), adapter, attempt) {
+            (Some(search), Some(adapter), Some(attempt)) => {
+                match search
+                    .retry(adapter, attempt)
+                    .map_err(|error| error.to_string())
+                    .and_then(|_| self.online_view.retry(id, attempt))
+                {
+                    Ok(()) => {
+                        self.merge_online_rows();
+                        let name = self
+                            .online_view
+                            .names
+                            .get(&id)
+                            .map_or("источник", String::as_str);
+                        self.set_status(&format!("{name}: создан новый source_attempt_id только для этого источника. Прежние строки отмечены отдельно; выбор сохранён."));
+                    }
+                    Err(error) => self.set_status(&error),
+                }
+            }
+            _ => self.set_status(
+                "SOURCE_RETRY_UNAVAILABLE: адаптер не подтверждён; реальный вызов не выполняется.",
+            ),
+        }
+    }
+
+    fn manual_fallback(&mut self) {
+        match self.selected_source() {
+            Ok(Some((_, source))) => match crate::sources::open_manual_fallback(self.window, &source.supplier) {
+                Ok(()) => self.set_status("Открыт только разрешённый официальный HTTPS сайт. Это ручной fallback, не API-запрос и не перенос браузерной сессии. Ручное предложение: Ctrl+M."),
+                Err(error) => self.set_status(&error.to_string()),
+            },
+            Ok(None) => {}
+            Err(error) => self.set_status(&error),
+        }
     }
 
     fn choose_stock(&mut self) {
@@ -1257,6 +1716,8 @@ impl App {
     }
 
     fn cancel(&mut self) {
+        let online = self.online_search.is_some();
+        self.stop_online();
         if self.worker.is_some() {
             let pdf = self.job_is_pdf;
             let pdf_status = self.finish_worker();
@@ -1268,6 +1729,10 @@ impl App {
             } else {
                 "Отменено. Фоновая операция завершена; сетевых запросов не было.".to_string()
             });
+        } else if online {
+            self.set_status(
+                "Поиск источников отменён; полученные строки сохранены. Поздние события отброшены.",
+            );
         } else {
             self.set_status("Активной операции нет. Esc не заказывает и не удаляет данные.");
         }
@@ -1383,7 +1848,12 @@ impl App {
                             let converted = result
                                 .rows
                                 .iter()
-                                .map(|row| crate::offers::Offer::from_stock(row, search_id))
+                                .map(|row| {
+                                    crate::offers::Offer::from_stock(
+                                        row,
+                                        self.online_view.search_id.unwrap_or(search_id),
+                                    )
+                                })
                                 .collect::<Result<Vec<_>, _>>();
                             let mut offers = match converted {
                                 Ok(offers) => offers,
@@ -1411,8 +1881,17 @@ impl App {
                             if let Some(warning) = warning {
                                 status.push_str(&format!(" {warning}"));
                             }
+                            status.push_str(&format!(" {}", self.source_summary()));
                             self.set_status(&status);
                         }
+                        Err(error) => self.set_status(&error),
+                    }
+                }
+                WorkerMessage::SourceChecked(result) => {
+                    self.worker.take();
+                    self.receiver = None;
+                    match result {
+                        Ok(result) => self.set_status(&format!("{}: {}. Сетевых вызовов: {}. До VERIFIED passport источник не включается.", result.state.as_str(), result.reason, result.network_calls)),
                         Err(error) => self.set_status(&error),
                     }
                 }
@@ -4040,6 +4519,18 @@ fn run_job(
                 });
             let _ = sender.send(WorkerMessage::StockReady(result));
         }
+        Job::SourceCheck(id) => {
+            let result = storage
+                .lock()
+                .map_err(|_| "Хранилище недоступно".to_string())
+                .and_then(|storage| {
+                    crate::sources::Registry::load(&storage)
+                        .map_err(|error| error.to_string())?
+                        .check_connection(&storage, id)
+                        .map_err(|error| error.to_string())
+                });
+            let _ = sender.send(WorkerMessage::SourceChecked(result));
+        }
         Job::Sort {
             column,
             ascending,
@@ -4417,7 +4908,7 @@ fn choose_database_file(window: Handle, title: &str) -> Result<Option<std::path:
 }
 
 fn show_error(window: Handle, message: &str) {
-    let message = wide(message);
+    let message = wide(&crate::errors::present(message));
     let title = wide("PartsPrice — ошибка");
     unsafe {
         MessageBoxW(
@@ -4432,7 +4923,7 @@ fn show_error(window: Handle, message: &str) {
 fn show_about(window: Handle) {
     let text = wide(concat!(
         "PartsPrice 0.1.0\n",
-        "Локальный MVP: R1-T01…R1-T12\n",
+        "Локальный MVP: R1-T01…R1-T14\nСетевой контур: R2-T01…R2-T04; поставщики UNVERIFIED\n",
         "Target: x86_64-pc-windows-msvc\nCRT: static\n",
         env!("PARTSPRICE_RUSTC"),
         "\n\nОбычное окно не запускает сеть. Лицензии встроены в exe."
@@ -4752,7 +5243,9 @@ fn window_proc_inner(window: Handle, message: u32, w_param: usize, l_param: isiz
             | ID_HISTORY_OPEN | ID_HISTORY_DELETE | ID_BACKUP | ID_BACKUPS
             | ID_RESTORE | ID_ORGANIZATION | ID_SECRET | ID_ANONYMIZE
             | ID_DIAGNOSTIC | ID_SAVE_DIAGNOSTIC | ID_RESET_UI | ID_RECENT
-            | ID_GROUP_TOGGLE | ID_ORDERS | ID_INPUT_MODE) => {
+            | ID_GROUP_TOGGLE | ID_ORDERS | ID_INPUT_MODE | ID_SOURCES
+            | ID_SOURCE_CHECK | ID_SOURCE_ENABLE | ID_SOURCE_DISABLE
+            | ID_SOURCE_CAPABILITY | ID_SOURCE_FALLBACK | ID_SOURCE_RETRY) => {
                 if let Some(app) = unsafe { app(window) } {
                     match command {
                         ID_MANUAL => app.manual_dialog(),
@@ -4808,6 +5301,13 @@ fn window_proc_inner(window: Handle, message: u32, w_param: usize, l_param: isiz
                             set_menu_check(window, ID_INPUT_MODE, app.multiline_input);
                             app.set_status(if app.multiline_input { "Пакетный ввод: Enter добавляет строку, Ctrl+Enter запускает поиск." } else { "Однострочный/HID ввод: завершающий Enter запускает поиск." });
                         }
+                        ID_SOURCES => app.sources_dialog(),
+                        ID_SOURCE_CHECK => app.check_source(),
+                        ID_SOURCE_ENABLE => app.set_source_enabled(true),
+                        ID_SOURCE_DISABLE => app.set_source_enabled(false),
+                        ID_SOURCE_CAPABILITY => app.capability_dialog(),
+                        ID_SOURCE_FALLBACK => app.manual_fallback(),
+                        ID_SOURCE_RETRY => app.retry_source(),
                         ID_ORDERS => app.set_status("Заказы относятся к релизу 3. Локальный MVP не создаёт supplier order и не отправляет сеть."),
                         _ => unreachable!(),
                     }
@@ -4869,6 +5369,7 @@ fn window_proc_inner(window: Handle, message: u32, w_param: usize, l_param: isiz
         }
         WM_TIMER => {
             if let Some(app) = unsafe { app(window) } {
+                app.poll_online();
                 app.recovery_timer();
             }
             0
@@ -4892,6 +5393,7 @@ fn window_proc_inner(window: Handle, message: u32, w_param: usize, l_param: isiz
                     );
                     return 0;
                 }
+                app.stop_online();
                 app.finish_worker();
                 app.receiver = None;
             }
@@ -4903,6 +5405,7 @@ fn window_proc_inner(window: Handle, message: u32, w_param: usize, l_param: isiz
         }
         WM_DESTROY => {
             if let Some(app) = unsafe { app(window) } {
+                app.stop_online();
                 app.finish_worker();
             }
             unsafe {
@@ -5021,6 +5524,28 @@ fn create_menu() -> Result<Handle, String> {
             "Локальный MVP: заказы относятся к релизу 3",
         );
         for (id, text) in [
+            (ID_SOURCES, "Источники поставщиков / доступы / timeout…"),
+            (
+                ID_SOURCE_CHECK,
+                "Проверить соединение источника (явный read-only)…",
+            ),
+            (
+                ID_SOURCE_ENABLE,
+                "Включить источник после VERIFIED passport…",
+            ),
+            (ID_SOURCE_DISABLE, "Отключить источник"),
+            (
+                ID_SOURCE_CAPABILITY,
+                "Отдельная capability: unknown = false…",
+            ),
+            (
+                ID_SOURCE_RETRY,
+                "Повторить только failed/timeout источник (Ctrl+R)",
+            ),
+            (
+                ID_SOURCE_FALLBACK,
+                "Открыть официальный HTTPS сайт вручную…",
+            ),
             (ID_ANALOG, "Создать прямую связь A→B"),
             (ID_LINKS, "Связи / provenance / конфликты"),
             (ID_RULES, "Диапазоны наценки"),
@@ -5132,6 +5657,11 @@ pub fn run(storage: crate::db::Storage, fixture: Option<bool>) -> Result<(), Str
     }
     app.start_backup(true);
     let accelerators = [
+        Accelerator {
+            virt: FVIRTKEY | FCONTROL,
+            key: b'R' as u16,
+            command: ID_SOURCE_RETRY as u16,
+        },
         Accelerator {
             virt: FVIRTKEY | FCONTROL | FSHIFT,
             key: b'C' as u16,

@@ -5,10 +5,12 @@ use std::ptr::{null, null_mut};
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use crate::coordinator::Cancellation;
 use crate::win32::{FileTime, Handle, SystemTimeToFileTime, WindowsSystemTime, wide};
+
+static NETWORK_OPERATIONS: AtomicUsize = AtomicUsize::new(0);
 
 const WINHTTP_ACCESS_TYPE_NO_PROXY: u32 = 1;
 const WINHTTP_FLAG_ASYNC: u32 = 0x1000_0000;
@@ -211,40 +213,44 @@ impl AsyncState {
         })
     }
 
-    fn wait(&self, event: Handle, deadline: Instant) -> Result<(), TransportError> {
-        let left = remaining(deadline)?;
-        let milliseconds = left
-            .as_millis()
-            .saturating_add(1)
-            .min((u32::MAX - 1) as u128) as u32;
-        let handles = [event, self.error.0];
-        let result = unsafe { WaitForMultipleObjects(2, handles.as_ptr(), 0, milliseconds) };
-        match result {
-            0 => remaining(deadline).map(|_| ()),
-            1 => {
-                let failure =
-                    self.failure
-                        .lock()
-                        .ok()
-                        .and_then(|value| *value)
-                        .unwrap_or(AsyncResult {
-                            operation: 0,
-                            error: 0,
-                        });
-                let operation = match failure.operation {
-                    1 => "HTTP_RECEIVE",
-                    3 => "HTTP_READ",
-                    5 => "HTTP_SEND",
-                    _ => "ASYNC_REQUEST",
-                };
-                Err(TransportError::from_code(operation, failure.error as i32))
+    fn wait(
+        &self,
+        event: Handle,
+        deadline: Instant,
+        cancel: &Cancellation,
+    ) -> Result<(), TransportError> {
+        loop {
+            cancel.check().map_err(|_| {
+                TransportError::new("SEARCH_CANCELLED", "The operation was cancelled")
+            })?;
+            let left = remaining(deadline)?;
+            let milliseconds = left.as_millis().saturating_add(1).min(25) as u32;
+            let handles = [event, self.error.0];
+            let result = unsafe { WaitForMultipleObjects(2, handles.as_ptr(), 0, milliseconds) };
+            match result {
+                0 => return remaining(deadline).map(|_| ()),
+                1 => {
+                    let failure =
+                        self.failure
+                            .lock()
+                            .ok()
+                            .and_then(|value| *value)
+                            .unwrap_or(AsyncResult {
+                                operation: 0,
+                                error: 0,
+                            });
+                    let operation = match failure.operation {
+                        1 => "HTTP_RECEIVE",
+                        3 => "HTTP_READ",
+                        5 => "HTTP_SEND",
+                        _ => "ASYNC_REQUEST",
+                    };
+                    return Err(TransportError::from_code(operation, failure.error as i32));
+                }
+                WAIT_TIMEOUT => {}
+                WAIT_FAILED => return Err(TransportError::from_os("ASYNC_WAIT")),
+                _ => return Err(TransportError::new("ASYNC_WAIT", "Unexpected wait result")),
             }
-            WAIT_TIMEOUT => Err(TransportError::new(
-                "DEADLINE_EXCEEDED",
-                "The monotonic deadline expired",
-            )),
-            WAIT_FAILED => Err(TransportError::from_os("ASYNC_WAIT")),
-            _ => Err(TransportError::new("ASYNC_WAIT", "Unexpected wait result")),
         }
     }
 }
@@ -378,7 +384,7 @@ pub struct TransportError {
 }
 
 impl TransportError {
-    fn new(code: &'static str, message: impl Into<String>) -> Self {
+    pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
         Self {
             code,
             message: message.into(),
@@ -408,11 +414,24 @@ impl TransportError {
     }
 }
 
+fn wipe_string(value: &mut str) {
+    for byte in unsafe { value.as_bytes_mut() } {
+        unsafe { std::ptr::write_volatile(byte, 0) };
+    }
+    std::sync::atomic::compiler_fence(Ordering::SeqCst);
+}
+
 #[derive(Clone, Debug)]
 struct ParsedUrl {
     host: String,
     port: u16,
     target: String,
+}
+
+impl Drop for ParsedUrl {
+    fn drop(&mut self) {
+        wipe_string(&mut self.target);
+    }
 }
 
 impl ParsedUrl {
@@ -505,7 +524,7 @@ impl ParsedUrl {
             result.target = location.split('#').next().unwrap_or_default().to_string();
             return Ok(result);
         }
-        let absolute = if location.starts_with("//") {
+        let mut absolute = if location.starts_with("//") {
             format!("https:{location}")
         } else if location.contains("://") {
             location.to_string()
@@ -514,8 +533,10 @@ impl ParsedUrl {
             let directory = path.rsplit_once('/').map_or("/", |(prefix, _)| prefix);
             format!("https://{}:{}{directory}/{location}", self.host, self.port)
         };
-        Self::parse(&absolute)
-            .map_err(|error| TransportError::new("REDIRECT_REJECTED", error.message))
+        let result = Self::parse(&absolute)
+            .map_err(|error| TransportError::new("REDIRECT_REJECTED", error.message));
+        wipe_string(&mut absolute);
+        result
     }
 }
 
@@ -673,7 +694,11 @@ fn retryable_status(status: u32) -> bool {
     matches!(status, 429 | 502 | 503 | 504)
 }
 
-fn read_body(request: &AsyncRequest, deadline: Instant) -> Result<Vec<u8>, TransportError> {
+fn read_body(
+    request: &AsyncRequest,
+    deadline: Instant,
+    cancel: &Cancellation,
+) -> Result<Vec<u8>, TransportError> {
     let mut result = Vec::new();
     let buffer = unsafe { &mut *request.state.read_buffer.get() };
     loop {
@@ -700,7 +725,7 @@ fn read_body(request: &AsyncRequest, deadline: Instant) -> Result<Vec<u8>, Trans
         {
             return Err(TransportError::from_os("HTTP_READ"));
         }
-        request.state.wait(request.state.read.0, deadline)?;
+        request.state.wait(request.state.read.0, deadline, cancel)?;
         let read = request.state.read_bytes.load(Ordering::Acquire);
         if read > wanted {
             return Err(TransportError::new(
@@ -764,21 +789,150 @@ struct Exchange {
     status: u32,
     location: Option<String>,
     retry_after: Option<String>,
+    content_type: Option<String>,
     body: Vec<u8>,
+}
+
+pub struct HttpHeader {
+    name: String,
+    value: crate::security::SecretBuffer,
+}
+
+pub struct HttpRequest {
+    method: String,
+    url: String,
+    headers: Vec<HttpHeader>,
+    body: Option<crate::security::SecretBuffer>,
+    deadline_ms: u64,
+    test_headers: bool,
+    expected_content_type: Option<String>,
+}
+
+impl HttpRequest {
+    pub fn get(url: &str, deadline_ms: u64) -> Self {
+        Self::read_only("GET", url, deadline_ms, None)
+    }
+
+    pub fn post_read_only(
+        url: &str,
+        deadline_ms: u64,
+        body: Vec<u8>,
+    ) -> Result<Self, TransportError> {
+        let body = crate::security::SecretBuffer::new(body)
+            .map_err(|error| TransportError::new("REQUEST_BODY_LIMIT", error.message))?;
+        Ok(Self::read_only("POST", url, deadline_ms, Some(body)))
+    }
+
+    fn read_only(
+        method: &str,
+        url: &str,
+        deadline_ms: u64,
+        body: Option<crate::security::SecretBuffer>,
+    ) -> Self {
+        Self {
+            method: method.to_string(),
+            url: url.to_string(),
+            headers: Vec::new(),
+            body,
+            deadline_ms,
+            test_headers: false,
+            expected_content_type: None,
+        }
+    }
+
+    pub fn header(mut self, name: &str, value: Vec<u8>) -> Result<Self, TransportError> {
+        if name.is_empty()
+            || name.len() > 128
+            || !name
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+            || value.is_empty()
+            || value.len() > MAX_HEADER as usize
+            || value.iter().any(|byte| matches!(byte, b'\r' | b'\n' | 0))
+        {
+            return Err(TransportError::new(
+                "HEADER_REJECTED",
+                "A request header was rejected",
+            ));
+        }
+        let value = crate::security::SecretBuffer::new(value)
+            .map_err(|error| TransportError::new("HEADER_REJECTED", error.message))?;
+        self.headers.push(HttpHeader {
+            name: name.to_string(),
+            value,
+        });
+        Ok(self)
+    }
+
+    pub fn expect_content_type(mut self, value: &str) -> Self {
+        self.expected_content_type = Some(value.to_string());
+        self
+    }
+}
+
+impl Drop for HttpRequest {
+    fn drop(&mut self) {
+        wipe_string(&mut self.url);
+    }
+}
+
+struct EncodedHeaders(Vec<u16>);
+
+impl Drop for EncodedHeaders {
+    fn drop(&mut self) {
+        for value in &mut self.0 {
+            unsafe { std::ptr::write_volatile(value, 0) };
+        }
+        std::sync::atomic::compiler_fence(Ordering::SeqCst);
+    }
+}
+
+fn encode_headers(request: &HttpRequest) -> Result<EncodedHeaders, TransportError> {
+    let mut encoded = Vec::<u16>::new();
+    let mut append = |value: &str, terminate: bool| {
+        encoded.extend(value.encode_utf16());
+        if terminate {
+            encoded.extend([13, 10]);
+        }
+    };
+    if request.test_headers {
+        append(
+            "Authorization: Bearer R0T04-NOT-A-SECRET\r\nCookie: prototype=not-a-secret\r\nX-Api-Key: R0T04-NOT-A-SECRET\r\n",
+            false,
+        );
+    } else {
+        for header in &request.headers {
+            let value = std::str::from_utf8(header.value.as_bytes())
+                .map_err(|_| TransportError::new("HEADER_REJECTED", "Header is not UTF-8"))?;
+            append(&header.name, false);
+            append(": ", false);
+            append(value, true);
+        }
+        append("Accept-Encoding: identity\r\n", false);
+    }
+    if encoded.len().saturating_add(1) > MAX_HEADER as usize {
+        return Err(TransportError::new(
+            "HEADERS_LIMIT",
+            "Request headers are too large",
+        ));
+    }
+    encoded.push(0);
+    Ok(EncodedHeaders(encoded))
 }
 
 fn exchange(
     session: Handle,
     url: &ParsedUrl,
     deadline: Instant,
-    test_headers: bool,
+    request: &HttpRequest,
+    cancel: &Cancellation,
 ) -> Result<Exchange, TransportError> {
     let host = wide(&url.host);
     let connection = InternetHandle::new(
         unsafe { WinHttpConnect(session, host.as_ptr(), url.port, 0) },
         "HTTP_CONNECT",
     )?;
-    let verb = wide("GET");
+    let verb = wide(&request.method);
     let target = wide(&url.target);
     let raw_request = unsafe {
         WinHttpOpenRequest(
@@ -791,79 +945,127 @@ fn exchange(
             WINHTTP_FLAG_SECURE,
         )
     };
-    let request = AsyncRequest::new(raw_request)?;
-    set_option(request.handle, WINHTTP_OPTION_CONNECT_RETRIES, 1)?;
+    let native = AsyncRequest::new(raw_request)?;
+    set_option(native.handle, WINHTTP_OPTION_CONNECT_RETRIES, 1)?;
     set_option(
-        request.handle,
+        native.handle,
         WINHTTP_OPTION_DISABLE_FEATURE,
         WINHTTP_DISABLE_COOKIES | WINHTTP_DISABLE_REDIRECTS | WINHTTP_DISABLE_AUTHENTICATION,
     )?;
-    set_timeouts(request.handle, deadline)?;
-    let headers = if test_headers {
-        wide(
-            "Authorization: Bearer R0T04-NOT-A-SECRET\r\nCookie: prototype=not-a-secret\r\nX-Api-Key: R0T04-NOT-A-SECRET\r\n",
+    set_timeouts(native.handle, deadline)?;
+    let headers = encode_headers(request)?;
+    let (body_pointer, body_length) = request.body.as_ref().map_or((null_mut(), 0), |body| {
+        (
+            body.as_bytes().as_ptr().cast_mut().cast(),
+            body.as_bytes().len() as u32,
         )
-    } else {
-        Vec::new()
-    };
-    let (header_pointer, header_length) = if test_headers {
-        (headers.as_ptr(), (headers.len() - 1) as u32)
-    } else {
-        (null(), 0)
-    };
+    });
     if unsafe {
         WinHttpSendRequest(
-            request.handle,
-            header_pointer,
-            header_length,
-            null_mut(),
-            0,
-            0,
-            request.context,
+            native.handle,
+            headers.0.as_ptr(),
+            (headers.0.len() - 1) as u32,
+            body_pointer,
+            body_length,
+            body_length,
+            native.context,
         )
     } == 0
     {
         return Err(TransportError::from_os("HTTP_SEND"));
     }
-    request.state.wait(request.state.sent.0, deadline)?;
-    set_timeouts(request.handle, deadline)?;
-    if unsafe { WinHttpReceiveResponse(request.handle, null_mut()) } == 0 {
+    native.state.wait(native.state.sent.0, deadline, cancel)?;
+    drop(headers);
+    set_timeouts(native.handle, deadline)?;
+    if unsafe { WinHttpReceiveResponse(native.handle, null_mut()) } == 0 {
         return Err(TransportError::from_os("HTTP_RECEIVE"));
     }
-    request.state.wait(request.state.headers.0, deadline)?;
-    let status = status(request.handle)?;
-    let location = header(request.handle, WINHTTP_QUERY_LOCATION)?;
-    let retry_after = header(request.handle, WINHTTP_QUERY_RETRY_AFTER)?;
+    native
+        .state
+        .wait(native.state.headers.0, deadline, cancel)?;
+    let status = status(native.handle)?;
+    let location = header(native.handle, WINHTTP_QUERY_LOCATION)?;
+    let retry_after = header(native.handle, WINHTTP_QUERY_RETRY_AFTER)?;
+    let content_type = header(native.handle, 1)?;
     let body = if matches!(status, 301 | 302 | 303 | 307 | 308 | 429 | 502 | 503 | 504) {
         Vec::new()
     } else {
-        read_body(&request, deadline)?
+        read_body(&native, deadline, cancel)?
     };
     Ok(Exchange {
         status,
         location,
         retry_after,
+        content_type,
         body,
     })
 }
 
-pub fn get_read_only(
-    url: &str,
-    deadline_ms: u64,
-    test_headers: bool,
-) -> (TransportReport, Option<TransportError>) {
+pub struct HttpResponse {
+    pub status: u32,
+    pub content_type: Option<String>,
+    pub body: Vec<u8>,
+    pub report: TransportReport,
+}
+
+pub struct TransportFailure {
+    pub report: TransportReport,
+    pub error: TransportError,
+}
+
+pub fn validate_external_url(url: &str, allowed_hosts: &[&str]) -> Result<(), TransportError> {
+    let parsed = ParsedUrl::parse(url)?;
+    if allowed_hosts.is_empty() || !host_allowed(&parsed.host, allowed_hosts) {
+        return Err(TransportError::new(
+            "URL_HOST_REJECTED",
+            "The URL host is not in the verified allowlist",
+        ));
+    }
+    Ok(())
+}
+
+fn host_allowed(host: &str, allowed_hosts: &[&str]) -> bool {
+    let host = host.trim_end_matches('.');
+    allowed_hosts.iter().any(|allowed| {
+        !allowed.is_empty()
+            && host
+                .eq_ignore_ascii_case(allowed.trim_end_matches('.').to_ascii_lowercase().as_str())
+    })
+}
+
+pub fn execute(
+    request: HttpRequest,
+    allowed_hosts: &[&str],
+    cancel: &Cancellation,
+) -> Result<HttpResponse, TransportFailure> {
     let started = Instant::now();
-    let deadline = started
-        .checked_add(Duration::from_millis(deadline_ms))
-        .unwrap_or_else(|| started + Duration::from_secs(60));
-    let mut requests: u32 = 0;
-    let mut retries = 0;
-    let mut redirects = 0;
+    let mut requests = 0u32;
+    let mut retries = 0u32;
+    let mut redirects = 0u32;
     let mut status_code = None;
     let result = (|| {
-        let mut url = ParsedUrl::parse(url)?;
+        if !(50..=60_000).contains(&request.deadline_ms) {
+            return Err(TransportError::new(
+                "SOURCE_DEADLINE_RANGE",
+                "Deadline must be between 50 and 60000 ms",
+            ));
+        }
+        cancel
+            .check()
+            .map_err(|_| TransportError::new("SEARCH_CANCELLED", "The operation was cancelled"))?;
+        let deadline = started
+            .checked_add(Duration::from_millis(request.deadline_ms))
+            .ok_or_else(|| TransportError::new("SOURCE_DEADLINE_RANGE", "Deadline overflow"))?;
+        let mut url = ParsedUrl::parse(&request.url)?;
+        if !allowed_hosts.is_empty() && !host_allowed(&url.host, allowed_hosts) {
+            return Err(TransportError::new(
+                "URL_HOST_REJECTED",
+                "The URL host is not in the verified allowlist",
+            ));
+        }
         let allowed_host = url.host.trim_end_matches('.').to_string();
-        let agent = wide("PartsPrice-R0T04/0.0");
+        NETWORK_OPERATIONS.fetch_add(1, Ordering::Relaxed);
+        let agent = wide("PartsPrice-R2/0.0");
         let session = InternetHandle::new(
             unsafe {
                 WinHttpOpen(
@@ -892,9 +1094,12 @@ pub fn get_read_only(
             )?;
         }
         loop {
+            cancel.check().map_err(|_| {
+                TransportError::new("SEARCH_CANCELLED", "The operation was cancelled")
+            })?;
             remaining(deadline)?;
             requests = requests.saturating_add(1);
-            match exchange(session.0, &url, deadline, test_headers) {
+            match exchange(session.0, &url, deadline, &request, cancel) {
                 Ok(exchange) => {
                     status_code = Some(exchange.status);
                     if matches!(exchange.status, 301 | 302 | 303 | 307 | 308) {
@@ -938,9 +1143,24 @@ pub fn get_read_only(
                         }
                         retries += 1;
                         if !delay.is_zero() {
-                            thread::sleep(delay);
+                            cancel.wait(delay, deadline).map_err(|error| {
+                                TransportError::new(
+                                    if error.contains("DEADLINE_EXCEEDED") {
+                                        "DEADLINE_EXCEEDED"
+                                    } else {
+                                        "SEARCH_CANCELLED"
+                                    },
+                                    "Retry wait was interrupted",
+                                )
+                            })?;
                         }
                         continue;
+                    }
+                    if matches!(exchange.status, 401 | 403) {
+                        return Err(TransportError::new(
+                            "ACCESS_DENIED",
+                            "The source rejected access; this is not an empty result",
+                        ));
                     }
                     if !(200..300).contains(&exchange.status) {
                         return Err(TransportError::new(
@@ -948,7 +1168,21 @@ pub fn get_read_only(
                             format!("HTTP status {} was rejected", exchange.status),
                         ));
                     }
-                    return Ok((exchange.status, exchange.body));
+                    if let Some(expected) = &request.expected_content_type {
+                        let matches = exchange.content_type.as_deref().is_some_and(|actual| {
+                            actual
+                                .split(';')
+                                .next()
+                                .is_some_and(|actual| actual.trim().eq_ignore_ascii_case(expected))
+                        });
+                        if !matches {
+                            return Err(TransportError::new(
+                                "RESPONSE_CONTENT_TYPE",
+                                "The response Content-Type differs from the passport",
+                            ));
+                        }
+                    }
+                    return Ok(exchange);
                 }
                 Err(error)
                     if error.temporary()
@@ -963,20 +1197,26 @@ pub fn get_read_only(
     })();
     let elapsed_ms = started.elapsed().as_millis();
     match result {
-        Ok((status, body)) => (
-            TransportReport {
-                status: Some(status),
-                body_length: body.len(),
-                prototype_body_match: body == b"{\"status\":\"ok\"}\n",
-                requests,
-                retries,
-                redirects,
-                elapsed_ms,
-            },
-            None,
-        ),
-        Err(error) => (
-            TransportReport {
+        Ok(exchange) => {
+            let body_length = exchange.body.len();
+            let prototype_body_match = exchange.body == b"{\"status\":\"ok\"}\n";
+            Ok(HttpResponse {
+                status: exchange.status,
+                content_type: exchange.content_type,
+                body: exchange.body,
+                report: TransportReport {
+                    status: Some(exchange.status),
+                    body_length,
+                    prototype_body_match,
+                    requests,
+                    retries,
+                    redirects,
+                    elapsed_ms,
+                },
+            })
+        }
+        Err(error) => Err(TransportFailure {
+            report: TransportReport {
                 status: status_code,
                 body_length: 0,
                 prototype_body_match: false,
@@ -985,13 +1225,97 @@ pub fn get_read_only(
                 redirects,
                 elapsed_ms,
             },
-            Some(error),
-        ),
+            error,
+        }),
     }
+}
+
+pub fn get_read_only(
+    url: &str,
+    deadline_ms: u64,
+    test_headers: bool,
+) -> (TransportReport, Option<TransportError>) {
+    let mut request = HttpRequest::get(url, deadline_ms);
+    request.test_headers = test_headers;
+    match execute(request, &[], &Cancellation::new()) {
+        Ok(response) => (response.report, None),
+        Err(failure) => (failure.report, Some(failure.error)),
+    }
+}
+
+pub fn network_operations() -> usize {
+    NETWORK_OPERATIONS.load(Ordering::Relaxed)
 }
 
 pub fn diagnostic(url: &str, deadline_ms: u64, test_headers: bool) -> (String, bool) {
     let (report, error) = get_read_only(url, deadline_ms, test_headers);
     let success = error.is_none() && report.prototype_body_match;
     (report.to_json(error.as_ref()), success)
+}
+
+pub fn r2_diagnostic(url: &str, deadline_ms: u64, post: bool) -> (String, bool) {
+    let request = if post {
+        HttpRequest::post_read_only(
+            url,
+            deadline_ms,
+            b"{\"operation\":\"read-only-contract\"}".to_vec(),
+        )
+    } else {
+        Ok(HttpRequest::get(url, deadline_ms))
+    };
+    let request = request.and_then(|request| {
+        request.header(
+            "X-PartsPrice-Contract",
+            b"R2-TEST-ONLY-NOT-A-SECRET".to_vec(),
+        )
+    });
+    match request {
+        Ok(request) => {
+            let request = request.expect_content_type("application/json");
+            match execute(request, &["localhost"], &Cancellation::new()) {
+                Ok(response) => {
+                    let valid = response.status == 200
+                        && response.body == b"{\"status\":\"ok\"}\n"
+                        && response.report.prototype_body_match
+                        && response
+                            .content_type
+                            .as_deref()
+                            .is_some_and(|value| value.starts_with("application/json"));
+                    (response.report.to_json(None), valid)
+                }
+                Err(failure) => (failure.report.to_json(Some(&failure.error)), false),
+            }
+        }
+        Err(error) => (
+            TransportReport {
+                status: None,
+                body_length: 0,
+                prototype_body_match: false,
+                requests: 0,
+                retries: 0,
+                redirects: 0,
+                elapsed_ms: 0,
+            }
+            .to_json(Some(&error)),
+            false,
+        ),
+    }
+}
+
+pub fn r2_cancel_diagnostic(url: &str, delay_ms: u64) -> (String, bool) {
+    let cancel = Cancellation::new();
+    let trigger = cancel.clone();
+    let thread = std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(delay_ms));
+        trigger.cancel();
+    });
+    let result = execute(HttpRequest::get(url, 10_000), &["localhost"], &cancel);
+    let _ = thread.join();
+    match result {
+        Ok(response) => (response.report.to_json(None), false),
+        Err(failure) => {
+            let cancelled = failure.error.code == "SEARCH_CANCELLED";
+            (failure.report.to_json(Some(&failure.error)), cancelled)
+        }
+    }
 }

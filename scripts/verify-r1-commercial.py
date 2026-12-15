@@ -27,11 +27,14 @@ def main():
     parser.add_argument("--pdf-tools", type=Path, default=ROOT / "artifacts/pdf-tools")
     parser.add_argument("--previous-exe", type=Path, default=ROOT / "artifacts/r1-t04-t07/PartsPrice.exe")
     parser.add_argument("--baseline-only", action="store_true")
+    parser.add_argument("--include-ops", action="store_true")
     parser.add_argument("--expected-schema", type=int, choices=(4, 5), default=5)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.expected_schema < 5 and not args.baseline_only:
         parser.error("--expected-schema 4 requires --baseline-only")
+    if args.include_ops and args.baseline_only:
+        parser.error("--include-ops requires the full R1 contour")
     exe = args.exe.resolve()
     previous_exe = args.previous_exe.resolve()
     reference = args.reference.resolve()
@@ -92,11 +95,15 @@ def main():
         if commercial.get("schema") != 4:
             raise AssertionError("Commercial self-test did not preserve its schema 4 contract")
         mvp = None
+        ops = None
         client_export = None
         ui_hashes = {}
         if not args.baseline_only:
             mvp_text = run("mvp", [exe, "--r1-t08-t12", stock_copy, output / "mvp"], 240)
             mvp = json.loads(mvp_text.splitlines()[-1])
+            if args.include_ops:
+                ops_text = run("ops", [exe, "--r1-t13", output / "ops"], 180)
+                ops = json.loads(ops_text.splitlines()[-1])
             client_text = run("client-export", [sys.executable, SCRIPTS / "verify-client-export.py", "--data", output / "mvp", "--output", output / "client-export", "--tool-dir", args.pdf_tools.resolve()], 180)
             client_export = json.loads(client_text.splitlines()[-1])["report"]
             ui_fixtures = output / "ui-fixtures"
@@ -147,12 +154,13 @@ def main():
             raise AssertionError("A source database changed during commercial verification")
         report = {
             "status": "PASS",
-            "suite": "R1-T04-T07" if args.baseline_only else "R1-T08-T12",
+            "suite": "R1-T04-T07" if args.baseline_only else ("R1-T13-T14" if args.include_ops else "R1-T08-T12"),
             "expected_schema": args.expected_schema,
             "exe": str(exe),
             "exe_sha256": digest(exe),
             "commercial": commercial,
             "mvp": mvp,
+            "ops": ops,
             "client_export": client_export,
             "ui_fixtures": ui_hashes,
             "v4_fixture_exe": str(previous_exe) if args.expected_schema == 5 else None,

@@ -1,0 +1,1 @@
+{"status": "PASS", "report": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\local-regression\\r1-local-report.json"}

@@ -279,6 +279,13 @@ fn sensitive_key(key: &str) -> bool {
             | "apikey"
             | "key"
             | "secret"
+            | "email"
+            | "phone"
+            | "contact"
+            | "contact_name"
+            | "contact_value"
+            | "client_contact"
+            | "address"
     )
 }
 

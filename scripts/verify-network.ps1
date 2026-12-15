@@ -1,6 +1,7 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$ArtifactName = "r0-t04"
+    [string]$ArtifactName = "r0-t04",
+    [switch]$IncludeR2
 )
 
 $ErrorActionPreference = "Stop"
@@ -125,13 +126,20 @@ function Invoke-Case {
         [string]$ExpectedCode,
         [int]$ExpectedRequests,
         [string]$Role = "valid",
-        [string]$CountPath = ""
+        [string]$CountPath = "",
+        [string]$Mode = "R0"
     )
     if (-not $CountPath) { $CountPath = ([Uri]$Url).AbsolutePath }
     $before = Get-RequestCount $Role $CountPath
     $info = [Diagnostics.ProcessStartInfo]::new()
     $info.FileName = $exe
-    $info.Arguments = "--r0-t04 `"$Url`" $DeadlineMs" + $(if ($TestHeaders) { " --test-headers" } else { "" })
+    $info.Arguments = switch ($Mode) {
+        "R2Get" { "--r2-t02-read `"$Url`" $DeadlineMs" }
+        "R2Post" { "--r2-t02-read `"$Url`" $DeadlineMs --post-read-only" }
+        "R2Cancel" { "--r2-t02-cancel `"$Url`" 50" }
+        "R2RetryCancel" { "--r2-t02-cancel `"$Url`" 4000" }
+        default { "--r0-t04 `"$Url`" $DeadlineMs" + $(if ($TestHeaders) { " --test-headers" } else { "" }) }
+    }
     $info.UseShellExecute = $false
     $info.CreateNoWindow = $true
     $info.RedirectStandardOutput = $true
@@ -175,6 +183,24 @@ function Invoke-Case {
     }
 }
 
+function Start-CertificateStoreChange {
+    param([string]$Action, [string]$CertificatePath, [string]$StdOut, [string]$StdErr)
+    $escapedPath = $CertificatePath.Replace("'", "''")
+    $command = "`$ca = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new('$escapedPath'); `$store = [System.Security.Cryptography.X509Certificates.X509Store]::new('Root', 'CurrentUser'); `$store.Open('ReadWrite'); if ('$Action' -eq 'Add') { `$store.Add(`$ca) } else { `$store.Remove(`$ca) }; `$store.Close()"
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+    $info = [Diagnostics.ProcessStartInfo]::new()
+    $info.FileName = "powershell.exe"
+    $info.Arguments = "-NoProfile -EncodedCommand $encoded"
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $false
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $process = [Diagnostics.Process]::new()
+    $process.StartInfo = $info
+    $process.Start() | Out-Null
+    return $process
+}
+
 try {
     $serverScript = Join-Path $PSScriptRoot "https_test_server.py"
     $server = Start-Process -FilePath "python" -ArgumentList @("`"$serverScript`"", "`"$controlDir`"", "`"$certDir`"") -RedirectStandardOutput $serverOut -RedirectStandardError $serverErr -PassThru
@@ -191,16 +217,25 @@ try {
     $trustOut = Join-Path $controlDir "trust.txt"
     $trustErr = Join-Path $controlDir "trust-error.txt"
     $caPath = Join-Path $certDir "ca.pem"
-    $trustProcess = Start-Process -FilePath "certutil.exe" -ArgumentList @("-user", "-addstore", "-f", "Root", "`"$caPath`"") -RedirectStandardOutput $trustOut -RedirectStandardError $trustErr -PassThru
+    $trustProcess = Start-CertificateStoreChange -Action "Add" -CertificatePath $caPath -StdOut $trustOut -StdErr $trustErr
     for ($attempt = 0; $attempt -lt 200; $attempt++) {
         $trustProcess.Refresh()
         if ($trustProcess.HasExited -or $trustProcess.MainWindowHandle -ne [IntPtr]::Zero) { break }
         Start-Sleep -Milliseconds 50
     }
-    if (-not $trustProcess.HasExited) {
-        & (Join-Path $PSScriptRoot "confirm-test-certificate.ps1") -ProcessId $trustProcess.Id -ExpectedThumbprint $trustedCertificate.Thumbprint
-        if (-not $trustProcess.WaitForExit(10000)) { $trustProcess.Kill(); throw "The test certificate confirmation did not finish" }
+    if (-not $trustProcess.HasExited -and $trustProcess.MainWindowHandle -ne [IntPtr]::Zero) {
+        try {
+            & (Join-Path $PSScriptRoot "confirm-test-certificate.ps1") -ProcessId $trustProcess.Id -ExpectedThumbprint $trustedCertificate.Thumbprint
+        }
+        catch {
+            $trustProcess.Refresh()
+            if (-not $trustProcess.HasExited) { throw }
+        }
     }
+    if (-not $trustProcess.WaitForExit(10000)) { $trustProcess.Kill(); throw "The test certificate confirmation did not finish" }
+    $trustProcess.StandardOutput.ReadToEnd() | Set-Content -Path $trustOut -Encoding utf8
+    $trustProcess.StandardError.ReadToEnd() | Set-Content -Path $trustErr -Encoding utf8
+    if ($trustProcess.ExitCode -ne 0) { throw "Temporary test root add failed: $(Get-Content $trustErr -Raw)" }
     $trustStore = [System.Security.Cryptography.X509Certificates.X509Store]::new("Root", "CurrentUser")
     $trustStore.Open("ReadOnly")
     $trustAdded = @($trustStore.Certificates | Where-Object Thumbprint -eq $trustedCertificate.Thumbprint).Count -eq 1
@@ -228,6 +263,17 @@ try {
     ($script:results | Where-Object name -eq "Retry-After beyond deadline").pass = ($script:results | Where-Object name -eq "Retry-After beyond deadline").pass -and ($script:results | Where-Object name -eq "Retry-After beyond deadline").elapsed_ms -lt 6000
     ($script:results | Where-Object name -eq "receive deadline").pass = ($script:results | Where-Object name -eq "receive deadline").pass -and ($script:results | Where-Object name -eq "receive deadline").elapsed_ms -ge 4500 -and ($script:results | Where-Object name -eq "receive deadline").elapsed_ms -lt 6000
     Invoke-Case "response body limit" "$base/large" 15000 $true "RESPONSE_LIMIT" 1
+    if ($IncludeR2) {
+        Invoke-Case "R2 GET body and Content-Type" "$base/ok" 5000 $false "PASS" 1 "valid" "/ok" "R2Get"
+        Invoke-Case "R2 read-only POST body and Content-Type" "$base/ok" 5000 $false "PASS" 1 "valid" "/ok" "R2Post"
+        Invoke-Case "R2 Content-Type rejected" "$base/html" 5000 $false "RESPONSE_CONTENT_TYPE" 1 "valid" "/html" "R2Get"
+        Invoke-Case "R2 access is not empty success" "$base/access-denied" 5000 $false "ACCESS_DENIED" 1 "valid" "/access-denied" "R2Get"
+        Invoke-Case "R2 three attempts maximum" "$base/retry/exhausted" 5000 $false "RETRY_EXHAUSTED" 3 "valid" "/retry/exhausted" "R2Get"
+        Invoke-Case "R2 WinHTTP cancellation" "$base/slow" 5000 $false "SEARCH_CANCELLED" -1 "valid" "/slow" "R2Cancel"
+        ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").pass = ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").pass -and ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").elapsed_ms -lt 1500 -and ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").server_requests -le 1
+        Invoke-Case "R2 Retry-After cancellation" "$base/retry/cancel" 5000 $false "SEARCH_CANCELLED" -1 "valid" "/retry/cancel" "R2RetryCancel"
+        ($script:results | Where-Object name -eq "R2 Retry-After cancellation").pass = ($script:results | Where-Object name -eq "R2 Retry-After cancellation").pass -and ($script:results | Where-Object name -eq "R2 Retry-After cancellation").elapsed_ms -lt 7000 -and ($script:results | Where-Object name -eq "R2 Retry-After cancellation").server_requests -le 1 -and ($script:results | Where-Object name -eq "R2 Retry-After cancellation").http_status -eq 429
+    }
     $lastCross = $script:results | Where-Object name -eq "cross-host redirect"
     $lastCross.pass = $lastCross.pass -and $crossPass
 }
@@ -241,16 +287,25 @@ finally {
     if ($trustAdded -and $null -ne $trustedCertificate) {
         $removeOut = Join-Path $controlDir "trust-removal.txt"
         $removeErr = Join-Path $controlDir "trust-removal-error.txt"
-        $removeProcess = Start-Process -FilePath "certutil.exe" -ArgumentList @("-user", "-delstore", "Root", $trustedCertificate.Thumbprint) -RedirectStandardOutput $removeOut -RedirectStandardError $removeErr -PassThru
+        $removeProcess = Start-CertificateStoreChange -Action "Remove" -CertificatePath $caPath -StdOut $removeOut -StdErr $removeErr
         for ($attempt = 0; $attempt -lt 200; $attempt++) {
             $removeProcess.Refresh()
             if ($removeProcess.HasExited -or $removeProcess.MainWindowHandle -ne [IntPtr]::Zero) { break }
             Start-Sleep -Milliseconds 50
         }
-        if (-not $removeProcess.HasExited) {
-            & (Join-Path $PSScriptRoot "confirm-test-certificate.ps1") -ProcessId $removeProcess.Id -ExpectedThumbprint $trustedCertificate.Thumbprint
-            if (-not $removeProcess.WaitForExit(10000)) { $removeProcess.Kill(); throw "The test certificate removal did not finish" }
+        if (-not $removeProcess.HasExited -and $removeProcess.MainWindowHandle -ne [IntPtr]::Zero) {
+            try {
+                & (Join-Path $PSScriptRoot "confirm-test-certificate.ps1") -ProcessId $removeProcess.Id -ExpectedThumbprint $trustedCertificate.Thumbprint
+            }
+            catch {
+                $removeProcess.Refresh()
+                if (-not $removeProcess.HasExited) { throw }
+            }
         }
+        if (-not $removeProcess.WaitForExit(10000)) { $removeProcess.Kill(); throw "The test certificate removal did not finish" }
+        $removeProcess.StandardOutput.ReadToEnd() | Set-Content -Path $removeOut -Encoding utf8
+        $removeProcess.StandardError.ReadToEnd() | Set-Content -Path $removeErr -Encoding utf8
+        if ($removeProcess.ExitCode -ne 0) { throw "Temporary test root removal failed: $(Get-Content $removeErr -Raw)" }
         $removeStore = [System.Security.Cryptography.X509Certificates.X509Store]::new("Root", "CurrentUser")
         $removeStore.Open("ReadOnly")
         $trustRemoved = @($removeStore.Certificates | Where-Object Thumbprint -eq $trustedCertificate.Thumbprint).Count -eq 0
@@ -265,7 +320,7 @@ $source = [IO.File]::ReadAllText((Join-Path $root "src\http.rs"))
 $noIgnoreFlags = -not $source.Contains("SECURITY_FLAG_IGNORE")
 $requests = Get-Requests
 $report = [ordered]@{
-    task = "R0-T04"
+    task = if ($IncludeR2) { "R2-T02" } else { "R0-T04" }
     status = if (@($script:results | Where-Object { -not $_.pass }).Count -eq 0 -and $trustRemoved -and $noIgnoreFlags -and $script:peakPrivateBytes -le 96MB) { "PASS" } else { "FAIL" }
     server = "Python test-only loopback HTTPS; no supplier endpoint"
     certificate_trust_scope = "CurrentUser temporary test CA"

@@ -1,9 +1,9 @@
 # Фактическое состояние PartsPrice
 
 **Комплект документации:** ACCEPTED  
-**Базовая версия:** `docs-baseline-1.0` + принятые дополнения `stock-sqlite-1.0` и `development-flow-1.0`  
+**Базовая версия:** `docs-baseline-1.0` + принятые дополнения `stock-sqlite-1.0`, `development-flow-1.0` и `pe-budget-3mib-1.0`  
 **Репозиторий исходного кода:** создан в корне `PartsPrice`; toolchain и `Cargo.lock` закреплены  
-**Последнее обновление:** по запросу пользователя повторены автоматические прогоны R1-T04…R1-T12 на двух зафиксированных PE: 28 AUTO-фаз, AT-67 и девять неинтерактивных create-close smoke — PASS. Сценарные USER_UI остаются NOT_RUN, все девять задач — `IMPLEMENTED`; полный benchmark выполняется в конце разработки
+**Последнее обновление:** паспорт Rossko обновлён до `0.2-documentation`: проверены официальный API 2.1 и пять публичных HTTPS/WSDL, зафиксированы заявления пользователя о доступе, RUB/PER_UNIT и включённом тестовом режиме. Авторизованный read-only AT-72 не выполнялся; профиль UNVERIFIED, все capability false. R2-T01…R2-T04 реализованы; единый `AUTO_PASS` подтверждён на PE `44397F73…18C3`. USER_UI и финальный benchmark — NOT_RUN, все четыре задачи — `IMPLEMENTED`
 
 ## Этапы документации
 
@@ -42,28 +42,34 @@
 | R1-T10 | IMPLEMENTED | Keyset-история, пять indexed filters, backup/rotation/restore/disk-full и подтверждённое удаление реализованы; AUTO и v1/v2/v3/v4→v5 PASS; USER_UI и полные серии NOT_RUN; протокол `checks/AT-R1-T10.md` |
 | R1-T11 | IMPLEMENTED | Нативные экраны, collapsible virtual groups, shortcuts/HID modes, accessibility/DPI и UI settings реализованы; model AUTO/create-close PASS; сценарный USER_UI/HID/DPI NOT_RUN; протокол `checks/AT-R1-T11.md` |
 | R1-T12 | IMPLEMENTED | DPAPI CurrentUser, zeroization, redaction/diagnostics и контактное обезличивание с immutable commerce реализованы; AUTO PASS; USER_UI/другой пользователь NOT_RUN; протокол `checks/AT-R1-T12.md` |
-| R2-T06 | BLOCKED | Для каждого поставщика нужны проверенный доступ и `VERIFIED` профиль; записи препятствий R0-T08 не разрешают адаптер |
+| R1-T13 | IMPLEMENTED | Каталог из 10 классов ошибок с причиной/действием, redaction, recovery/PDF/backup isolation, log rotation и offline OPS self-test реализованы; 17/17 фаз и UI-smoke PASS; USER_UI NOT_RUN; протокол `checks/AT-R1-T13.md` |
+| R1-T14 | IMPLEMENTED | Единый автономный пакет всех локальных AT сформирован: AUTO_PASS, network_calls=0, PE/БД/доказательства зафиксированы; USER_UI зависимостей, второй ПК/пользователь и FINAL_BENCHMARK NOT_RUN; протокол `checks/AT-R1-T14.md` |
+| R2-T01 | IMPLEMENTED | Координатор search/attempt, четыре worker/один запрос на источник, progressive UI, cancel/late callback и retry source с прежними строками/выбором реализованы; AUTO и UI-smoke PASS; USER_UI NOT_RUN; протокол `checks/AT-R2-T01.md` |
+| R2-T02 | IMPLEMENTED | Monotonic deadline всех стадий, read-only retry/Retry-After, фактические попытки и отмена WinHTTP проверены loopback; AUTO PASS; отдельный USER_UI не назначен; протокол `checks/AT-R2-T02.md` |
+| R2-T03 | IMPLEMENTED | Потоковые JSON/XML, schema/money/limits/dedup/redaction реализованы; malformed/5 000 строк/DPAPI и sampled private bytes 21 864 448 PASS; полные NFR-серии NOT_RUN; протокол `checks/AT-R2-T03.md` |
+| R2-T04 | IMPLEMENTED | Три источника/30 false capability, настройки timeout, DPAPI/reentry, запрет enable без VERIFIED и ручной HTTPS fallback реализованы; AUTO/UI-smoke PASS; USER_UI/другой пользователь NOT_RUN; протокол `checks/AT-R2-T04.md` |
+| R2-T06 | BLOCKED | Для Rossko проверены официальный API 2.1/HTTPS/WSDL и зафиксирован заявленный доступ; нужны R2-T05, авторизованный read-only AT-72 и `VERIFIED` профиль. «АвтоРусь» и Armtek сохраняют прежние препятствия |
 | Задачи релизов 0–3 вне списка выше | NOT_STARTED | Для начала нужна отдельная команда пользователя |
 | Все задачи R4 | NOT_STARTED | Только backlog; нужны отдельное решение и проверка ограничений |
 
-`IMPLEMENTED`, `TESTED` и `ACCEPTED` остаются разными фактами. Пользовательское `ACCEPTED` задачам R0-T01…R0-T08 и R1-T01…R1-T12 не присваивалось. Статус R0-T05 ограничен доступным локальным прототипным объёмом; R0-T07 не назван пройденным. Финальные числовые серии R1-T03 отложены вместе с R0-T07 по явному решению пользователя.
+`IMPLEMENTED`, `TESTED` и `ACCEPTED` остаются разными фактами. Пользовательское `ACCEPTED` задачам R0-T01…R0-T08 и R1-T01…R1-T14 не присваивалось. Статус R0-T05 ограничен доступным локальным прототипным объёмом; R0-T07 не назван пройденным. Финальные числовые серии R1-T03 отложены вместе с R0-T07 по явному решению пользователя.
 
 Для задач, начатых после `development-flow-1.0`, обязательный `USER_UI` выполняет пользователь один общим прогоном после полной реализации задачи и успешного `AUTO` на зафиксированном PE. До результата такая задача остаётся не выше `IMPLEMENTED`. Несколько UI-пунктов одной задачи объединяются в один чек-лист. Прежние протоколы сохраняются как факт и не переписываются под новый процесс.
 
 ## Итоговый PE текущего этапа
 
-`artifacts/r1-t08-t12/PartsPrice.exe`:
+`artifacts/r2-t01-t04/PartsPrice.exe`:
 
-- размер **2 036 224 байта** при пределе **2 097 152**, свободно **60 928 байтов**;
-- SHA-256 `80E1A3522A1EFDB84581B546E0D0C6C04F260414997B9400503C1F3FFFDD7D6D`;
-- две release-сборки с `cargo clean --release` между ними совпали;
+- размер **2 252 288 байта** при пределе **3 145 728**, свободно **893 440 байт**;
+- SHA-256 `44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3`;
+- две release-сборки с `cargo clean --release` между ними совпали; файл побайтно совпадает с `target/x86_64-pc-windows-msvc/release/PartsPrice.exe`;
 - AT-67, static CRT, embedded XPRESS-Huffman notices/Noto subset/manifest/resources и runtime notices SHA — PASS;
-- imports: `ADVAPI32.dll`, `api-ms-win-core-synch-l1-2-0.dll`, `bcrypt.dll`, `bcryptprimitives.dll`, `Cabinet.dll`, `COMCTL32.dll`, `COMDLG32.dll`, `CRYPT32.dll`, `GDI32.dll`, `KERNEL32.dll`, `ntdll.dll`, `ole32.dll`, `USER32.dll`, `WINHTTP.dll`;
+- imports: `ADVAPI32.dll`, `api-ms-win-core-synch-l1-2-0.dll`, `bcrypt.dll`, `bcryptprimitives.dll`, `Cabinet.dll`, `COMCTL32.dll`, `COMDLG32.dll`, `CRYPT32.dll`, `GDI32.dll`, `KERNEL32.dll`, `ntdll.dll`, `ole32.dll`, `SHELL32.dll`, `USER32.dll`, `WINHTTP.dll`;
 - unexpected/dynamic CRT imports отсутствуют; полезная нагрузка ресурсов — 86 147 байт.
 
-`cargo fmt --check` и Clippy `-D warnings` PASS. На этом PE выполнены commercial AUTO, схема 5 с 26 таблицами, v1/v2/v3/v4→v5, local/stock fallback и 23 malformed-сценария, полный клиентский PDF/text/clipboard model, 13-страничный Unicode layout и прежние 3/10-страничные PDF тремя readers, recovery/recent, indexed history, backup/restore/disk-full, DPAPI/redaction/обезличивание, Unicode-путь БД и create-close smoke. Evidence: `checks/evidence/R1-T08-T12/r1-commercial-report.json`, `client-export/client-export-report.json` и `pe-report.json`. Сценарный USER_UI и полный NFR benchmark не запускались.
+`cargo fmt --check` и Clippy `-D warnings` PASS. Единый runner выполнил PE, R2 selftest/deadline, loopback HTTPS, commercial/OPS регрессии R1, четыре UI-smoke, quality и docs. Координатор ограничен четырьмя worker и одним запросом на источник; 5 000 постепенных строк сохраняют primary; поздние callback отбрасываются. Read-only retry ограничен тремя фактическими попытками, Retry-After и отмена ограничены monotonic deadline. JSON/XML limits, lexical money, dedup/conflict и redaction проверены. Схема 5 содержит 26 таблиц; v1/v2/v3/v4→v5 PASS. Offline MVP/OPS и настройки UNVERIFIED источников имеют `network_calls=0`. `sklad.db` SHA-256 `DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5` не изменился. Четыре create-close smoke завершились кодом 0 с quick_check/FK и `drafts=0`. Evidence: `checks/evidence/R2-T01-T04/r2-acceptance-report.json`, `network-report.json`, `commercial/r1-commercial-report.json`, `ui-smoke/ui-smoke-report.json`, `pe-report.json`.
 
-Notices в PE занимают 45 258 байт в сжатом виде; распакованные 458 520 байт имеют исходный SHA-256. Это часть AT-67, а не сценарная UI-проверка. Девять задач R1-T04…R1-T12 остаются `IMPLEMENTED` до пользовательских USER_UI.
+Sampled private bytes: R2 parser/selftest **21 864 448**, loopback HTTPS **5 902 336** байт; предел 96 МиБ соблюдён в AUTO-контуре. Это не полный NFR benchmark и не сценарный USER_UI. Во время серии наблюдались прерывистые `0xc0000005` с модулем `unknown` у PartsPrice и `rustc`/build tools; причина не установлена. Итоговый AUTO_PASS подтверждён повторными проверками финального PE, но не устраняет это наблюдение. Задачи R1-T04…R1-T14 и R2-T01…R2-T04 остаются `IMPLEMENTED` до назначенных пользовательских USER_UI; ACCEPTED отдельно не присваивалось.
 
 ## Повторный автоматический контур R1-T04…R1-T12
 
@@ -82,8 +88,9 @@ Notices в PE занимают 45 258 байт в сжатом виде; рас�
 | `contracts/proposal-states.md` | VERIFIED | State machine принята ТЗ |
 | `contracts/order-states.md` | VERIFIED | Оси и durable/UNKNOWN алгоритм приняты ТЗ |
 | `contracts/supplier-capabilities.md` | UNVERIFIED | Модель принята, внешние возможности не подтверждены; unknown=false |
-| Rossko, «АвтоРусь», Armtek | UNVERIFIED | Созданы `docs/suppliers/ROSSKO.md`, `AUTORUS.md`, `ARMTEK.md` с конкретными препятствиями; все capability false |
+| Rossko | UNVERIFIED | `docs/suppliers/ROSSKO.md` обновлён до 0.2-documentation по официальному API 2.1 и пяти HTTPS/WSDL; доступ/RUB/PER_UNIT/тестовый режим заявлены пользователем, AT-72 NOT_RUN; все capability false |
+| «АвтоРусь», Armtek | UNVERIFIED | `docs/suppliers/AUTORUS.md`, `ARMTEK.md` содержат конкретные препятствия; все capability false |
 
 ## Следующее действие
 
-Пользователь выполняет пять общих USER_UI-прогонов по `checks/AT-R1-T08.md`, `AT-R1-T09.md`, `AT-R1-T10.md`, `AT-R1-T11.md` и `AT-R1-T12.md` на PE `80E1A352…F7D6D`, используя отдельные подготовленные тестовые БД в `checks/evidence/R1-T08-T12/ui-fixtures`. До результатов шаги NOT_RUN, задачи не выше IMPLEMENTED. Прежние четыре протокола R1-T04…R1-T07 сохраняют USER_UI NOT_RUN на PE `E208ACC0…C4DB` и также необходимы для их TESTED. После полного AUTO+USER_UI PASS статусы обновляются до TESTED; ACCEPTED остаётся отдельным решением. Следующая функциональная задача R1-T13 начинается по отдельной команде. Финальный benchmark R0-T07 и числовые серии выполняются в конце разработки на финальном release и требуемом физическом HDD-стенде; для PDF также остаётся проверка на втором Windows-ПК без установленного шрифта.
+Для R2-T01 и R2-T04 пользователь выполняет по одному объединённому USER_UI-прогону по `checks/AT-R2-T01.md` и `checks/AT-R2-T04.md` на PE `44397F73…18C3`, используя выданные тестовые БД с зафиксированными SHA-256. Для R2-T02/R2-T03 назначен только AUTO-контур; связанные отображения ошибок и fallback входят в общие чек-листы соседних задач. Автоматические create-close smoke пользовательские результаты не заменяют. Прежние USER_UI R1-T04…R1-T14 остаются NOT_RUN и не считаются закрытыми новым AUTO. После полного AUTO+USER_UI PASS статусы обновляются до TESTED; ACCEPTED остаётся отдельным решением. Реальные адаптеры R2-T06 требуют VERIFIED паспорт/доступ и AT-72. Финальный benchmark R0-T07 и числовые серии AT-64…AT-66 выполняются в конце разработки на финальном release и физическом HDD-стенде; для PDF остаётся проверка на втором Windows-ПК без установленного шрифта.

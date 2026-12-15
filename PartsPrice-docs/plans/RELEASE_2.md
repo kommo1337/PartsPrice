@@ -3,7 +3,7 @@
 Каждый реальный адаптер принимается отдельно по PRD-028/PRD-032/PRD-034. Mock не заменяет AT-72.
 
 ### R2-T01 — Координатор и постепенные результаты
-**Статус:** NOT_STARTED  
+**Статус:** IMPLEMENTED  
 **Зависимости:** R1-T14  
 **Читаемые документы:** `SUPPLIERS.md`, `NUMBERS_AND_ANALOGS.md`, `UI_UX.md`, `ARCHITECTURE.md`, `AT-NETWORK.md`  
 **Требования:** PRD-015, PRD-028, PRD-036…PRD-038, ARCH-009, ARCH-012, ARCH-013, SUP-028, SUP-031…SUP-034, UI-001, UI-002, UI-009, UI-017…UI-019  
@@ -15,7 +15,7 @@
 **Обновить:** `STATE.md`, AT-NETWORK, `TRACEABILITY.md`.
 
 ### R2-T02 — Deadline и retry
-**Статус:** NOT_STARTED  
+**Статус:** IMPLEMENTED  
 **Зависимости:** R0-T04, R2-T01  
 **Читаемые документы:** `SUPPLIERS.md`, `ARCHITECTURE.md`, `SECURITY.md`, `AT-NETWORK.md`  
 **Требования:** SUP-023…SUP-027, ARCH-011, ARCH-013, SEC-014, NFR-011  
@@ -27,7 +27,7 @@
 **Обновить:** `STATE.md`, AT-NETWORK, transport protocol.
 
 ### R2-T03 — Безопасный разбор ответов
-**Статус:** NOT_STARTED  
+**Статус:** IMPLEMENTED  
 **Зависимости:** R0-T04, R2-T01  
 **Читаемые документы:** `SUPPLIERS.md`, `SECURITY.md`, `DATA_MODEL.md`, `PRICING.md`, `RELIABILITY.md`, `AT-NETWORK.md`  
 **Требования:** SUP-029…SUP-031, SEC-004…SEC-010, SEC-014, DATA-025…DATA-033, PRICE-001…PRICE-005, OPS-001…OPS-006  
@@ -39,7 +39,7 @@
 **Обновить:** `STATE.md`, AT-NETWORK, diagnostics protocol.
 
 ### R2-T04 — Capability и настройки источников
-**Статус:** NOT_STARTED  
+**Статус:** IMPLEMENTED  
 **Зависимости:** R0-T08, R1-T02  
 **Читаемые документы:** `SUPPLIERS.md`, `supplier-capabilities.md`, `SECURITY.md`, `DATA_MODEL.md`, `AT-NETWORK.md`  
 **Требования:** PRD-008, PRD-015, PRD-031…PRD-034, SUP-001…SUP-018, SUP-035, DATA-038, SEC-001…SEC-005  

@@ -147,7 +147,7 @@
 **Обновить:** `STATE.md`, AT-PERFORMANCE, license inventory.
 
 ### R1-T13 — Ошибки и восстановление
-**Статус:** NOT_STARTED  
+**Статус:** IMPLEMENTED  
 **Зависимости:** R1-T02, R1-T08, R1-T10  
 **Читаемые документы:** `RELIABILITY.md`, `DATA_MODEL.md`, `LOCAL_STOCK.md`, `PROPOSALS.md`, `AT-PERFORMANCE.md`, `AT-LOCAL.md`  
 **Требования:** OPS-001…OPS-010, ARCH-012, DATA-024, STOCK-016  
@@ -159,7 +159,7 @@
 **Обновить:** `STATE.md`, протоколы AT, diagnostics inventory.
 
 ### R1-T14 — Автономная приёмка MVP
-**Статус:** NOT_STARTED  
+**Статус:** IMPLEMENTED  
 **Зависимости:** R1-T01…R1-T13  
 **Читаемые документы:** `PRODUCT.md`, все локальные requirements/contracts, все acceptance, `NONFUNCTIONAL.md`  
 **Требования:** PRD-001…PRD-038, NFR-001…NFR-020  

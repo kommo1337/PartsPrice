@@ -46,6 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         for name, value in (headers or {}).items():
             self.send_header(name, value)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Connection", "close")
         self.end_headers()
@@ -69,6 +70,14 @@ class Handler(BaseHTTPRequestHandler):
             save_state()
         if path == "/ok":
             self.reply(200)
+        elif path == "/html":
+            self.reply(200, b"<html><body>not an offer</body></html>", headers={"Content-Type": "text/html"})
+        elif path == "/access-denied":
+            self.reply(403)
+        elif path == "/retry/exhausted":
+            self.reply(503, headers={"Retry-After": "0"})
+        elif path == "/retry/cancel":
+            self.reply(429, headers={"Retry-After": "5"})
         elif path == "/retry/seconds":
             self.reply(429 if number <= 2 else 200, headers={"Retry-After": "0"})
         elif path == "/retry/http-date":
@@ -111,6 +120,14 @@ class Handler(BaseHTTPRequestHandler):
                 pass
         else:
             self.reply(404)
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        if length > 65536:
+            self.reply(413, b"")
+            return
+        self.rfile.read(length)
+        self.do_GET()
 
 
 for role in ("valid", "expired", "wrong_host", "self_signed"):

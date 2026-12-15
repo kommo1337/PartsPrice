@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "exe": "C:\\PartsPrice\\artifacts\\r1-t13-t14\\PartsPrice.exe",
+  "exe_sha256": "1B9C9BF4875BC491C799871C72C8F6356C97DAA0E84882A2B8E91B84F63EB8B7",
+  "reference": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\fixtures\\sklad.db",
+  "reference_sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+  "input": {
+    "status": "PASS",
+    "normalization_version": "parts-number-v1",
+    "ascii_raw_preserved": true,
+    "unicode_preserved": true,
+    "warnings": true,
+    "quantities": [
+      1,
+      4,
+      2,
+      3
+    ],
+    "duplicate_groups_independent": true,
+    "invalid_lines_rejected": 6,
+    "batch_100_pass": true,
+    "batch_101_blocked": true,
+    "control_rejected": true,
+    "empty_normalized_rejected": true
+  },
+  "stock": {
+    "status": "PASS",
+    "reference_items": 7,
+    "duplicate_groups": 2,
+    "result_rows": 6,
+    "requested_quantities": [
+      1,
+      2
+    ],
+    "auto_match": true,
+    "explicit_type_filter": true,
+    "search_requests_saved": 2,
+    "stock_contract": "PER_UNIT/ITEM",
+    "manual_price": true,
+    "supplier_order_eligible": false,
+    "source_unchanged": true
+  },
+  "no_snapshot": {
+    "status": "PASS",
+    "error_code": "STOCK_NOT_CONFIGURED",
+    "empty_success": false
+  },
+  "initial_import": {
+    "snapshot_id": "DF3F4CC62424479BBA36739856A28795",
+    "size_bytes": 49152,
+    "generation": 1,
+    "counters": {
+      "items": 7,
+      "source_numbers": 43,
+      "numbers": 43,
+      "operations": 7
+    },
+    "warnings": [
+      {
+        "code": "DUPLICATE_NUMBERS",
+        "count": 0
+      },
+      {
+        "code": "UNUSUAL_NUMBER_CHARACTERS",
+        "count": 0
+      },
+      {
+        "code": "NORMALIZATION_RECALCULATED",
+        "version": "parts-number-v1"
+      }
+    ],
+    "sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+    "last_write_utc": 1797275144988,
+    "read_utc": 1797275145573,
+    "items_truncated": false,
+    "items": [
+      {
+        "code": "FL1233",
+        "quantity": 0,
+        "operations": 0,
+        "name_length": 15
+      },
+      {
+        "code": "FL79821",
+        "quantity": 3,
+        "operations": 1,
+        "name_length": 15
+      },
+      {
+        "code": "JL19-0",
+        "quantity": 5,
+        "operations": 2,
+        "name_length": 12
+      },
+      {
+        "code": "KLF1256",
+        "quantity": 0,
+        "operations": 0,
+        "name_length": 24
+      },
+      {
+        "code": "MA4770",
+        "quantity": 2,
+        "operations": 1,
+        "name_length": 16
+      },
+      {
+        "code": "OFL0011",
+        "quantity": 3,
+        "operations": 1,
+        "name_length": 15
+      },
+      {
+        "code": "OM37910",
+        "quantity": 10,
+        "operations": 2,
+        "name_length": 15
+      }
+    ]
+  },
+  "fallback": {
+    "status": "PASS",
+    "rows": 3,
+    "groups": 1,
+    "matched_groups": 1,
+    "fallback": true
+  },
+  "active_snapshots": 1,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "source_unchanged": true
+}

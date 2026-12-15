@@ -121,7 +121,7 @@ impl StorageError {
         Self::new(code, format!("{operation}: {error}"))
     }
 
-    fn io(operation: &'static str, error: std::io::Error) -> Self {
+    pub(crate) fn io(operation: &'static str, error: std::io::Error) -> Self {
         Self::new(operation, format!("{operation}: {error}"))
     }
 }
@@ -671,7 +671,8 @@ impl Storage {
         if !matches!(
             key,
             "organization_details" | "ui_result_settings" | "ui_history_page_size"
-        ) {
+        ) && !key.starts_with("source_timeout_")
+        {
             return Err(StorageError::new(
                 "SETTING_KEY",
                 "Unsupported public setting",
@@ -685,17 +686,19 @@ impl Storage {
             .map_err(|error| StorageError::sqlite("SETTING_READ", error))
     }
 
-    pub fn save_setting(&self, key: &'static str, value: String) -> Result<(), StorageError> {
-        if !matches!(
+    pub fn save_setting(&self, key: &str, value: String) -> Result<(), StorageError> {
+        if (!matches!(
             key,
             "organization_details" | "ui_result_settings" | "ui_history_page_size"
-        ) || value.len() > 8192
+        ) && !key.starts_with("source_timeout_"))
+            || value.len() > 8192
         {
             return Err(StorageError::new(
                 "SETTING_LIMIT",
                 "Unsupported key or setting exceeds 8192 bytes",
             ));
         }
+        let key = key.to_string();
         self.transact(move |transaction| {
             transaction.execute(
                 "INSERT INTO settings(key, value) VALUES(?1, ?2) ON CONFLICT(key) DO UPDATE SET value=excluded.value, version=settings.version+1",
@@ -1366,6 +1369,7 @@ fn ensure_defaults(connection: &mut Connection, new_install: bool) -> Result<(),
             [id.as_slice()],
         ).map_err(|error| StorageError::sqlite("MANUAL_SOURCE_DEFAULT", error))?;
     }
+    crate::sources::seed(&transaction)?;
     if new_install {
         let rules: i64 = transaction
             .query_row("SELECT count(*) FROM price_rules", [], |row| row.get(0))

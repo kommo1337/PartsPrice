@@ -835,15 +835,21 @@ pub fn run(reference: &Path, root: &Path) -> Result<String, StorageError> {
         .query_row("PRAGMA user_version", [], |row| row.get(0))
         .map_err(|error| StorageError::sqlite("MVP_SCHEMA", error))?;
     require(schema == 5, "MVP_SCHEMA", "Schema is not 5")?;
+    require(
+        crate::http::network_operations() == 0,
+        "MVP_NETWORK",
+        "Offline MVP scenario invoked network transport",
+    )?;
     let _ = autosave2;
 
     Ok(format!(
-        "{{\"status\":\"PASS\",\"schema\":5,\"tables\":26,\"client_pdf\":\"{}\",\"client_pdf_v2\":\"{}\",\"client_text\":\"{}\",\"layout_pdf\":\"{}\",\"layout_pages\":{},\"diagnostic\":\"{}\",\"recovery_roundtrip\":true,\"recent_limit\":20,\"history_pages\":[100,100,36],\"history_filters\":[\"date\",\"number\",\"client\",\"state\",\"supplier\"],\"backup_rotation\":5,\"disk_full_preserved\":true,\"restore\":true,\"dpapi_roundtrip\":4,\"dpapi_reentry_on_invalid_ciphertext\":true,\"anonymized_commercial_immutable\":true,\"pdf_no_replace\":true,\"network_calls\":0,\"second_user\":\"NOT_RUN\",\"second_pc\":\"NOT_RUN\",\"benchmark\":\"NOT_RUN\"}}",
+        "{{\"status\":\"PASS\",\"schema\":5,\"tables\":26,\"client_pdf\":\"{}\",\"client_pdf_v2\":\"{}\",\"client_text\":\"{}\",\"layout_pdf\":\"{}\",\"layout_pages\":{},\"diagnostic\":\"{}\",\"recovery_roundtrip\":true,\"recent_limit\":20,\"history_pages\":[100,100,36],\"history_filters\":[\"date\",\"number\",\"client\",\"state\",\"supplier\"],\"backup_rotation\":5,\"disk_full_preserved\":true,\"restore\":true,\"dpapi_roundtrip\":4,\"dpapi_reentry_on_invalid_ciphertext\":true,\"anonymized_commercial_immutable\":true,\"pdf_no_replace\":true,\"network_calls\":{},\"second_user\":\"NOT_RUN\",\"second_pc\":\"NOT_RUN\",\"benchmark\":\"NOT_RUN\"}}",
         path_json(&pdf1_path),
         path_json(&pdf2_path),
         path_json(&text1_path),
         path_json(&long_path),
         long_receipt.pages,
-        path_json(&diagnostic_path)
+        path_json(&diagnostic_path),
+        crate::http::network_operations()
     ))
 }

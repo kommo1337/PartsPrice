@@ -1,11 +1,11 @@
-# Dependency inventory — R0-T01…R1-T12
+# Dependency inventory — R0-T01…R2-T04
 
-**Область:** toolchain, нативное окно, SQLite, read-only склад, прямые аналоги, ручные предложения, цены/версии, клиентский Unicode PDF/text, recovery/history/backup, DPAPI/redaction и ограниченный WinHTTP HTTPS  
+**Область:** toolchain, нативное окно, SQLite, read-only склад, прямые аналоги, ручные предложения, цены/версии, клиентский Unicode PDF/text, recovery/history/backup, DPAPI/redaction, каталог ошибок, координатор источников, ограниченный WinHTTP HTTPS, потоковый JSON/XML parser и capability registry  
 **Основание:** ARCH-001…ARCH-014, SEC-001…SEC-003, SEC-011, NFR-012/NFR-013  
-**Фактическая сборка:** [R1-T08…R1-T12/AT-67](../checks/evidence/R1-T08-T12/pe-report.json)  
-**Release exe:** `artifacts/r1-t08-t12/PartsPrice.exe`  
-**SHA-256:** `80E1A3522A1EFDB84581B546E0D0C6C04F260414997B9400503C1F3FFFDD7D6D`  
-**Размер:** 2 036 224 байта; предел 2 097 152 байта  
+**Фактическая сборка:** [R2-T01…R2-T04/AT-67](../checks/evidence/R2-T01-T04/pe-report.json)  
+**Release exe:** `artifacts/r2-t01-t04/PartsPrice.exe`  
+**SHA-256:** `44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3`  
+**Размер:** 2 252 288 байта; предел 3 145 728 байт по решению пользователя `pe-budget-3mib-1.0`  
 **Cargo.lock SHA-256:** `808CCC89FB4EE5BBA90582C728AB9D6FBF177F7501CA6B3473EEDEBE1761D8EE`
 
 Две release-сборки с очисткой между ними совпали. Imports, static CRT, notices/font/manifest/resources и отсутствие внешних runtime-зависимостей проверены `verify-release.ps1`.
@@ -88,6 +88,7 @@ Release-параметры: `opt-level=z`, LTO, один codegen unit, `panic=ab
 | `GDI32.dll` | DPI-шрифты и GDI-объекты |
 | `ADVAPI32.dll` | `GetUserNameW` для per-user instance identity |
 | `CRYPT32.dll` | `CryptProtectData`/`CryptUnprotectData` DPAPI CurrentUser с UI forbidden; только ciphertext в БД/backup |
+| `SHELL32.dll` | `ShellExecuteW` только по явной команде для allowlisted официального HTTPS manual fallback; без автоматического открытия URL |
 | `bcrypt.dll` | `BCryptGenRandom` для UUID BLOB(16) |
 | `bcryptprimitives.dll` | Системный CNG entropy для защищённого RandomState `HashMap` склада |
 | `ole32.dll` | Системная MSAA/COM-аннотация |
@@ -107,21 +108,26 @@ Release-параметры: `opt-level=z`, LTO, один codegen unit, `panic=ab
 | `RCDATA/1000` | 45 258 байт XPRESS-Huffman; decoded 458 520 байт | resource `32259C10E672D96339C087A8304899F77E5B7734CB516E79942328F02087ABC1`; decoded `83FB1AD229755ADF29960CA931256213A675E240050E999A57D83892D0244FBB` | Rust, runtime crates, SQLite, Noto OFL и supplemental notices |
 | `RCDATA/1001` | 39 332 байта | `CC3A987B3043A8070D121639085F6CEFE944ED5254C6DE2DD073E9712C539124` | Embedded Unicode PDF font subset |
 | `RT_MANIFEST/1` | 977 байт | `A8FBA5188C81F3502AE7B3B211553949AC3760C3CBC5909B9335E18A8B50DE6A` | Windows 10, comctl32 v6, Per-Monitor V2 |
-| `RT_VERSION/1` | 600 байт | `4823033BD22CF3FD479F345D0458DDF739AD4C20CED5F575F96A3C841787E876` | Version information |
+| `RT_VERSION/1` | 580 байт | `9F9FD72F154C5F039A7E655DB1B02DF8710B30FBECA00DC2B5CB567AE1AB1252` | Version information |
 
 Общая полезная нагрузка ресурсов текущего PE — 86 147 байт. Notices доступны через «О программе → Лицензии» и дополнительно проверены неинтерактивным `--r0-notices`. Обязательных внешних несистемных ресурсов нет.
+
+## Координатор, parser и источники R2
+
+Новых crate нет. `src/coordinator.rs` ограничивает четырьмя worker и одним активным запросом на источник; `src/http.rs` использует системный WinHTTP, monotonic deadline, отмену и фактические retry. `src/response.rs` содержит собственные ограниченные JSON/XML readers с лимитами и integer money; внешних parser DLL/runtime не требуется. `src/sources.rs` хранит только false capability UNVERIFIED поставщиков, timeout и ссылки на DPAPI profile. Реальные поставщики не включены.
 
 ## Воспроизведение и проверки
 
 ```bash
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 -ArtifactName r1-t08-t12
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1 -ArtifactName r1-t08-t12
+CARGO_BUILD_JOBS=1 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 -ArtifactName r2-t01-t04
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1 -ArtifactName r2-t01-t04
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-quality.ps1
-python scripts/verify-r1-commercial.py --exe artifacts/r1-t08-t12/PartsPrice.exe --reference PartsPrice-docs/sklad.db --v1-database artifacts/r1-t03/migration-v1-final/v1-upgrade/backups/pre-migration-v1-1797195532780-8928-1.db --v2-database artifacts/r1-t03/migration-v2-final/v2-upgrade/backups/pre-migration-v2-1797195534382-4648-1.db --v3-database artifacts/r1-t03/migration-v2-final/v2-upgrade/partsprice.db --previous-exe artifacts/r1-t04-t07/PartsPrice.exe --pdf-tools artifacts/pdf-tools --output artifacts/r1-t08-t12/reverify
 cd PartsPrice-docs && python checks/check_docs.py
 ```
 
-Единый runner включает commercial AUTO, client PDF/text/SQLite checks, схему/миграции v1/v2/v3/v4→v5, local/stock/PDF регрессии, runtime notices и подготовку отдельных UI fixtures. Сценарный USER_UI выполняет пользователь по `checks/AT-R1-T04.md`…`AT-R1-T12.md`; `verify-ui.ps1` и `verify-pdf-ui.ps1` не входят в текущий development-контур. Полный benchmark этим списком не запускается.
+Единый `python scripts/verify-r2.py` вызывается с аргументами, сохранёнными в [commands.txt](../checks/evidence/R2-T01-T04/commands.txt): PE/selftest/deadline, loopback HTTPS, commercial/OPS, client PDF/text/SQLite checks, миграции v1/v2/v3/v4→v5, local/stock/PDF регрессии, четыре create-close smoke, quality и docs. [Сводный AUTO](../checks/evidence/R2-T01-T04/r2-acceptance-report.json) имеет статус `AUTO_PASS`, но не присваивает `TESTED`/`ACCEPTED`.
+
+Сценарный USER_UI выполняет пользователь по `checks/AT-R2-T01.md` и `checks/AT-R2-T04.md` после фиксации PE; R2-T02/R2-T03 имеют только AUTO-части и общие UI-проверки соседних задач. Полный benchmark этим списком не запускается.
 
 Профильные протоколы: [R0-T02](../checks/AT-R0-T02.md), [R0-T03](../checks/AT-R0-T03.md), [R0-T04](../checks/AT-R0-T04.md), [R0-T05](../checks/AT-R0-T05.md), [R0-T06](../checks/AT-R0-T06.md), [R0-T07](../checks/AT-R0-T07.md), [R0-T08](../checks/AT-R0-T08.md), [R1-T08](../checks/AT-R1-T08.md), [R1-T09](../checks/AT-R1-T09.md), [R1-T10](../checks/AT-R1-T10.md), [R1-T11](../checks/AT-R1-T11.md), [R1-T12](../checks/AT-R1-T12.md). Старые протоколы/evidence не перезаписываются.
 

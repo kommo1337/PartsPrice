@@ -1,0 +1,654 @@
+{
+  "status": "AUTO_PASS",
+  "task": "R1-T14",
+  "task_state": "IMPLEMENTED",
+  "scope": "Локальный MVP R1-T01…R1-T14; автономный AUTO-пакет без заявления пользовательской приёмки",
+  "exe": {
+    "path": "artifacts/r1-t13-t14/PartsPrice.exe",
+    "size_bytes": 2060288,
+    "size_limit_bytes": 3145728,
+    "size_pass": true,
+    "sha256": "1B9C9BF4875BC491C799871C72C8F6356C97DAA0E84882A2B8E91B84F63EB8B7",
+    "machine": "x64",
+    "subsystem": "Windows GUI"
+  },
+  "pe_imports": {
+    "dlls": [
+      "ADVAPI32.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "bcrypt.dll",
+      "bcryptprimitives.dll",
+      "Cabinet.dll",
+      "COMCTL32.dll",
+      "COMDLG32.dll",
+      "CRYPT32.dll",
+      "GDI32.dll",
+      "KERNEL32.dll",
+      "ntdll.dll",
+      "ole32.dll",
+      "USER32.dll",
+      "WINHTTP.dll"
+    ],
+    "allowed_system_dlls": [
+      "KERNEL32.dll",
+      "USER32.dll",
+      "GDI32.dll",
+      "COMCTL32.dll",
+      "comdlg32.dll",
+      "ADVAPI32.dll",
+      "CRYPT32.dll",
+      "bcrypt.dll",
+      "bcryptprimitives.dll",
+      "WINHTTP.dll",
+      "OLE32.dll",
+      "CABINET.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "ntdll.dll"
+    ],
+    "unexpected": [],
+    "dynamic_crt": []
+  },
+  "resources": {
+    "items": [
+      {
+        "name": "notices",
+        "id": 1000,
+        "type": 10,
+        "size_bytes": 45258,
+        "sha256": "32259C10E672D96339C087A8304899F77E5B7734CB516E79942328F02087ABC1",
+        "compression": "XPRESS_HUFF with 8-byte original-size header",
+        "uncompressed_size_bytes": 458520,
+        "uncompressed_sha256": "83FB1AD229755ADF29960CA931256213A675E240050E999A57D83892D0244FBB",
+        "matches_source": true
+      },
+      {
+        "name": "pdf_font_noto_sans_subset",
+        "id": 1001,
+        "type": 10,
+        "size_bytes": 39332,
+        "sha256": "CC3A987B3043A8070D121639085F6CEFE944ED5254C6DE2DD073E9712C539124",
+        "matches_source": true
+      },
+      {
+        "name": "manifest",
+        "id": 1,
+        "type": 24,
+        "size_bytes": 977,
+        "sha256": "A8FBA5188C81F3502AE7B3B211553949AC3760C3CBC5909B9335E18A8B50DE6A",
+        "matches_source": true
+      },
+      {
+        "name": "version_info",
+        "id": 1,
+        "type": 16,
+        "size_bytes": 580,
+        "sha256": "9F9FD72F154C5F039A7E655DB1B02DF8710B30FBECA00DC2B5CB567AE1AB1252"
+      }
+    ],
+    "total_payload_bytes": 86147,
+    "external_runtime_resources_required": false
+  },
+  "reproducibility": {
+    "task": "R1-T13-T14",
+    "status": "PASS",
+    "first_sha256": "1B9C9BF4875BC491C799871C72C8F6356C97DAA0E84882A2B8E91B84F63EB8B7",
+    "second_sha256": "1B9C9BF4875BC491C799871C72C8F6356C97DAA0E84882A2B8E91B84F63EB8B7",
+    "match": true
+  },
+  "schema": 5,
+  "tables": 26,
+  "offline_network_calls": {
+    "mvp": 0,
+    "ops": 0
+  },
+  "sources": {
+    "stock": {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\sklad.db",
+      "sha256_before": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+      "sha256_after": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5"
+    },
+    "v1": {
+      "path": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v1-final\\v1-upgrade\\backups\\pre-migration-v1-1797195532780-8928-1.db",
+      "sha256_before": "6098CFFDEEE7E30C735F3181915C49E129C19F9BD25611203AD0053FE71588D5",
+      "sha256_after": "6098CFFDEEE7E30C735F3181915C49E129C19F9BD25611203AD0053FE71588D5"
+    },
+    "v2": {
+      "path": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\backups\\pre-migration-v2-1797195534382-4648-1.db",
+      "sha256_before": "031CFB4C330CAA4A9B7BB7AE2739D3E7C3E8C76C1E0C019FE27C3EA0CE526342",
+      "sha256_after": "031CFB4C330CAA4A9B7BB7AE2739D3E7C3E8C76C1E0C019FE27C3EA0CE526342"
+    },
+    "v3": {
+      "path": "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\partsprice.db",
+      "sha256_before": "56F7AD579181E94E250307A0779F07FE2A95218411112599853EA3E76AA6B5A6",
+      "sha256_after": "56F7AD579181E94E250307A0779F07FE2A95218411112599853EA3E76AA6B5A6"
+    },
+    "v4": {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\v4-source-snapshot.db",
+      "sha256_before": null,
+      "sha256_after": null
+    }
+  },
+  "source_unchanged": true,
+  "phases": {
+    "commercial": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 63790.725,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\scripts\\verify-r1-commercial.py",
+        "--exe",
+        "C:\\PartsPrice\\artifacts\\r1-t13-t14\\PartsPrice.exe",
+        "--reference",
+        "C:\\PartsPrice\\PartsPrice-docs\\sklad.db",
+        "--v1-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v1-final\\v1-upgrade\\backups\\pre-migration-v1-1797195532780-8928-1.db",
+        "--v2-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\backups\\pre-migration-v2-1797195534382-4648-1.db",
+        "--v3-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\partsprice.db",
+        "--previous-exe",
+        "C:\\PartsPrice\\artifacts\\r1-t04-t07\\PartsPrice.exe",
+        "--pdf-tools",
+        "C:\\PartsPrice\\artifacts\\pdf-tools",
+        "--include-ops",
+        "--output",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial"
+      ]
+    },
+    "ui-smoke": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 3481.001,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\scripts\\verify-ui-smoke.py",
+        "--exe",
+        "C:\\PartsPrice\\artifacts\\r1-t13-t14\\PartsPrice.exe",
+        "--fixture",
+        "R1-T13=C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\ui-fixtures\\ui-r1-t10",
+        "--fixture",
+        "R1-T14=C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\commercial\\ui-fixtures\\ui-r1-t11",
+        "--output",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R1-T13-T14\\ui-smoke"
+      ]
+    },
+    "quality": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 6846.571,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\check-quality.ps1"
+      ]
+    },
+    "pe": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 2255.145,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\verify-release.ps1",
+        "-ArtifactName",
+        "r1-t13-t14",
+        "-VerifyExisting"
+      ]
+    },
+    "docs": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 569.208,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\check_docs.py"
+      ]
+    }
+  },
+  "at_protocol": {
+    "AT-01": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-02": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-03": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-04": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-05": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": "Локальная дедупликация PASS; сетевой fan-out/request contour не применим",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-06": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-07": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-08": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": "Локальная дедупликация PASS; сетевой fan-out/request contour не применим",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-09": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-10": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-11": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-12": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-13": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-14": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-15": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-16": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-17": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-18": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-19": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-20": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-21": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-22": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-23": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-24": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-25": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-26": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-27": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-28": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-29": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-30": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-31": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-32": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-33": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-34": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-35": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-36": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-37": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-38": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-39": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-40": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-41": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-42": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-43": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-44": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-45": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-46": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-47": {
+      "status": "AUTO_LOCAL_PASS",
+      "reason": "Неизменность истёкшей версии проверена; recheck/order не применимы",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-48": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-49": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-50": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-51": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-52": {
+      "status": "AUTO_LOCAL_PASS",
+      "reason": "Локальная state machine и события проверены; внешние заказы не применимы",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-53": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-54": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-55": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-56": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-57": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Создание/отправка supplier order относится к релизу 3 и не входит в локальный MVP",
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-58": {
+      "status": "AUTO_LOCAL_PASS",
+      "reason": "Отсутствие записи склада и отдельная складская операция проверены; поставка не создаётся",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-59": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-60": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-61": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-62": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-63": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-64": {
+      "status": "FINAL_BENCHMARK_NOT_RUN",
+      "auto_model": "PASS",
+      "reason": "Полные серии выполняются один раз в конце разработки на финальном release и физическом HDD-стенде"
+    },
+    "AT-65": {
+      "status": "FINAL_BENCHMARK_NOT_RUN",
+      "auto_model": "PASS",
+      "reason": "Полные серии выполняются один раз в конце разработки на финальном release и физическом HDD-стенде"
+    },
+    "AT-66": {
+      "status": "FINAL_BENCHMARK_NOT_RUN",
+      "auto_model": "PASS",
+      "reason": "Полные серии выполняются один раз в конце разработки на финальном release и физическом HDD-стенде"
+    },
+    "AT-67": {
+      "status": "AUTO_PASS",
+      "evidence": "pe-report.json",
+      "note": null,
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-68": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN",
+      "auto_model": "PASS: shortcuts/HID mode model"
+    },
+    "AT-69": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN",
+      "auto_model": "PASS: manifest/DPI model"
+    },
+    "AT-70": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-71": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-72": {
+      "status": "NOT_APPLICABLE",
+      "reason": "Внешняя возможность/координатор релиза 2 не подключены; тест не удалён"
+    },
+    "AT-73": {
+      "status": "AUTO_PASS",
+      "evidence": [
+        "commercial/r1-commercial-report.json",
+        "ui-smoke/ui-smoke-report.json"
+      ],
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-74": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    },
+    "AT-75": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json",
+      "note": null,
+      "user_ui": "NOT_RUN"
+    }
+  },
+  "user_ui": "NOT_RUN: только пользователь может вернуть результат объединённого сценария",
+  "automatic_ui_scope": "noninteractive window create/inspect/close only; no USER_UI scenario, HID, visual/DPI acceptance or benchmark",
+  "previous_user_ui_dependencies": "R1-T04…R1-T13 NOT_RUN",
+  "second_pc": "NOT_RUN",
+  "second_user": "NOT_RUN",
+  "final_benchmark": "NOT_RUN: финальный release и физический HDD-стенд в конце разработки",
+  "accepted": "NOT_RUN: отдельное решение пользователя",
+  "documentation": {
+    "status": "PASS",
+    "stdout": [
+      "requirements: 323",
+      "acceptance tests: 75",
+      "implementation tasks: 42",
+      "source numbered points covered: 350/350",
+      "OK: documentation structural checks passed"
+    ]
+  },
+  "evidence": {
+    "commercial": "commercial/r1-commercial-report.json",
+    "ui_smoke": "ui-smoke/ui-smoke-report.json",
+    "pe": "pe-report.json"
+  }
+}

@@ -1,0 +1,183 @@
+
+Dump of file C:\PartsPrice\artifacts\r2-t01-t04\PartsPrice.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+            8664 machine (x64)
+               7 number of sections
+        B7C7781D time date stamp
+               0 file pointer to symbol table
+               0 number of symbols
+              F0 size of optional header
+              22 characteristics
+                   Executable
+                   Application can handle large (>2GB) addresses
+
+OPTIONAL HEADER VALUES
+             20B magic # (PE32+)
+           14.52 linker version
+          1A0C00 size of code
+           86400 size of initialized data
+               0 size of uninitialized data
+          18C210 entry point (000000014018C210)
+            1000 base of code
+       140000000 image base (0000000140000000 to 000000014022BFFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+          22C000 size of image
+             400 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+            8160 DLL characteristics
+                   High Entropy Virtual Addresses
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+          1FFD3C [     140] RVA [size] of Import Directory
+          214000 [   151B8] RVA [size] of Resource Directory
+          208000 [    A4D0] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+          22A000 [    1754] RVA [size] of Base Relocation Directory
+          1F7270 [      70] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+          1F7480 [      28] RVA [size] of Thread Storage Directory
+          1F7130 [     140] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+          1A2000 [     7D0] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+  1A0A10 virtual size
+    1000 virtual address (0000000140001000 to 00000001401A1A0F)
+  1A0C00 size of raw data
+     400 file pointer to raw data (00000400 to 001A0FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+   5F868 virtual size
+  1A2000 virtual address (00000001401A2000 to 0000000140201867)
+   5FA00 size of raw data
+  1A1000 file pointer to raw data (001A1000 to 002009FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    B7C7781D cv            27 001F762C   1F662C    Format: RSDS, {48B1B4D2-925C-218A-D15D-935DA883FE91}, 1, PartsPrice.pdb
+    B7C7781D feat          14 001F7654   1F6654    Counts: Pre-VC++ 11.00=5, C/C++=228, /GS=228, /sdl=0, guardN=227
+    B7C7781D coffgrp      3F4 001F7668   1F6668
+    B7C7781D repro         24 001F7A84   1F6A84    D2 B4 B1 48 5C 92 8A 21 D1 5D 93 5D A8 83 FE 91 3F 9D DE 89 67 FB B2 44 BC D6 58 7B 1D 78 C7 B7
+
+SECTION HEADER #3
+   .data name
+    57E8 virtual size
+  202000 virtual address (0000000140202000 to 00000001402077E7)
+    4200 size of raw data
+  200A00 file pointer to raw data (00200A00 to 00204BFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .pdata name
+    A4D0 virtual size
+  208000 virtual address (0000000140208000 to 00000001402124CF)
+    A600 size of raw data
+  204C00 file pointer to raw data (00204C00 to 0020F1FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+.fptable name
+     100 virtual size
+  213000 virtual address (0000000140213000 to 00000001402130FF)
+     200 size of raw data
+  20F200 file pointer to raw data (0020F200 to 0020F3FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #6
+   .rsrc name
+   151B8 virtual size
+  214000 virtual address (0000000140214000 to 00000001402291B7)
+   15200 size of raw data
+  20F400 file pointer to raw data (0020F400 to 002245FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #7
+  .reloc name
+    1754 virtual size
+  22A000 virtual address (000000014022A000 to 000000014022B753)
+    1800 size of raw data
+  224600 file pointer to raw data (00224600 to 00225DFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        6000 .data
+        1000 .fptable
+        B000 .pdata
+       60000 .rdata
+        2000 .reloc
+       16000 .rsrc
+      1A1000 .text

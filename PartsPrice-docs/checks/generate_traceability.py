@@ -143,6 +143,55 @@ for mapping, protocol in [
         entry = f"{code}; {protocol}"
         EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
 
+R1_T13_PROTOCOL = "[R1-T13 protocol](../checks/AT-R1-T13.md)"
+R1_T14_PROTOCOL = "[R1-T14 protocol](../checks/AT-R1-T14.md)"
+OPS_CODE = "[errors.rs](../../src/errors.rs), [ops_selftest.rs](../../src/ops_selftest.rs), [db.rs](../../src/db.rs), [ui.rs](../../src/ui.rs), [verify-r1-mvp.py](../../scripts/verify-r1-mvp.py)"
+R1_T13_CODE = {requirement: OPS_CODE for requirement in [
+    "ARCH-012", "DATA-024", "STOCK-016",
+] + [f"OPS-{number:03d}" for number in range(1, 11)]}
+R1_T14_CODE = {requirement: "[verify-r1-mvp.py](../../scripts/verify-r1-mvp.py), [mvp_selftest.rs](../../src/mvp_selftest.rs)" for requirement in [
+    f"PRD-{number:03d}" for number in range(1, 39)
+] + [f"NFR-{number:03d}" for number in range(1, 21)]}
+for mapping, protocol in [
+    (R1_T13_CODE, R1_T13_PROTOCOL),
+    (R1_T14_CODE, R1_T14_PROTOCOL),
+]:
+    for requirement, code in mapping.items():
+        entry = f"{code}; {protocol}"
+        EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
+
+R2_T01_PROTOCOL = "[R2-T01 protocol](../checks/AT-R2-T01.md)"
+R2_T02_PROTOCOL = "[R2-T02 protocol](../checks/AT-R2-T02.md)"
+R2_T03_PROTOCOL = "[R2-T03 protocol](../checks/AT-R2-T03.md)"
+R2_T04_PROTOCOL = "[R2-T04 protocol](../checks/AT-R2-T04.md)"
+R2_COORDINATOR = "[coordinator.rs](../../src/coordinator.rs), [ui.rs](../../src/ui.rs), [r2_selftest.rs](../../src/r2_selftest.rs), [verify-r2.py](../../scripts/verify-r2.py)"
+R2_HTTP = "[http.rs](../../src/http.rs), [verify-network.ps1](../../scripts/verify-network.ps1), [verify-r2.py](../../scripts/verify-r2.py)"
+R2_PARSER = "[response.rs](../../src/response.rs), [offers.rs](../../src/offers.rs), [pricing.rs](../../src/pricing.rs), [security.rs](../../src/security.rs), [r2_selftest.rs](../../src/r2_selftest.rs)"
+R2_SOURCES = "[sources.rs](../../src/sources.rs), [security.rs](../../src/security.rs), [db.rs](../../src/db.rs), [ui.rs](../../src/ui.rs), [r2_selftest.rs](../../src/r2_selftest.rs)"
+for mapping, protocol in [
+    ({requirement: R2_COORDINATOR for requirement in [
+        "PRD-015", "PRD-028", "PRD-036", "PRD-037", "PRD-038", "ARCH-009", "ARCH-012", "ARCH-013",
+        "SUP-028", "SUP-031", "SUP-032", "SUP-033", "SUP-034",
+        "UI-001", "UI-002", "UI-003", "UI-009", "UI-017", "UI-018", "UI-019",
+    ]}, R2_T01_PROTOCOL),
+    ({requirement: R2_HTTP for requirement in [
+        "ARCH-011", "ARCH-013", "SUP-023", "SUP-024", "SUP-025", "SUP-026", "SUP-027",
+        "SEC-004", "SEC-005", "SEC-014", "NFR-011",
+    ]}, R2_T02_PROTOCOL),
+    ({requirement: R2_PARSER for requirement in [
+        "SUP-029", "SUP-030", "SUP-031", "SEC-004", "SEC-005", "SEC-006", "SEC-007", "SEC-008", "SEC-009", "SEC-010", "SEC-014",
+    ] + [f"DATA-{number:03d}" for number in range(25, 34)]
+      + [f"PRICE-{number:03d}" for number in range(1, 6)]
+      + [f"OPS-{number:03d}" for number in range(1, 7)]}, R2_T03_PROTOCOL),
+    ({requirement: R2_SOURCES for requirement in [
+        "PRD-008", "PRD-015", "PRD-031", "PRD-032", "PRD-033", "PRD-034", "DATA-038", "SUP-035",
+        "SEC-001", "SEC-002", "SEC-003", "SEC-004", "SEC-005",
+    ] + [f"SUP-{number:03d}" for number in range(1, 19)]}, R2_T04_PROTOCOL),
+]:
+    for requirement, code in mapping.items():
+        entry = f"{code}; {protocol}"
+        EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
+
 requirements = []
 for path in sorted((ROOT / "docs/requirements").glob("*.md")):
     text = path.read_text(encoding="utf-8")

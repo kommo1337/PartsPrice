@@ -1,0 +1,804 @@
+{
+  "status": "PASS",
+  "exe": "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+  "exe_sha256": "44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3",
+  "reference": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\fixtures\\sklad.db",
+  "reference_before": {
+    "size": 49152,
+    "mtime_ns": 1797319382823749400,
+    "attributes": 32,
+    "sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5"
+  },
+  "reference_after": {
+    "size": 49152,
+    "mtime_ns": 1797319382823749400,
+    "attributes": 32,
+    "sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5"
+  },
+  "snapshot": {
+    "snapshot_id": "DF0EBFF632DC4395BF74415569631848",
+    "size_bytes": 49152,
+    "generation": 1,
+    "counters": {
+      "items": 7,
+      "source_numbers": 43,
+      "numbers": 43,
+      "operations": 7
+    },
+    "warnings": [
+      {
+        "code": "DUPLICATE_NUMBERS",
+        "count": 0
+      },
+      {
+        "code": "UNUSUAL_NUMBER_CHARACTERS",
+        "count": 0
+      },
+      {
+        "code": "NORMALIZATION_RECALCULATED",
+        "version": "parts-number-v1"
+      }
+    ],
+    "sha256": "DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5",
+    "last_write_utc": 1797319382823,
+    "read_utc": 1797319418431,
+    "items_truncated": false,
+    "items": [
+      {
+        "code": "FL1233",
+        "quantity": 0,
+        "operations": 0,
+        "name_length": 15
+      },
+      {
+        "code": "FL79821",
+        "quantity": 3,
+        "operations": 1,
+        "name_length": 15
+      },
+      {
+        "code": "JL19-0",
+        "quantity": 5,
+        "operations": 2,
+        "name_length": 12
+      },
+      {
+        "code": "KLF1256",
+        "quantity": 0,
+        "operations": 0,
+        "name_length": 24
+      },
+      {
+        "code": "MA4770",
+        "quantity": 2,
+        "operations": 1,
+        "name_length": 16
+      },
+      {
+        "code": "OFL0011",
+        "quantity": 3,
+        "operations": 1,
+        "name_length": 15
+      },
+      {
+        "code": "OM37910",
+        "quantity": 10,
+        "operations": 2,
+        "name_length": 15
+      }
+    ]
+  },
+  "rejected": [
+    "corrupt_header",
+    "unknown_migration",
+    "wrong_product_version",
+    "missing_table",
+    "missing_column",
+    "extra_table",
+    "broken_fk",
+    "unknown_number_type",
+    "unknown_operation",
+    "zero_quantity",
+    "negative_quantity",
+    "overflow",
+    "unknown_unit",
+    "leading_zero_code",
+    "empty_normalized",
+    "long_number",
+    "control_number",
+    "oversized",
+    "live_wal",
+    "count_limit_items",
+    "count_limit_numbers",
+    "count_limit_operations",
+    "missing"
+  ],
+  "duplicate_and_raw_preservation": true,
+  "unicode_normalization": true,
+  "replacement_rejected": true,
+  "crash_recovery": true,
+  "previous_snapshot_preserved": true,
+  "runs": [
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\fixtures\\sklad.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 815.396,
+      "peak_private_bytes": 4669440
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-search",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working",
+        "Toyota 17801-F0060"
+      ],
+      "exit_code": 0,
+      "stdout": "status=PASS;count=3\nMA4770\t2\tOEM\tToyota 17801-F0060\tPER_UNIT\tITEM\t1\tМаржа неизвестна\tname=16;brand=true;location=true;availability=IN_STOCK;supplier_order=false;initial_price=Цена не задана;manual_contract=true\nOFL0011\t3\tOEM\tToyota 17801-F0060\tPER_UNIT\tITEM\t1\tМаржа неизвестна\tname=15;brand=true;location=true;availability=IN_STOCK;supplier_order=false;initial_price=Цена не задана;manual_contract=true\nOM37910\t10\tOEM\tToyota 17801-F0060\tPER_UNIT\tITEM\t1\tМаржа неизвестна\tname=15;brand=true;location=true;availability=IN_STOCK;supplier_order=false;initial_price=Цена не задана;manual_contract=true\n",
+      "stderr": "",
+      "elapsed_ms": 20.515,
+      "peak_private_bytes": 2945024
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-search",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working",
+        "Toyota 17801-F0060",
+        "ANALOG"
+      ],
+      "exit_code": 0,
+      "stdout": "status=PASS;count=0\n",
+      "stderr": "",
+      "elapsed_ms": 26.911,
+      "peak_private_bytes": 2834432
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\corrupt_header.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_HEADER: Файл не является SQLite format 3\n",
+      "elapsed_ms": 25.71,
+      "peak_private_bytes": 3063808
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 20.706,
+      "peak_private_bytes": 3014656
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\unknown_migration.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_MIGRATION: Дополнительная EF-миграция\n",
+      "elapsed_ms": 264.324,
+      "peak_private_bytes": 4280320
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 25.998,
+      "peak_private_bytes": 3096576
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\wrong_product_version.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_MIGRATION: Неизвестный набор EF-миграций\n",
+      "elapsed_ms": 151.031,
+      "peak_private_bytes": 4354048
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 21.793,
+      "peak_private_bytes": 3051520
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\missing_table.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_SCHEMA_COUNT: Набор объектов схемы отличается от контракта\n",
+      "elapsed_ms": 146.564,
+      "peak_private_bytes": 4259840
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 20.902,
+      "peak_private_bytes": 3420160
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\missing_column.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_SCHEMA_DDL: DDL объекта Items отличается от контракта\n",
+      "elapsed_ms": 130.461,
+      "peak_private_bytes": 4333568
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 21.693,
+      "peak_private_bytes": 3207168
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\extra_table.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_SCHEMA_OBJECT: Неизвестный объект схемы Extra\n",
+      "elapsed_ms": 180.867,
+      "peak_private_bytes": 4222976
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 19.953,
+      "peak_private_bytes": 3100672
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\broken_fk.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_FOREIGN_KEY: foreign_key_check обнаружил нарушение\n",
+      "elapsed_ms": 163.343,
+      "peak_private_bytes": 4390912
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.722,
+      "peak_private_bytes": 3006464
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\unknown_number_type.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_NUMBER_TYPE: Неизвестный NumberType\n",
+      "elapsed_ms": 268.7,
+      "peak_private_bytes": 4411392
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.189,
+      "peak_private_bytes": 2785280
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\unknown_operation.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_OPERATION: Неизвестный OperationType или неположительный Quantity\n",
+      "elapsed_ms": 210.821,
+      "peak_private_bytes": 4464640
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.4,
+      "peak_private_bytes": 3018752
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\zero_quantity.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_OPERATION: Неизвестный OperationType или неположительный Quantity\n",
+      "elapsed_ms": 242.154,
+      "peak_private_bytes": 4739072
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 21.789,
+      "peak_private_bytes": 3063808
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\negative_quantity.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_OPERATION: Неизвестный OperationType или неположительный Quantity\n",
+      "elapsed_ms": 244.297,
+      "peak_private_bytes": 4640768
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 20.708,
+      "peak_private_bytes": 3084288
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\overflow.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_QUANTITY_OVERFLOW: Переполнение остатка\n",
+      "elapsed_ms": 230.831,
+      "peak_private_bytes": 4718592
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 25.886,
+      "peak_private_bytes": 2756608
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\unknown_unit.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_ITEM_VALUE: Пустой Code/Name, ведущий ноль Code или неизвестная единица измерения\n",
+      "elapsed_ms": 161.863,
+      "peak_private_bytes": 4730880
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 25.934,
+      "peak_private_bytes": 2973696
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\leading_zero_code.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_ITEM_VALUE: Пустой Code/Name, ведущий ноль Code или неизвестная единица измерения\n",
+      "elapsed_ms": 159.663,
+      "peak_private_bytes": 4567040
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.487,
+      "peak_private_bytes": 2990080
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\empty_normalized.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_NUMBER_INVALID: NUMBER_EMPTY: номер пуст после parts-number-v1\n",
+      "elapsed_ms": 233.677,
+      "peak_private_bytes": 4759552
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.889,
+      "peak_private_bytes": 2760704
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\long_number.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_NUMBER_INVALID: NUMBER_LENGTH: номер должен содержать 1–128 символов и не более 512 байт UTF-8\n",
+      "elapsed_ms": 209.193,
+      "peak_private_bytes": 4714496
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 20.908,
+      "peak_private_bytes": 2957312
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\control_number.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_NUMBER_INVALID: NUMBER_CONTROL: управляющий символ в номере запрещён\n",
+      "elapsed_ms": 290.819,
+      "peak_private_bytes": 4587520
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 20.883,
+      "peak_private_bytes": 2781184
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\oversized.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_FILE_LIMIT: Файл sklad.db превышает 128 МиБ; выберите поддерживаемый файл\n",
+      "elapsed_ms": 27.315,
+      "peak_private_bytes": 2478080
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\live_wal.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_LIVE_WAL: Live WAL/SHM требует новой версии контракта\n",
+      "elapsed_ms": 27.073,
+      "peak_private_bytes": 2781184
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\missing.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_PATH: Не удается найти указанный файл. (os error 2); выберите другой sklad.db\n",
+      "elapsed_ms": 26.106,
+      "peak_private_bytes": 2588672
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.72,
+      "peak_private_bytes": 2789376
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\count_limit_items.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_COUNT_LIMIT: Превышен лимит 20000 позиций, 100000 номеров или 100000 операций\n",
+      "elapsed_ms": 295.674,
+      "peak_private_bytes": 4767744
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 26.616,
+      "peak_private_bytes": 3112960
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\count_limit_numbers.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_COUNT_LIMIT: Превышен лимит 20000 позиций, 100000 номеров или 100000 операций\n",
+      "elapsed_ms": 333.736,
+      "peak_private_bytes": 6987776
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 25.952,
+      "peak_private_bytes": 2707456
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\count_limit_operations.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_COUNT_LIMIT: Превышен лимит 20000 позиций, 100000 номеров или 100000 операций\n",
+      "elapsed_ms": 237.614,
+      "peak_private_bytes": 6946816
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 27.138,
+      "peak_private_bytes": 2453504
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\dedup.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\dedup-own"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"E723E620015541A282258DFE407882CF\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":45,\"numbers\":44,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":1},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"616C02DC683412B4CA070AA48FD1DA902B7C8B8683D52AEBEB6991783AC74E63\",\"last_write_utc\":1797319428908,\"read_utc\":1797319429813,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 1075.401,
+      "peak_private_bytes": 4640768
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\unicode.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\unicode-own"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"16C6308DD525450A9710F9E1271BF9DC\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":46,\"numbers\":46,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":3},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"D81C47471E6AAA27F9BC01D05259984B8BBDAA4A261C072CE12DFD95D35C9398\",\"last_write_utc\":1797319430549,\"read_utc\":1797319431185,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 1055.263,
+      "peak_private_bytes": 4612096
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-search",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\unicode-own",
+        "A-B"
+      ],
+      "exit_code": 0,
+      "stdout": "status=PASS;count=0\n",
+      "stderr": "",
+      "elapsed_ms": 20.96,
+      "peak_private_bytes": 3198976
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-replace",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\stable-source.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\replacement.db"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "STOCK_REPLACED: Путь указывает на другой файл после чтения\n",
+      "elapsed_ms": 477.958,
+      "peak_private_bytes": 4771840
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 27.979,
+      "peak_private_bytes": 2744320
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-crash",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\fixtures\\crash-source.db",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 73,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_ms": 263.776,
+      "peak_private_bytes": 4460544
+    },
+    {
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t01-t04\\PartsPrice.exe",
+        "--r0-t06-report",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T01-T04\\commercial\\stock-regression\\working"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"snapshot_id\":\"DF0EBFF632DC4395BF74415569631848\",\"size_bytes\":49152,\"generation\":1,\"counters\":{\"items\":7,\"source_numbers\":43,\"numbers\":43,\"operations\":7},\"warnings\":[{\"code\":\"DUPLICATE_NUMBERS\",\"count\":0},{\"code\":\"UNUSUAL_NUMBER_CHARACTERS\",\"count\":0},{\"code\":\"NORMALIZATION_RECALCULATED\",\"version\":\"parts-number-v1\"}],\"sha256\":\"DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5\",\"last_write_utc\":1797319382823,\"read_utc\":1797319418431,\"items_truncated\":false,\"items\":[{\"code\":\"FL1233\",\"quantity\":0,\"operations\":0,\"name_length\":15},{\"code\":\"FL79821\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"JL19-0\",\"quantity\":5,\"operations\":2,\"name_length\":12},{\"code\":\"KLF1256\",\"quantity\":0,\"operations\":0,\"name_length\":24},{\"code\":\"MA4770\",\"quantity\":2,\"operations\":1,\"name_length\":16},{\"code\":\"OFL0011\",\"quantity\":3,\"operations\":1,\"name_length\":15},{\"code\":\"OM37910\",\"quantity\":10,\"operations\":2,\"name_length\":15}]}\n",
+      "stderr": "",
+      "elapsed_ms": 303.481,
+      "peak_private_bytes": 3559424
+    }
+  ]
+}

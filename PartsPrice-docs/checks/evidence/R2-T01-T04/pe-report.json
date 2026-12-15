@@ -1,0 +1,594 @@
+﻿{
+    "task":  "R2-T01-T04",
+    "status":  "PASS",
+    "os":  {
+               "caption":  "Майкрософт Windows 10 Корпоративная LTSC",
+               "version":  "10.0.19044",
+               "build":  "19044",
+               "architecture":  "64-разрядная"
+           },
+    "toolchain":  {
+                      "rustc":  "rustc 1.95.0 (59807616e 2026-04-14)",
+                      "rustc_verbose":  "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+                      "cargo":  "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+                      "target":  "x86_64-pc-windows-msvc",
+                      "crt":  "static",
+                      "linker":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+                      "linker_version":  "14.52.37029.0",
+                      "resource_compiler":  "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe",
+                      "resource_compiler_version":  "10.0.26100.7705 (WinBuild.160101.0800)",
+                      "toolchain_file_sha256":  "3DF7D80887AC8B29BBC4B35FB56FC37992860435DCB91619A65FAD1C32ED85CD",
+                      "cargo_lock_sha256":  "808CCC89FB4EE5BBA90582C728AB9D6FBF177F7501CA6B3473EEDEBE1761D8EE",
+                      "cargo_config_sha256":  "B605291126E0AC2450118B6CE524FFAB34214BDBD00F2DAD070E9E28DBA9D884"
+                  },
+    "third_party_cargo_packages":  [
+                                       {
+                                           "name":  "bitflags",
+                                           "version":  "2.13.2",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT OR Apache-2.0",
+                                           "features":  {
+                                                            "arbitrary":  [
+                                                                              "dep:arbitrary"
+                                                                          ],
+                                                            "bytemuck":  [
+                                                                             "dep:bytemuck"
+                                                                         ],
+                                                            "example_generated":  [
+
+                                                                                  ],
+                                                            "serde":  [
+                                                                          "serde_core"
+                                                                      ],
+                                                            "serde_core":  [
+                                                                               "dep:serde_core"
+                                                                           ],
+                                                            "std":  [
+
+                                                                    ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "cc",
+                                           "version":  "1.14.0",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT OR Apache-2.0",
+                                           "features":  {
+                                                            "compile-commands":  [
+
+                                                                                 ],
+                                                            "jobserver":  [
+
+                                                                          ],
+                                                            "parallel":  [
+                                                                             "dep:jobserver",
+                                                                             "dep:libc"
+                                                                         ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "fallible-iterator",
+                                           "version":  "0.3.0",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT/Apache-2.0",
+                                           "features":  {
+                                                            "alloc":  [
+
+                                                                      ],
+                                                            "default":  [
+                                                                            "alloc"
+                                                                        ],
+                                                            "std":  [
+                                                                        "alloc"
+                                                                    ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "fallible-streaming-iterator",
+                                           "version":  "0.1.9",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT/Apache-2.0",
+                                           "features":  {
+                                                            "std":  [
+
+                                                                    ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "find-msvc-tools",
+                                           "version":  "0.1.18",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT OR Apache-2.0",
+                                           "features":  {
+
+                                                        }
+                                       },
+                                       {
+                                           "name":  "libsqlite3-sys",
+                                           "version":  "0.41.0",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT",
+                                           "features":  {
+                                                            "bindgen":  [
+                                                                            "dep:bindgen"
+                                                                        ],
+                                                            "buildtime_bindgen":  [
+                                                                                      "bindgen",
+                                                                                      "pkg-config",
+                                                                                      "vcpkg"
+                                                                                  ],
+                                                            "bundled":  [
+                                                                            "cc",
+                                                                            "bundled_bindings"
+                                                                        ],
+                                                            "bundled-sqlcipher":  [
+                                                                                      "bundled",
+                                                                                      "dep:sqlcipher-src",
+                                                                                      "sqlite-wasm-rs?/sqlcipher"
+                                                                                  ],
+                                                            "bundled-sqlcipher-vendored-openssl":  [
+                                                                                                       "bundled-sqlcipher",
+                                                                                                       "openssl-sys/vendored"
+                                                                                                   ],
+                                                            "bundled-wasm":  [
+                                                                                 "dep:sqlite-wasm-rs"
+                                                                             ],
+                                                            "bundled-windows":  [
+                                                                                    "cc",
+                                                                                    "bundled_bindings"
+                                                                                ],
+                                                            "bundled_bindings":  [
+
+                                                                                 ],
+                                                            "cc":  [
+                                                                       "dep:cc"
+                                                                   ],
+                                                            "column_metadata":  [
+
+                                                                                ],
+                                                            "default":  [
+                                                                            "min_sqlite_version_3_45_3"
+                                                                        ],
+                                                            "in_gecko":  [
+
+                                                                         ],
+                                                            "loadable_extension":  [
+                                                                                       "prettyplease",
+                                                                                       "quote",
+                                                                                       "syn"
+                                                                                   ],
+                                                            "min_sqlite_version_3_45_3":  [
+                                                                                              "pkg-config",
+                                                                                              "vcpkg"
+                                                                                          ],
+                                                            "openssl-sys":  [
+                                                                                "dep:openssl-sys"
+                                                                            ],
+                                                            "pkg-config":  [
+                                                                               "dep:pkg-config"
+                                                                           ],
+                                                            "prettyplease":  [
+                                                                                 "dep:prettyplease"
+                                                                             ],
+                                                            "preupdate_hook":  [
+                                                                                   "buildtime_bindgen"
+                                                                               ],
+                                                            "quote":  [
+                                                                          "dep:quote"
+                                                                      ],
+                                                            "session":  [
+                                                                            "preupdate_hook",
+                                                                            "buildtime_bindgen"
+                                                                        ],
+                                                            "sqlcipher":  [
+
+                                                                          ],
+                                                            "syn":  [
+                                                                        "dep:syn"
+                                                                    ],
+                                                            "unlock_notify":  [
+
+                                                                              ],
+                                                            "vcpkg":  [
+                                                                          "dep:vcpkg"
+                                                                      ],
+                                                            "wasm-bindgen":  [
+                                                                                 "bundled-wasm",
+                                                                                 "sqlite-wasm-rs?/wasm-bindgen"
+                                                                             ],
+                                                            "wasm32-wasi-vfs":  [
+
+                                                                                ],
+                                                            "with-asan":  [
+
+                                                                          ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "pkg-config",
+                                           "version":  "0.3.34",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT OR Apache-2.0",
+                                           "features":  {
+
+                                                        }
+                                       },
+                                       {
+                                           "name":  "rusqlite",
+                                           "version":  "0.44.0",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT",
+                                           "features":  {
+                                                            "array":  [
+                                                                          "vtab",
+                                                                          "pointer"
+                                                                      ],
+                                                            "backup":  [
+
+                                                                       ],
+                                                            "blob":  [
+
+                                                                     ],
+                                                            "buildtime_bindgen":  [
+                                                                                      "libsqlite3-sys/buildtime_bindgen"
+                                                                                  ],
+                                                            "bundled":  [
+                                                                            "libsqlite3-sys/bundled",
+                                                                            "modern_sqlite"
+                                                                        ],
+                                                            "bundled-full":  [
+                                                                                 "modern-full",
+                                                                                 "bundled"
+                                                                             ],
+                                                            "bundled-sqlcipher":  [
+                                                                                      "libsqlite3-sys/bundled-sqlcipher",
+                                                                                      "bundled",
+                                                                                      "codec"
+                                                                                  ],
+                                                            "bundled-sqlcipher-vendored-openssl":  [
+                                                                                                       "libsqlite3-sys/bundled-sqlcipher-vendored-openssl",
+                                                                                                       "bundled-sqlcipher"
+                                                                                                   ],
+                                                            "bundled-windows":  [
+                                                                                    "libsqlite3-sys/bundled-windows"
+                                                                                ],
+                                                            "cache":  [
+                                                                          "hashlink"
+                                                                      ],
+                                                            "chrono":  [
+                                                                           "dep:chrono"
+                                                                       ],
+                                                            "codec":  [
+
+                                                                      ],
+                                                            "collation":  [
+
+                                                                          ],
+                                                            "column_decltype":  [
+
+                                                                                ],
+                                                            "column_metadata":  [
+                                                                                    "libsqlite3-sys/column_metadata"
+                                                                                ],
+                                                            "csv":  [
+                                                                        "dep:csv"
+                                                                    ],
+                                                            "csvtab":  [
+                                                                           "csv",
+                                                                           "vtab"
+                                                                       ],
+                                                            "default":  [
+                                                                            "cache",
+                                                                            "ffi-sqlite-wasm-rs"
+                                                                        ],
+                                                            "extra_check":  [
+
+                                                                            ],
+                                                            "fallible_uint":  [
+
+                                                                              ],
+                                                            "ffi-sqlite-wasm-rs":  [
+                                                                                       "libsqlite3-sys/bundled-wasm"
+                                                                                   ],
+                                                            "functions":  [
+
+                                                                          ],
+                                                            "hashlink":  [
+                                                                             "dep:hashlink"
+                                                                         ],
+                                                            "hooks":  [
+                                                                          "wal"
+                                                                      ],
+                                                            "i128_blob":  [
+
+                                                                          ],
+                                                            "in_gecko":  [
+                                                                             "modern_sqlite",
+                                                                             "libsqlite3-sys/in_gecko"
+                                                                         ],
+                                                            "jiff":  [
+                                                                         "dep:jiff"
+                                                                     ],
+                                                            "limits":  [
+
+                                                                       ],
+                                                            "load_extension":  [
+
+                                                                               ],
+                                                            "loadable_extension":  [
+                                                                                       "libsqlite3-sys/loadable_extension"
+                                                                                   ],
+                                                            "modern-full":  [
+                                                                                "array",
+                                                                                "backup",
+                                                                                "blob",
+                                                                                "modern_sqlite",
+                                                                                "collation",
+                                                                                "column_metadata",
+                                                                                "column_decltype",
+                                                                                "csvtab",
+                                                                                "extra_check",
+                                                                                "functions",
+                                                                                "hooks",
+                                                                                "i128_blob",
+                                                                                "jiff",
+                                                                                "limits",
+                                                                                "load_extension",
+                                                                                "serde_json",
+                                                                                "serialize",
+                                                                                "series",
+                                                                                "time",
+                                                                                "trace",
+                                                                                "unlock_notify",
+                                                                                "url",
+                                                                                "uuid",
+                                                                                "vtab",
+                                                                                "wal",
+                                                                                "window"
+                                                                            ],
+                                                            "modern_sqlite":  [
+                                                                                  "libsqlite3-sys/bundled_bindings"
+                                                                              ],
+                                                            "pointer":  [
+
+                                                                        ],
+                                                            "preupdate_hook":  [
+                                                                                   "libsqlite3-sys/preupdate_hook",
+                                                                                   "hooks"
+                                                                               ],
+                                                            "rusqlite-macros":  [
+                                                                                    "dep:rusqlite-macros"
+                                                                                ],
+                                                            "serde_json":  [
+                                                                               "dep:serde_json"
+                                                                           ],
+                                                            "serialize":  [
+
+                                                                          ],
+                                                            "series":  [
+                                                                           "vtab"
+                                                                       ],
+                                                            "session":  [
+                                                                            "libsqlite3-sys/session",
+                                                                            "hooks"
+                                                                        ],
+                                                            "sqlcipher":  [
+                                                                              "libsqlite3-sys/sqlcipher"
+                                                                          ],
+                                                            "time":  [
+                                                                         "dep:time"
+                                                                     ],
+                                                            "trace":  [
+
+                                                                      ],
+                                                            "unlock_notify":  [
+                                                                                  "libsqlite3-sys/unlock_notify"
+                                                                              ],
+                                                            "url":  [
+                                                                        "dep:url"
+                                                                    ],
+                                                            "uuid":  [
+                                                                         "dep:uuid"
+                                                                     ],
+                                                            "vtab":  [
+
+                                                                     ],
+                                                            "wal":  [
+
+                                                                    ],
+                                                            "wasm-bindgen":  [
+                                                                                 "libsqlite3-sys/wasm-bindgen"
+                                                                             ],
+                                                            "wasm32-wasi-vfs":  [
+                                                                                    "libsqlite3-sys/wasm32-wasi-vfs"
+                                                                                ],
+                                                            "window":  [
+                                                                           "functions"
+                                                                       ],
+                                                            "with-asan":  [
+                                                                              "libsqlite3-sys/with-asan"
+                                                                          ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "shlex",
+                                           "version":  "2.0.1",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT OR Apache-2.0",
+                                           "features":  {
+                                                            "default":  [
+                                                                            "std"
+                                                                        ],
+                                                            "std":  [
+
+                                                                    ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "smallvec",
+                                           "version":  "1.16.6",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT OR Apache-2.0",
+                                           "features":  {
+                                                            "arbitrary":  [
+                                                                              "dep:arbitrary"
+                                                                          ],
+                                                            "bincode":  [
+                                                                            "dep:bincode"
+                                                                        ],
+                                                            "const_generics":  [
+
+                                                                               ],
+                                                            "const_new":  [
+                                                                              "const_generics"
+                                                                          ],
+                                                            "drain_filter":  [
+
+                                                                             ],
+                                                            "drain_keep_rest":  [
+                                                                                    "drain_filter"
+                                                                                ],
+                                                            "impl_bincode":  [
+                                                                                 "bincode",
+                                                                                 "unty"
+                                                                             ],
+                                                            "malloc_size_of":  [
+                                                                                   "dep:malloc_size_of"
+                                                                               ],
+                                                            "may_dangle":  [
+
+                                                                           ],
+                                                            "serde":  [
+                                                                          "dep:serde"
+                                                                      ],
+                                                            "specialization":  [
+
+                                                                               ],
+                                                            "union":  [
+
+                                                                      ],
+                                                            "unty":  [
+                                                                         "dep:unty"
+                                                                     ],
+                                                            "write":  [
+
+                                                                      ]
+                                                        }
+                                       },
+                                       {
+                                           "name":  "vcpkg",
+                                           "version":  "0.2.15",
+                                           "source":  "registry+https://github.com/rust-lang/crates.io-index",
+                                           "license":  "MIT/Apache-2.0",
+                                           "features":  {
+
+                                                        }
+                                       }
+                                   ],
+    "exe":  {
+                "path":  "artifacts/r2-t01-t04/PartsPrice.exe",
+                "size_bytes":  2252288,
+                "size_limit_bytes":  3145728,
+                "size_pass":  true,
+                "sha256":  "44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3",
+                "machine":  "x64",
+                "subsystem":  "Windows GUI"
+            },
+    "imports":  {
+                    "dlls":  [
+                                 "ADVAPI32.dll",
+                                 "api-ms-win-core-synch-l1-2-0.dll",
+                                 "bcrypt.dll",
+                                 "bcryptprimitives.dll",
+                                 "Cabinet.dll",
+                                 "COMCTL32.dll",
+                                 "COMDLG32.dll",
+                                 "CRYPT32.dll",
+                                 "GDI32.dll",
+                                 "KERNEL32.dll",
+                                 "ntdll.dll",
+                                 "ole32.dll",
+                                 "SHELL32.dll",
+                                 "USER32.dll",
+                                 "WINHTTP.dll"
+                             ],
+                    "allowed_system_dlls":  [
+                                                "KERNEL32.dll",
+                                                "USER32.dll",
+                                                "GDI32.dll",
+                                                "COMCTL32.dll",
+                                                "comdlg32.dll",
+                                                "ADVAPI32.dll",
+                                                "CRYPT32.dll",
+                                                "SHELL32.dll",
+                                                "bcrypt.dll",
+                                                "bcryptprimitives.dll",
+                                                "WINHTTP.dll",
+                                                "OLE32.dll",
+                                                "CABINET.dll",
+                                                "api-ms-win-core-synch-l1-2-0.dll",
+                                                "ntdll.dll"
+                                            ],
+                    "unexpected":  [
+
+                                   ],
+                    "dynamic_crt":  [
+
+                                    ]
+                },
+    "resources":  {
+                      "items":  [
+                                    {
+                                        "name":  "notices",
+                                        "id":  1000,
+                                        "type":  10,
+                                        "size_bytes":  45258,
+                                        "sha256":  "32259C10E672D96339C087A8304899F77E5B7734CB516E79942328F02087ABC1",
+                                        "compression":  "XPRESS_HUFF with 8-byte original-size header",
+                                        "uncompressed_size_bytes":  458520,
+                                        "uncompressed_sha256":  "83FB1AD229755ADF29960CA931256213A675E240050E999A57D83892D0244FBB",
+                                        "matches_source":  true
+                                    },
+                                    {
+                                        "name":  "pdf_font_noto_sans_subset",
+                                        "id":  1001,
+                                        "type":  10,
+                                        "size_bytes":  39332,
+                                        "sha256":  "CC3A987B3043A8070D121639085F6CEFE944ED5254C6DE2DD073E9712C539124",
+                                        "matches_source":  true
+                                    },
+                                    {
+                                        "name":  "manifest",
+                                        "id":  1,
+                                        "type":  24,
+                                        "size_bytes":  977,
+                                        "sha256":  "A8FBA5188C81F3502AE7B3B211553949AC3760C3CBC5909B9335E18A8B50DE6A",
+                                        "matches_source":  true
+                                    },
+                                    {
+                                        "name":  "version_info",
+                                        "id":  1,
+                                        "type":  16,
+                                        "size_bytes":  580,
+                                        "sha256":  "9F9FD72F154C5F039A7E655DB1B02DF8710B30FBECA00DC2B5CB567AE1AB1252"
+                                    }
+                                ],
+                      "total_payload_bytes":  86147,
+                      "external_runtime_resources_required":  false
+                  },
+    "reproducibility":  {
+                            "task":  "R2-T01-T04",
+                            "status":  "PASS",
+                            "first_sha256":  "44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3",
+                            "second_sha256":  "44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3",
+                            "match":  true
+                        },
+    "runtime":  {
+                    "status":  "PASS",
+                    "scope":  "window_create_close_smoke_only",
+                    "menu_licenses_command_id":  null,
+                    "notices_text_match":  null,
+                    "process_exit_code":  0,
+                    "error":  null
+                }
+}

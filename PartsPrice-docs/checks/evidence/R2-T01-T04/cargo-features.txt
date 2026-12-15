@@ -1,0 +1,43 @@
+﻿partsprice v0.0.0 (C:\PartsPrice)
+тФФтФАтФА rusqlite feature "bundled"
+    тФЬтФАтФА rusqlite v0.44.0
+    тФВ   тФЬтФАтФА bitflags feature "default"
+    тФВ   тФВ   тФФтФАтФА bitflags v2.13.2
+    тФВ   тФЬтФАтФА fallible-iterator feature "default"
+    тФВ   тФВ   тФЬтФАтФА fallible-iterator v0.3.0
+    тФВ   тФВ   тФФтФАтФА fallible-iterator feature "alloc"
+    тФВ   тФВ       тФФтФАтФА fallible-iterator v0.3.0
+    тФВ   тФЬтФАтФА fallible-streaming-iterator feature "default"
+    тФВ   тФВ   тФФтФАтФА fallible-streaming-iterator v0.1.9
+    тФВ   тФЬтФАтФА libsqlite3-sys feature "default"
+    тФВ   тФВ   тФЬтФАтФА libsqlite3-sys v0.41.0
+    тФВ   тФВ   тФВ   [build-dependencies]
+    тФВ   тФВ   тФВ   тФЬтФАтФА cc feature "default"
+    тФВ   тФВ   тФВ   тФВ   тФФтФАтФА cc v1.14.0
+    тФВ   тФВ   тФВ   тФВ       тФЬтФАтФА find-msvc-tools feature "default"
+    тФВ   тФВ   тФВ   тФВ       тФВ   тФФтФАтФА find-msvc-tools v0.1.18
+    тФВ   тФВ   тФВ   тФВ       тФФтФАтФА shlex feature "default"
+    тФВ   тФВ   тФВ   тФВ           тФЬтФАтФА shlex v2.0.1
+    тФВ   тФВ   тФВ   тФВ           тФФтФАтФА shlex feature "std"
+    тФВ   тФВ   тФВ   тФВ               тФФтФАтФА shlex v2.0.1
+    тФВ   тФВ   тФВ   тФЬтФАтФА pkg-config feature "default"
+    тФВ   тФВ   тФВ   тФВ   тФФтФАтФА pkg-config v0.3.34
+    тФВ   тФВ   тФВ   тФФтФАтФА vcpkg feature "default"
+    тФВ   тФВ   тФВ       тФФтФАтФА vcpkg v0.2.15
+    тФВ   тФВ   тФФтФАтФА libsqlite3-sys feature "min_sqlite_version_3_45_3"
+    тФВ   тФВ       тФЬтФАтФА libsqlite3-sys v0.41.0 (*)
+    тФВ   тФВ       тФЬтФАтФА libsqlite3-sys feature "pkg-config"
+    тФВ   тФВ       тФВ   тФФтФАтФА libsqlite3-sys v0.41.0 (*)
+    тФВ   тФВ       тФФтФАтФА libsqlite3-sys feature "vcpkg"
+    тФВ   тФВ           тФФтФАтФА libsqlite3-sys v0.41.0 (*)
+    тФВ   тФФтФАтФА smallvec feature "default"
+    тФВ       тФФтФАтФА smallvec v1.16.6
+    тФЬтФАтФА rusqlite feature "modern_sqlite"
+    тФВ   тФЬтФАтФА rusqlite v0.44.0 (*)
+    тФВ   тФФтФАтФА libsqlite3-sys feature "bundled_bindings"
+    тФВ       тФФтФАтФА libsqlite3-sys v0.41.0 (*)
+    тФФтФАтФА libsqlite3-sys feature "bundled"
+        тФЬтФАтФА libsqlite3-sys v0.41.0 (*)
+        тФЬтФАтФА libsqlite3-sys feature "bundled_bindings" (*)
+        тФФтФАтФА libsqlite3-sys feature "cc"
+            тФФтФАтФА libsqlite3-sys v0.41.0 (*)

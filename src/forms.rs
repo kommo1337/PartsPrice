@@ -60,6 +60,7 @@ pub enum FieldKind {
     Password,
     ReadOnly,
     Multiline,
+    ReadOnlyMultiline,
     Choice(&'static [&'static str]),
 }
 
@@ -97,6 +98,13 @@ impl Field {
             label: label.to_string(),
             value: value.into(),
             kind: FieldKind::ReadOnly,
+        }
+    }
+    pub fn readonly_multiline(label: &str, value: impl Into<String>) -> Self {
+        Self {
+            label: label.to_string(),
+            value: value.into(),
+            kind: FieldKind::ReadOnlyMultiline,
         }
     }
     pub fn choice(label: &str, value: &str, options: &'static [&'static str]) -> Self {
@@ -154,7 +162,10 @@ impl Form {
     }
 
     fn field_extent(&self, field: &Field) -> (i32, i32) {
-        if matches!(field.kind, FieldKind::Multiline) {
+        if matches!(
+            field.kind,
+            FieldKind::Multiline | FieldKind::ReadOnlyMultiline
+        ) {
             (self.scale(90), self.scale(122))
         } else {
             (self.scale(30), self.scale(58))
@@ -216,6 +227,14 @@ impl Form {
                 FieldKind::ReadOnly => WS_TABSTOP | ES_AUTOHSCROLL | ES_READONLY,
                 FieldKind::Multiline => {
                     WS_TABSTOP | ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+                }
+                FieldKind::ReadOnlyMultiline => {
+                    WS_TABSTOP
+                        | ES_MULTILINE
+                        | ES_AUTOVSCROLL
+                        | ES_WANTRETURN
+                        | ES_READONLY
+                        | WS_VSCROLL
                 }
                 FieldKind::Choice(_) => WS_TABSTOP | CBS_DROPDOWNLIST,
             };
