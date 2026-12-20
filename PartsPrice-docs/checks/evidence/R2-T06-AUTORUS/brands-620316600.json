@@ -1,0 +1,54 @@
+{
+  "status": "SELECTION_REQUIRED",
+  "operation": "POST /papi/v1/product/brands",
+  "checked_utc": "2026-12-20T18:27:50.824448+00:00",
+  "http_status": 200,
+  "content_type": "application/json",
+  "network_calls": 1,
+  "retries": 0,
+  "redirects": 0,
+  "cookies": false,
+  "certificate_hostname_validation": true,
+  "credentials_profile": "AUTORUS_KEY",
+  "secret_stored": false,
+  "personal_data_stored": false,
+  "response_bytes": 408,
+  "elapsed_ms": 318.148,
+  "brands": {
+    "query_partNumber": "620316600",
+    "root_fields": [
+      "data"
+    ],
+    "brand_count": 2,
+    "matching_candidate_count": 2,
+    "matching_candidates": [
+      {
+        "brand": "LUK",
+        "partNumber": "620316600",
+        "partNumberOriginal": "620316600",
+        "title": "Сцепление в сборе ВАЗ 2110,2170, 1118-Спорт LUK 620316600 ВАЗ 2110/ 2170 Priora LUK 620 3166 00",
+        "raw_number_match": true,
+        "normalized_number_match": true,
+        "invalid_field_types": [],
+        "additional_fields": []
+      },
+      {
+        "brand": "INA",
+        "partNumber": "620316600",
+        "partNumberOriginal": "620316600",
+        "title": null,
+        "raw_number_match": true,
+        "normalized_number_match": true,
+        "invalid_field_types": [],
+        "additional_fields": []
+      }
+    ],
+    "automatic_selection": null,
+    "selection_required": true,
+    "unique_exact_pair_confirmed": false,
+    "schema_valid": true,
+    "direct_analogs_confirmed": false,
+    "other_brands_are_analogs": false,
+    "raw_response_stored": false
+  }
+}

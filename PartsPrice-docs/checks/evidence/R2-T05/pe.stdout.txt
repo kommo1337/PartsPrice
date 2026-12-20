@@ -1,0 +1,5 @@
+AT-67 automated checks: PASS
+Report: C:\PartsPrice\artifacts\r2-t05\pe-report.json
+Imports: ADVAPI32.dll, api-ms-win-core-synch-l1-2-0.dll, bcrypt.dll, bcryptprimitives.dll, Cabinet.dll, COMCTL32.dll, COMDLG32.dll, CRYPT32.dll, GDI32.dll, KERNEL32.dll, ntdll.dll, ole32.dll, SHELL32.dll, USER32.dll, WINHTTP.dll
+Size: 2353664 bytes
+SHA-256: D5B56FD05E1020C540168FA7B31219C9509C77B867241A38762CFA61AD6E7921

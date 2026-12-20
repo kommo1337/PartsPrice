@@ -3,7 +3,7 @@ use crate::numbers;
 
 pub const NORMALIZATION_VERSION: &str = "parts-number-v1";
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum NumberType {
     Auto,
     Oem,

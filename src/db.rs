@@ -672,6 +672,7 @@ impl Storage {
             key,
             "organization_details" | "ui_result_settings" | "ui_history_page_size"
         ) && !key.starts_with("source_timeout_")
+            && !key.starts_with("source_rossko_")
         {
             return Err(StorageError::new(
                 "SETTING_KEY",
@@ -690,7 +691,8 @@ impl Storage {
         if (!matches!(
             key,
             "organization_details" | "ui_result_settings" | "ui_history_page_size"
-        ) && !key.starts_with("source_timeout_"))
+        ) && !key.starts_with("source_timeout_")
+            && !key.starts_with("source_rossko_"))
             || value.len() > 8192
         {
             return Err(StorageError::new(

@@ -1,0 +1,943 @@
+﻿{
+    "task":  "R2-T02",
+    "status":  "PASS",
+    "server":  "Python test-only loopback HTTPS; no supplier endpoint",
+    "certificate_trust_scope":  "CurrentUser temporary test CA",
+    "certificate_trust_added":  true,
+    "certificate_trust_removed":  true,
+    "private_keys_removed":  true,
+    "no_certificate_ignore_flags":  true,
+    "private_bytes_peak_sampled":  21618688,
+    "private_bytes_limit":  100663296,
+    "exe_sha256":  "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4",
+    "cases":  [
+                  {
+                      "name":  "valid HTTPS and hostname",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2175,
+                      "private_bytes_peak_sampled":  4644864,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "plain HTTP rejected before network",
+                      "expected":  "HTTPS_REQUIRED",
+                      "observed":  "HTTPS_REQUIRED",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  0,
+                      "private_bytes_peak_sampled":  0,
+                      "server_requests":  0,
+                      "transport_requests":  0,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "URL credentials rejected",
+                      "expected":  "URL_REJECTED",
+                      "observed":  "URL_REJECTED",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  0,
+                      "private_bytes_peak_sampled":  0,
+                      "server_requests":  0,
+                      "transport_requests":  0,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "self-signed certificate",
+                      "expected":  "CERTIFICATE_VALIDATION",
+                      "observed":  "CERTIFICATE_VALIDATION",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  2153,
+                      "private_bytes_peak_sampled":  4657152,
+                      "server_requests":  0,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "expired certificate",
+                      "expected":  "CERTIFICATE_VALIDATION",
+                      "observed":  "CERTIFICATE_VALIDATION",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  2443,
+                      "private_bytes_peak_sampled":  4554752,
+                      "server_requests":  0,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "wrong-host certificate",
+                      "expected":  "CERTIFICATE_VALIDATION",
+                      "observed":  "CERTIFICATE_VALIDATION",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  2251,
+                      "private_bytes_peak_sampled":  4599808,
+                      "server_requests":  0,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "three same-host redirects",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2181,
+                      "private_bytes_peak_sampled":  4751360,
+                      "server_requests":  4,
+                      "transport_requests":  4,
+                      "retries":  0,
+                      "redirects":  3,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "cross-host redirect",
+                      "expected":  "REDIRECT_CROSS_HOST",
+                      "observed":  "REDIRECT_CROSS_HOST",
+                      "process_exit_code":  2,
+                      "http_status":  302,
+                      "elapsed_ms":  2212,
+                      "private_bytes_peak_sampled":  4542464,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "HTTPS to HTTP redirect",
+                      "expected":  "REDIRECT_REJECTED",
+                      "observed":  "REDIRECT_REJECTED",
+                      "process_exit_code":  2,
+                      "http_status":  302,
+                      "elapsed_ms":  2356,
+                      "private_bytes_peak_sampled":  4571136,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "more than three redirects",
+                      "expected":  "REDIRECT_LIMIT",
+                      "observed":  "REDIRECT_LIMIT",
+                      "process_exit_code":  2,
+                      "http_status":  302,
+                      "elapsed_ms":  2164,
+                      "private_bytes_peak_sampled":  4616192,
+                      "server_requests":  4,
+                      "transport_requests":  4,
+                      "retries":  0,
+                      "redirects":  3,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "Retry-After delay seconds",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2179,
+                      "private_bytes_peak_sampled":  4489216,
+                      "server_requests":  3,
+                      "transport_requests":  3,
+                      "retries":  2,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "Retry-After HTTP date",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2866,
+                      "private_bytes_peak_sampled":  4878336,
+                      "server_requests":  2,
+                      "transport_requests":  2,
+                      "retries":  1,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "Retry-After beyond deadline",
+                      "expected":  "DEADLINE_EXCEEDED",
+                      "observed":  "DEADLINE_EXCEEDED",
+                      "process_exit_code":  2,
+                      "http_status":  429,
+                      "elapsed_ms":  2172,
+                      "private_bytes_peak_sampled":  4550656,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "temporary 503 retry",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2532,
+                      "private_bytes_peak_sampled":  4579328,
+                      "server_requests":  3,
+                      "transport_requests":  3,
+                      "retries":  2,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "non-transient 500 not retried",
+                      "expected":  "HTTP_STATUS",
+                      "observed":  "HTTP_STATUS",
+                      "process_exit_code":  2,
+                      "http_status":  500,
+                      "elapsed_ms":  2185,
+                      "private_bytes_peak_sampled":  4542464,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "receive deadline",
+                      "expected":  "DEADLINE_EXCEEDED",
+                      "observed":  "DEADLINE_EXCEEDED",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  5008,
+                      "private_bytes_peak_sampled":  4726784,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "response body limit",
+                      "expected":  "RESPONSE_LIMIT",
+                      "observed":  "RESPONSE_LIMIT",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  2223,
+                      "private_bytes_peak_sampled":  21618688,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 GET body and Content-Type",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2180,
+                      "private_bytes_peak_sampled":  4509696,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 read-only POST body and Content-Type",
+                      "expected":  "PASS",
+                      "observed":  "PASS",
+                      "process_exit_code":  0,
+                      "http_status":  200,
+                      "elapsed_ms":  2386,
+                      "private_bytes_peak_sampled":  4612096,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 Content-Type rejected",
+                      "expected":  "RESPONSE_CONTENT_TYPE",
+                      "observed":  "RESPONSE_CONTENT_TYPE",
+                      "process_exit_code":  2,
+                      "http_status":  200,
+                      "elapsed_ms":  2167,
+                      "private_bytes_peak_sampled":  4542464,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 access is not empty success",
+                      "expected":  "ACCESS_DENIED",
+                      "observed":  "ACCESS_DENIED",
+                      "process_exit_code":  2,
+                      "http_status":  403,
+                      "elapsed_ms":  2181,
+                      "private_bytes_peak_sampled":  4538368,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 three attempts maximum",
+                      "expected":  "RETRY_EXHAUSTED",
+                      "observed":  "RETRY_EXHAUSTED",
+                      "process_exit_code":  2,
+                      "http_status":  503,
+                      "elapsed_ms":  2192,
+                      "private_bytes_peak_sampled":  4591616,
+                      "server_requests":  3,
+                      "transport_requests":  3,
+                      "retries":  2,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "Autorus 503 not retried",
+                      "expected":  "HTTP_STATUS",
+                      "observed":  "HTTP_STATUS",
+                      "process_exit_code":  0,
+                      "http_status":  503,
+                      "elapsed_ms":  2303,
+                      "private_bytes_peak_sampled":  4530176,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 WinHTTP cancellation",
+                      "expected":  "SEARCH_CANCELLED",
+                      "observed":  "SEARCH_CANCELLED",
+                      "process_exit_code":  2,
+                      "http_status":  null,
+                      "elapsed_ms":  66,
+                      "private_bytes_peak_sampled":  2740224,
+                      "server_requests":  0,
+                      "transport_requests":  1,
+                      "retries":  0,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "R2 Retry-After cancellation",
+                      "expected":  "SEARCH_CANCELLED",
+                      "observed":  "SEARCH_CANCELLED",
+                      "process_exit_code":  2,
+                      "http_status":  429,
+                      "elapsed_ms":  4001,
+                      "private_bytes_peak_sampled":  4747264,
+                      "server_requests":  1,
+                      "transport_requests":  1,
+                      "retries":  1,
+                      "redirects":  0,
+                      "stderr":  "",
+                      "pass":  true
+                  }
+              ],
+    "server_requests":  [
+                            {
+                                "role":  "valid",
+                                "path":  "/ok",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/ok/0",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/ok/1",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/ok/2",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/ok/3",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/cross",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/downgrade",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/many/0",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/many/1",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/many/2",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/redirect/many/3",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/seconds",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/seconds",
+                                "number":  2,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/seconds",
+                                "number":  3,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/http-date",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/http-date",
+                                "number":  2,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/beyond-deadline",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/503",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/503",
+                                "number":  2,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/503",
+                                "number":  3,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/500",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/slow",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/large",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Authorization",
+                                                     "Connection",
+                                                     "Cookie",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-Api-Key"
+                                                 ],
+                                "credential_header_names":  [
+                                                                "Authorization",
+                                                                "Cookie",
+                                                                "X-Api-Key"
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/ok",
+                                "number":  2,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/ok",
+                                "number":  3,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Content-Length",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/html",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/access-denied",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/exhausted",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/exhausted",
+                                "number":  2,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/exhausted",
+                                "number":  3,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent",
+                                                     "X-PartsPrice-Contract"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/exhausted",
+                                "number":  4,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            },
+                            {
+                                "role":  "valid",
+                                "path":  "/retry/cancel",
+                                "number":  1,
+                                "header_names":  [
+                                                     "Accept-Encoding",
+                                                     "Connection",
+                                                     "Host",
+                                                     "User-Agent"
+                                                 ],
+                                "credential_header_names":  [
+
+                                                            ]
+                            }
+                        ],
+    "server_stderr":  {
+
+                      }
+}

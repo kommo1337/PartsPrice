@@ -1,0 +1,1 @@
+{"status": "PASS", "tasks": {"R2-T01": "PASS", "R2-T02": "PASS", "R2-T03": "PASS", "R2-T04": "PASS", "R2-T05": "PASS", "R2-T06-AUTORUS": "PASS"}, "report": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto\\ui-smoke\\ui-smoke-report.json"}

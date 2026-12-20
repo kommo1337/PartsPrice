@@ -1,0 +1,356 @@
+
+Dump of file C:\PartsPrice\artifacts\r2-t06-autorus-ui2\PartsPrice.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    ole32.dll
+             1401C87B0 Import Address Table
+             14022ACA8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          91 CoUninitialize
+                          61 CoInitializeEx
+                          2B CoCreateInstance
+
+    KERNEL32.dll
+             1401C8088 Import Address Table
+             14022A580 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         40E LockResource
+                         2A5 GetModuleHandleW
+                         364 GlobalAlloc
+                         36F GlobalLock
+                         376 GlobalUnlock
+                         36B GlobalFree
+                         192 FileTimeToSystemTime
+                         5D6 SystemTimeToTzSpecificLocalTimeEx
+                         5D4 SystemTimeToFileTime
+                         41C MoveFileExW
+                         623 WaitForMultipleObjects
+                         55C SetEvent
+                          D9 CreateEventW
+                         500 ResetEvent
+                          E6 CreateFileW
+                         272 GetFileInformationByHandle
+                         4A9 ReadFile
+                         3E4 LCMapStringW
+                         402 LocalFree
+                         19D FindClose
+                          14 AddVectoredExceptionHandler
+                         5AB SetThreadStackGuarantee
+                         245 GetCurrentThread
+                         2E4 GetProcessHeap
+                         380 HeapFree
+                         383 HeapReAlloc
+                         246 GetCurrentThreadId
+                         578 SetLastError
+                         23A GetCurrentDirectoryW
+                         509 RtlCaptureContext
+                         241 GetCurrentProcess
+                         511 RtlLookupFunctionEntry
+                         626 WaitForSingleObjectEx
+                         3F4 LoadLibraryA
+                         2DD GetProcAddress
+                         68E lstrlenW
+                          F3 CreateMutexA
+                         4E6 ReleaseMutex
+                         64C WideCharToMultiByte
+                         518 RtlVirtualUnwind
+                         303 GetStdHandle
+                         225 GetConsoleMode
+                         229 GetConsoleOutputCP
+                         423 MultiByteToWideChar
+                         65F WriteConsoleW
+                         37C HeapAlloc
+                         264 GetEnvironmentVariableW
+                         482 QueryPerformanceFrequency
+                         1D0 FormatMessageW
+                         481 QueryPerformanceCounter
+                         10F CreateThread
+                         2A2 GetModuleHandleA
+                         285 GetFullPathNameW
+                         56C SetFileTime
+                         566 SetFileInformationByHandle
+                         1A3 FindFirstFileExW
+                         273 GetFileInformationByHandleEx
+                         1C8 FlushFileBuffers
+                         31B GetSystemTimePreciseAsFileTime
+                          D4 CreateDirectoryW
+                         186 ExitProcess
+                         200 GetCommandLineW
+                         2A1 GetModuleFileNameW
+                         136 DeleteFileW
+                         27C GetFinalPathNameByHandleW
+                          C2 CopyFileExW
+                         11D CreateWaitableTimerExW
+                         5C1 SetWaitableTimer
+                         3FA LoadResource
+                         343 GetTimeZoneInformation
+                         308 GetStringTypeW
+                         27A GetFileType
+                         187 ExitThread
+                         513 RtlPcToFileHeader
+                         397 InitializeCriticalSectionEx
+                         153 EncodePointer
+                         1C3 FlsFree
+                         1C6 FlsSetValue
+                         1C4 FlsGetValue
+                         1C2 FlsAlloc
+                         517 RtlUnwindEx
+                         3B8 IsProcessorFeaturePresent
+                         301 GetStartupInfoW
+                         5B8 SetUnhandledExceptionFilter
+                         39A InitializeSListHead
+                         12F DeleteCriticalSection
+                         5F4 TryEnterCriticalSection
+                         3F0 LeaveCriticalSection
+                         157 EnterCriticalSection
+                         395 InitializeCriticalSection
+                         5F2 TryAcquireSRWLockExclusive
+                           0 AcquireSRWLockExclusive
+                         4EA ReleaseSRWLockExclusive
+                         1D4 FreeLibrary
+                         39B InitializeSRWLock
+                         2C7 GetOverlappedResult
+                         498 RaiseException
+                          25 AreFileApisANSI
+                         278 GetFileSizeEx
+                         37E HeapCreate
+                         660 WriteFile
+                         44A OutputDebugStringA
+                         556 SetEndOfFile
+                         5FD UnlockFileEx
+                         329 GetTempPathW
+                         270 GetFileAttributesW
+                         5FE UnmapViewOfFile
+                         388 HeapValidate
+                         385 HeapSize
+                         33D GetTickCount64
+                         26D GetFileAttributesExW
+                         1CB FlushViewOfFile
+                         314 GetSystemInfo
+                         37D HeapCompact
+                         37F HeapDestroy
+                         40D LockFileEx
+                         31A GetSystemTimeAsFileTime
+                         593 SetStdHandle
+                         55A SetEnvironmentVariableW
+                         1D3 FreeEnvironmentStringsW
+                         262 GetEnvironmentStringsW
+                         1EA GetCPInfo
+                         2C6 GetOEMCP
+                         1DB GetACP
+                         3BE IsValidCodePage
+                          B3 CompareStringW
+                         341 GetTimeFormatW
+                         5C7 SizeofResource
+                         1BE FindResourceW
+                         625 WaitForSingleObject
+                          E3 CreateFileMappingW
+                         412 MapViewOfFile
+                         4FC ReplaceFileW
+                         253 GetDiskFreeSpaceExW
+                          F6 CreateMutexW
+                         25A GetDriveTypeW
+                          9D CloseHandle
+                         569 SetFilePointerEx
+                         242 GetCurrentProcessId
+                         5D3 SwitchToThread
+                         1B4 FindNextFileW
+                         28D GetLastError
+                         5C8 Sleep
+                         24C GetDateFormatW
+                         3F6 LoadLibraryExW
+                         61A VirtualProtect
+                         5FB UnhandledExceptionFilter
+                         3B0 IsDebuggerPresent
+                         1FF GetCommandLineA
+                         5D8 TerminateProcess
+                         2A4 GetModuleHandleExW
+                         1D5 FreeLibraryAndExitThread
+
+    ADVAPI32.dll
+             1401C8000 Import Address Table
+             14022A4F8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         166 GetUserNameW
+
+    bcrypt.dll
+             1401C8770 Import Address Table
+             14022AC68 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          1F BCryptGenRandom
+
+    USER32.dll
+             1401C8560 Import Address Table
+             14022AA58 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         3C2 SystemParametersInfoW
+                          50 CloseClipboard
+                         33A SetClipboardData
+                          ED EmptyClipboard
+                         2AA OpenClipboard
+                         1F6 GetWindowLongPtrW
+                          F4 EnableWindow
+                         29F MoveWindow
+                         13A GetClientRect
+                         156 GetDlgItem
+                         386 SetTimer
+                         230 InvalidateRect
+                          AB DefWindowProcW
+                         398 SetWindowPos
+                         25F KillTimer
+                         2BD PostQuitMessage
+                         15E GetDpiForWindow
+                         394 SetWindowLongPtrW
+                          B1 DestroyAcceleratorTable
+                          B9 DestroyWindow
+                         34E SetFocus
+                         23F IsDialogMessageW
+                         3D0 TranslateAcceleratorW
+                          C1 DispatchMessageW
+                         3D2 TranslateMessage
+                         193 GetMessageW
+                          61 CreateAcceleratorTableW
+                         3EC UpdateWindow
+                          7A CreateWindowExW
+                          B6 DestroyMenu
+                           C AppendMenuW
+                          75 CreatePopupMenu
+                          74 CreateMenu
+                         2EF RegisterClassW
+                         267 LoadCursorW
+                         36C SetProcessDpiAwarenessContext
+                         39D SetWindowTextW
+                          44 CheckMenuItem
+                         181 GetMenu
+                         32D SendMessageW
+                         299 MessageBoxW
+                         350 SetForegroundWindow
+                         3B1 ShowWindow
+                         2BC PostMessageW
+                         11B FindWindowW
+                         161 GetFocus
+                         172 GetKeyState
+
+    WINHTTP.dll
+             1401C86E0 Import Address Table
+             14022ABD8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          48 WinHttpSendRequest
+                          4B WinHttpSetOption
+                          4F WinHttpSetTimeouts
+                          3B WinHttpQueryHeaders
+                          31 WinHttpOpen
+                           9 WinHttpConnect
+                          32 WinHttpOpenRequest
+                           8 WinHttpCloseHandle
+                          4E WinHttpSetStatusCallback
+                          42 WinHttpReceiveResponse
+                          18 WinHttpCrackUrl
+                          51 WinHttpTimeToSystemTime
+                          3E WinHttpReadData
+
+    CRYPT32.dll
+             1401C8038 Import Address Table
+             14022A530 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          C3 CryptProtectData
+                          E1 CryptUnprotectData
+
+    SHELL32.dll
+             1401C8550 Import Address Table
+             14022AA48 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         1B0 ShellExecuteW
+
+    Cabinet.dll
+             1401C8050 Import Address Table
+             14022A548 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                             Ordinal    45
+                             Ordinal    43
+                             Ordinal    40
+
+    COMDLG32.dll
+             1401C8020 Import Address Table
+             14022A518 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           C GetOpenFileNameW
+                           E GetSaveFileNameW
+
+    GDI32.dll
+             1401C8070 Import Address Table
+             14022A568 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         195 DeleteObject
+                          44 CreateFontW
+
+    COMCTL32.dll
+             1401C8010 Import Address Table
+             14022A508 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          7C InitCommonControlsEx
+
+    api-ms-win-core-synch-l1-2-0.dll
+             1401C8750 Import Address Table
+             14022AC48 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 WakeByAddressSingle
+                           0 WaitOnAddress
+                           0 WakeByAddressAll
+
+    bcryptprimitives.dll
+             1401C8780 Import Address Table
+             14022AC78 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 ProcessPrng
+
+    ntdll.dll
+             1401C8790 Import Address Table
+             14022AC88 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         2A7 NtWriteFile
+                         52C RtlNtStatusToDosError
+                         218 NtReadFile
+
+  Summary
+
+        6000 .data
+        1000 .fptable
+        B000 .pdata
+       64000 .rdata
+        2000 .reloc
+       16000 .rsrc
+      1C7000 .text

@@ -1,0 +1,3 @@
+R0-T04 TLS/redirect/deadline/retry checks: PASS
+Sampled private bytes peak: 21655552
+Report: C:\PartsPrice\artifacts\r2-t06-autorus-ui2\network-report.json

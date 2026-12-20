@@ -157,7 +157,8 @@ def run_fixture(native, exe, task, source, output):
     main = None
     try:
         with (output / f"{task}.stdout.txt").open("wb") as stdout, (output / f"{task}.stderr.txt").open("wb") as stderr:
-            process = subprocess.Popen([str(exe), "--r1-ui-smoke", str(data.resolve())], stdout=stdout, stderr=stderr)
+            command = "--r2-t05-ui" if task == "R2-T05" else "--r1-ui-smoke"
+            process = subprocess.Popen([str(exe), command, str(data.resolve())], stdout=stdout, stderr=stderr)
             main = native.wait_for_main(process)
             result["window"] = native.inspect(process.pid, main)
             if not result["window"]["input_present"] or not result["window"]["status_present"] or result["window"]["native_list_count"] != 1:

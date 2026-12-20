@@ -1,0 +1,43 @@
+{
+  "status": "SELECTION_REQUIRED",
+  "checked_utc": "2026-12-20T13:57:39.032652+00:00",
+  "checkout": {
+    "success": true,
+    "message_present": false,
+    "deliveries": [
+      {
+        "id": "000000001",
+        "name": "Самовывоз"
+      },
+      {
+        "id": "000000001",
+        "name": "Самовывоз Москва Подольск Щербинка"
+      },
+      {
+        "id": "000000002",
+        "name": "Курьерская доставка"
+      }
+    ],
+    "addresses": [
+      {
+        "id": "254889",
+        "city": "",
+        "delivery_ids": [
+          "000000002"
+        ]
+      }
+    ]
+  },
+  "delivery_candidates": [],
+  "operation": "GetCheckoutDetails",
+  "http_status": 200,
+  "content_type": "text/xml; charset=utf-8",
+  "response_namespace": "https://api.rossko.ru/",
+  "elapsed_ms": 256.525,
+  "network_calls": 1,
+  "retries": 0,
+  "redirects": 0,
+  "cookies": false,
+  "certificate_hostname_validation": true,
+  "sensitive_fields_stored": false
+}

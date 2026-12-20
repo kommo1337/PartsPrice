@@ -1,0 +1,822 @@
+{
+  "status": "AUTO_PASS",
+  "tasks": {
+    "R2-T01": "IMPLEMENTED",
+    "R2-T02": "IMPLEMENTED",
+    "R2-T03": "IMPLEMENTED",
+    "R2-T04": "IMPLEMENTED",
+    "R2-T05": "IMPLEMENTED",
+    "R2-T06/Autorus": "IMPLEMENTED"
+  },
+  "exe": {
+    "path": "artifacts/r2-t06-autorus/PartsPrice.exe",
+    "size_bytes": 2427904,
+    "size_limit_bytes": 3145728,
+    "size_pass": true,
+    "sha256": "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4",
+    "machine": "x64",
+    "subsystem": "Windows GUI"
+  },
+  "reproducibility": {
+    "task": "R2-T06-AUTORUS",
+    "status": "PASS",
+    "first_sha256": "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4",
+    "second_sha256": "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4",
+    "match": true
+  },
+  "r2_selftest": {
+    "status": "PASS",
+    "schema": 5,
+    "coordinator": {
+      "progressive": true,
+      "five_thousand_rows": true,
+      "max_workers": 4,
+      "one_per_source": true,
+      "late_callback_rejected": true,
+      "draft_unchanged": true,
+      "retry_attempt_new": true,
+      "selection_preserved": true
+    },
+    "deadlines": {
+      "stage_elapsed_ms": [
+        73,
+        62,
+        63,
+        61,
+        61
+      ],
+      "combined_elapsed_ms": 125,
+      "monotonic": true,
+      "cancel_wait": true
+    },
+    "parsers": {
+      "json_xml": true,
+      "money_lexical": true,
+      "depth_65_rejected": true,
+      "text_limit": true,
+      "response_limit": true,
+      "offer_limit": 5000,
+      "dtd_external_rejected": true,
+      "dedup": true,
+      "availability_delivery": true
+    },
+    "sources": {
+      "suppliers": 3,
+      "capabilities": 30,
+      "enabled_capabilities": 0,
+      "dpapi": true,
+      "timeout_persisted": 15,
+      "network_calls": 0
+    },
+    "autorus": {
+      "brands": true,
+      "selection": true,
+      "mapping": true,
+      "invalid_cases": 6,
+      "product_limit": 100,
+      "network_calls": 0
+    },
+    "analogs": {
+      "json_xml_links": true,
+      "direct_without_recheck": true,
+      "transitive_blocked": true,
+      "reverse_blocked": true,
+      "provenance_conflicts": true,
+      "per_group_limit": 32,
+      "batch_limit": 200,
+      "exact_raw_dedup": true,
+      "credentials_profile_key": true,
+      "batch_search": true,
+      "capability_fallback": true,
+      "common_deadline": true,
+      "cancel_second_phase": true
+    },
+    "external_supplier_calls": 0
+  },
+  "autorus_real": {
+    "status": "PASS",
+    "query": "LUK 620316600",
+    "row_count": 16,
+    "network_calls": 3,
+    "retries": 0,
+    "redirects": 0,
+    "selection_required": true,
+    "evidence": "autorus-real.json"
+  },
+  "network": {
+    "status": "PASS",
+    "cases": [
+      {
+        "name": "valid HTTPS and hostname",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2175,
+        "private_bytes_peak_sampled": 4644864,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "plain HTTP rejected before network",
+        "expected": "HTTPS_REQUIRED",
+        "observed": "HTTPS_REQUIRED",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 0,
+        "private_bytes_peak_sampled": 0,
+        "server_requests": 0,
+        "transport_requests": 0,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "URL credentials rejected",
+        "expected": "URL_REJECTED",
+        "observed": "URL_REJECTED",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 0,
+        "private_bytes_peak_sampled": 0,
+        "server_requests": 0,
+        "transport_requests": 0,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "self-signed certificate",
+        "expected": "CERTIFICATE_VALIDATION",
+        "observed": "CERTIFICATE_VALIDATION",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 2153,
+        "private_bytes_peak_sampled": 4657152,
+        "server_requests": 0,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "expired certificate",
+        "expected": "CERTIFICATE_VALIDATION",
+        "observed": "CERTIFICATE_VALIDATION",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 2443,
+        "private_bytes_peak_sampled": 4554752,
+        "server_requests": 0,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "wrong-host certificate",
+        "expected": "CERTIFICATE_VALIDATION",
+        "observed": "CERTIFICATE_VALIDATION",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 2251,
+        "private_bytes_peak_sampled": 4599808,
+        "server_requests": 0,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "three same-host redirects",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2181,
+        "private_bytes_peak_sampled": 4751360,
+        "server_requests": 4,
+        "transport_requests": 4,
+        "retries": 0,
+        "redirects": 3,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "cross-host redirect",
+        "expected": "REDIRECT_CROSS_HOST",
+        "observed": "REDIRECT_CROSS_HOST",
+        "process_exit_code": 2,
+        "http_status": 302,
+        "elapsed_ms": 2212,
+        "private_bytes_peak_sampled": 4542464,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "HTTPS to HTTP redirect",
+        "expected": "REDIRECT_REJECTED",
+        "observed": "REDIRECT_REJECTED",
+        "process_exit_code": 2,
+        "http_status": 302,
+        "elapsed_ms": 2356,
+        "private_bytes_peak_sampled": 4571136,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "more than three redirects",
+        "expected": "REDIRECT_LIMIT",
+        "observed": "REDIRECT_LIMIT",
+        "process_exit_code": 2,
+        "http_status": 302,
+        "elapsed_ms": 2164,
+        "private_bytes_peak_sampled": 4616192,
+        "server_requests": 4,
+        "transport_requests": 4,
+        "retries": 0,
+        "redirects": 3,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "Retry-After delay seconds",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2179,
+        "private_bytes_peak_sampled": 4489216,
+        "server_requests": 3,
+        "transport_requests": 3,
+        "retries": 2,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "Retry-After HTTP date",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2866,
+        "private_bytes_peak_sampled": 4878336,
+        "server_requests": 2,
+        "transport_requests": 2,
+        "retries": 1,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "Retry-After beyond deadline",
+        "expected": "DEADLINE_EXCEEDED",
+        "observed": "DEADLINE_EXCEEDED",
+        "process_exit_code": 2,
+        "http_status": 429,
+        "elapsed_ms": 2172,
+        "private_bytes_peak_sampled": 4550656,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "temporary 503 retry",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2532,
+        "private_bytes_peak_sampled": 4579328,
+        "server_requests": 3,
+        "transport_requests": 3,
+        "retries": 2,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "non-transient 500 not retried",
+        "expected": "HTTP_STATUS",
+        "observed": "HTTP_STATUS",
+        "process_exit_code": 2,
+        "http_status": 500,
+        "elapsed_ms": 2185,
+        "private_bytes_peak_sampled": 4542464,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "receive deadline",
+        "expected": "DEADLINE_EXCEEDED",
+        "observed": "DEADLINE_EXCEEDED",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 5008,
+        "private_bytes_peak_sampled": 4726784,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "response body limit",
+        "expected": "RESPONSE_LIMIT",
+        "observed": "RESPONSE_LIMIT",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 2223,
+        "private_bytes_peak_sampled": 21618688,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 GET body and Content-Type",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2180,
+        "private_bytes_peak_sampled": 4509696,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 read-only POST body and Content-Type",
+        "expected": "PASS",
+        "observed": "PASS",
+        "process_exit_code": 0,
+        "http_status": 200,
+        "elapsed_ms": 2386,
+        "private_bytes_peak_sampled": 4612096,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 Content-Type rejected",
+        "expected": "RESPONSE_CONTENT_TYPE",
+        "observed": "RESPONSE_CONTENT_TYPE",
+        "process_exit_code": 2,
+        "http_status": 200,
+        "elapsed_ms": 2167,
+        "private_bytes_peak_sampled": 4542464,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 access is not empty success",
+        "expected": "ACCESS_DENIED",
+        "observed": "ACCESS_DENIED",
+        "process_exit_code": 2,
+        "http_status": 403,
+        "elapsed_ms": 2181,
+        "private_bytes_peak_sampled": 4538368,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 three attempts maximum",
+        "expected": "RETRY_EXHAUSTED",
+        "observed": "RETRY_EXHAUSTED",
+        "process_exit_code": 2,
+        "http_status": 503,
+        "elapsed_ms": 2192,
+        "private_bytes_peak_sampled": 4591616,
+        "server_requests": 3,
+        "transport_requests": 3,
+        "retries": 2,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "Autorus 503 not retried",
+        "expected": "HTTP_STATUS",
+        "observed": "HTTP_STATUS",
+        "process_exit_code": 0,
+        "http_status": 503,
+        "elapsed_ms": 2303,
+        "private_bytes_peak_sampled": 4530176,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 WinHTTP cancellation",
+        "expected": "SEARCH_CANCELLED",
+        "observed": "SEARCH_CANCELLED",
+        "process_exit_code": 2,
+        "http_status": null,
+        "elapsed_ms": 66,
+        "private_bytes_peak_sampled": 2740224,
+        "server_requests": 0,
+        "transport_requests": 1,
+        "retries": 0,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      },
+      {
+        "name": "R2 Retry-After cancellation",
+        "expected": "SEARCH_CANCELLED",
+        "observed": "SEARCH_CANCELLED",
+        "process_exit_code": 2,
+        "http_status": 429,
+        "elapsed_ms": 4001,
+        "private_bytes_peak_sampled": 4747264,
+        "server_requests": 1,
+        "transport_requests": 1,
+        "retries": 1,
+        "redirects": 0,
+        "stderr": "",
+        "pass": true
+      }
+    ],
+    "private_bytes_peak_sampled": 21618688,
+    "trust_removed": true,
+    "server": "Python test-only loopback HTTPS; no supplier endpoint"
+  },
+  "local_regression": {
+    "status": "PASS",
+    "schema": 5,
+    "tables": 26,
+    "source_unchanged": true,
+    "offline_network_calls": {
+      "mvp": 0,
+      "ops": 0
+    }
+  },
+  "ui_smoke": {
+    "status": "PASS",
+    "scope": "noninteractive window create/inspect/close only; no USER_UI scenario, HID, visual/DPI acceptance or benchmark",
+    "tasks": [
+      "R2-T01",
+      "R2-T02",
+      "R2-T03",
+      "R2-T04",
+      "R2-T05",
+      "R2-T06-AUTORUS"
+    ]
+  },
+  "private_bytes": {
+    "r2-selftest": {
+      "peak_sampled": 22499328,
+      "limit": 100663296,
+      "scope": "AUTO malformed/parser contour, not full NFR benchmark"
+    }
+  },
+  "phases": {
+    "pe": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 3540.99,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\verify-release.ps1",
+        "-ArtifactName",
+        "r2-t06-autorus",
+        "-VerifyExisting"
+      ]
+    },
+    "r2-selftest": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 6339.484,
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t06-autorus\\PartsPrice.exe",
+        "--r2-t01-t04",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto\\selftest"
+      ]
+    },
+    "r2-deadline": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 456.724,
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t06-autorus\\PartsPrice.exe",
+        "--r2-t02-deadline"
+      ]
+    },
+    "network": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 58601.262,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\verify-network.ps1",
+        "-ArtifactName",
+        "r2-t06-autorus",
+        "-IncludeR2"
+      ]
+    },
+    "commercial": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 64239.789,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\scripts\\verify-r1-commercial.py",
+        "--exe",
+        "C:\\PartsPrice\\artifacts\\r2-t06-autorus\\PartsPrice.exe",
+        "--reference",
+        "C:\\PartsPrice\\PartsPrice-docs\\sklad.db",
+        "--v1-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v1-final\\v1-upgrade\\backups\\pre-migration-v1-1797195532780-8928-1.db",
+        "--v2-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\backups\\pre-migration-v2-1797195534382-4648-1.db",
+        "--v3-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\partsprice.db",
+        "--previous-exe",
+        "C:\\PartsPrice\\artifacts\\r1-t04-t07\\PartsPrice.exe",
+        "--pdf-tools",
+        "C:\\PartsPrice\\artifacts\\pdf-tools",
+        "--include-ops",
+        "--output",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto\\commercial"
+      ]
+    },
+    "ui-smoke": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 6711.185,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\scripts\\verify-ui-smoke.py",
+        "--exe",
+        "C:\\PartsPrice\\artifacts\\r2-t06-autorus\\PartsPrice.exe",
+        "--fixture",
+        "R2-T01=",
+        "--fixture",
+        "R2-T02=",
+        "--fixture",
+        "R2-T03=",
+        "--fixture",
+        "R2-T04=",
+        "--fixture",
+        "R2-T05=",
+        "--fixture",
+        "R2-T06-AUTORUS=",
+        "--output",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto\\ui-smoke"
+      ]
+    },
+    "quality": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 7024.851,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\check-quality.ps1"
+      ]
+    },
+    "docs": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 757.732,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\check_docs.py"
+      ]
+    }
+  },
+  "at_protocol": {
+    "AT-04": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic direct analog mock, fan-out limits and exact raw dedup",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-05": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic direct analog mock, fan-out limits and exact raw dedup",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-08": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic direct analog mock, fan-out limits and exact raw dedup",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-17": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic coordinator mock and local model",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-18": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic coordinator mock and local model",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-19": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic coordinator mock and local model",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-20": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic coordinator mock and local model",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-21": {
+      "status": "AUTO_PASS",
+      "scope": "deterministic coordinator mock and local model",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-22": {
+      "status": "AUTO_PASS",
+      "scope": "parser/malformed and loopback HTTPS; not supplier AT-72",
+      "private_bytes": null,
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-23": {
+      "status": "AUTO_PASS",
+      "scope": "parser/malformed and loopback HTTPS; not supplier AT-72",
+      "private_bytes": {
+        "r2-selftest": {
+          "peak_sampled": 22499328,
+          "limit": 100663296,
+          "scope": "AUTO malformed/parser contour, not full NFR benchmark"
+        }
+      },
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-24": {
+      "status": "AUTO_PASS",
+      "scope": "parser/malformed and loopback HTTPS; not supplier AT-72",
+      "private_bytes": null,
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-25": {
+      "status": "AUTO_PASS",
+      "scope": "parser/malformed and loopback HTTPS; not supplier AT-72",
+      "private_bytes": null,
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-26": {
+      "status": "AUTO_PASS",
+      "scope": "parser/malformed and loopback HTTPS; not supplier AT-72",
+      "private_bytes": null,
+      "user_ui": "NOT_APPLICABLE"
+    },
+    "AT-28": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-29": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-30": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-31": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-32": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-37": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-59": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-70": {
+      "status": "AUTO_PASS",
+      "scope": "parser/common model and existing local regression",
+      "user_ui": "NOT_RUN"
+    },
+    "AT-64": {
+      "status": "FINAL_BENCHMARK_NOT_RUN",
+      "reason": "финальный release и физический HDD-стенд в конце разработки"
+    },
+    "AT-65": {
+      "status": "FINAL_BENCHMARK_NOT_RUN",
+      "reason": "финальный release и физический HDD-стенд в конце разработки"
+    },
+    "AT-66": {
+      "status": "FINAL_BENCHMARK_NOT_RUN",
+      "reason": "финальный release и физический HDD-стенд в конце разработки"
+    },
+    "AT-67": {
+      "status": "AUTO_PASS",
+      "evidence": "pe-report.json"
+    },
+    "AT-68": {
+      "status": "USER_UI_NOT_RUN",
+      "scope": "Ctrl+R, обход источников и UI-022 выбор бренда LUK/INA до offers"
+    },
+    "AT-69": {
+      "status": "USER_UI_NOT_RUN",
+      "scope": "экран источников, выбор бренда и DPI"
+    },
+    "AT-71": {
+      "status": "AUTO_PASS",
+      "evidence": "commercial/r1-commercial-report.json"
+    },
+    "AT-73": {
+      "status": "AUTO_PASS",
+      "evidence": [
+        "r2-selftest.stdout.txt",
+        "network-report.json",
+        "ui-smoke/ui-smoke-report.json"
+      ],
+      "user_ui": "NOT_RUN"
+    },
+    "AT-72": {
+      "status": "AUTO_PASS",
+      "suppliers": {
+        "АвтоРусь": "AUTO_PASS через production adapter: profile → brands → LUK selection → offers",
+        "Rossko": "предварительный read-only probe PASS; адаптер и повторный AT-72 NOT_RUN",
+        "Armtek": "NOT_APPLICABLE: доступ и VERIFIED passport отсутствуют"
+      },
+      "evidence": "autorus-real.json"
+    }
+  },
+  "user_ui": "NOT_RUN: один объединённый сценарий на задачу выполняет только пользователь",
+  "final_benchmark": "NOT_RUN",
+  "second_user_or_pc": "NOT_RUN",
+  "accepted": "NOT_RUN",
+  "documentation": {
+    "status": "PASS",
+    "stdout": [
+      "requirements: 324",
+      "acceptance tests: 75",
+      "implementation tasks: 42",
+      "source numbered points covered: 350/350",
+      "OK: documentation structural checks passed"
+    ]
+  }
+}

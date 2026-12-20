@@ -1,0 +1,688 @@
+{
+  "status": "PASS",
+  "operation": "POST /papi/v1/product/offers",
+  "checked_utc": "2026-12-20T17:39:58.331435+00:00",
+  "http_status": 200,
+  "content_type": "application/json",
+  "network_calls": 1,
+  "retries": 0,
+  "redirects": 0,
+  "cookies": false,
+  "certificate_hostname_validation": true,
+  "credentials_profile": "AUTORUS_KEY",
+  "secret_stored": false,
+  "personal_data_stored": false,
+  "response_bytes": 4684,
+  "elapsed_ms": 355.55,
+  "offers": {
+    "query": {
+      "brand": "LUK",
+      "partNumber": "620316600"
+    },
+    "response_container": "array",
+    "root_fields": [
+      "data"
+    ],
+    "product_count": 1,
+    "offer_count": 16,
+    "matching_product_count": 1,
+    "matching_offer_count": 16,
+    "exact_response_confirmed": true,
+    "products": [
+      {
+        "response_key": "0",
+        "brand": "LUK",
+        "partNumber": "620316600",
+        "title": "Сцепление в сборе ВАЗ 2110,2170, 1118-Спорт LUK 620316600 ВАЗ 2110/ 2170 Priora LUK 620 3166 00",
+        "brand_match": true,
+        "raw_number_match": true,
+        "normalized_number_match": true,
+        "match_candidate": true,
+        "offer_count": 16,
+        "invalid_field_types": [],
+        "additional_fields": [],
+        "product_schema_valid": true
+      }
+    ],
+    "matched_products": [
+      {
+        "response_key": "0",
+        "brand": "LUK",
+        "partNumber": "620316600",
+        "title": "Сцепление в сборе ВАЗ 2110,2170, 1118-Спорт LUK 620316600 ВАЗ 2110/ 2170 Priora LUK 620 3166 00",
+        "tax": "22",
+        "brand_match": true,
+        "raw_number_match": true,
+        "normalized_number_match": true,
+        "match_candidate": true,
+        "offers": [
+          {
+            "price": {
+              "raw": "9524.4",
+              "kop": 952440,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "2",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 2
+            },
+            "availableInHours": {
+              "raw": "72",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 72
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "547",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "10",
+            "warehouse": "АВТОРУСЬ Митино",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "12",
+            "warehouse": "АВТОРУСЬ Нагорная",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "17",
+            "warehouse": "АВТОРУСЬ Подольск",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "21",
+            "warehouse": "АВТОРУСЬ ш.Энтузиастов",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "9",
+            "warehouse": "АВТОРУСЬ Лобачевского",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "11879.18",
+              "kop": 1187918,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "50",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 50
+            },
+            "availableInHours": {
+              "raw": "72",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 72
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "358",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "11239.2",
+              "kop": 1123920,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "30",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 30
+            },
+            "availableInHours": {
+              "raw": "96",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 96
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "878",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "2",
+            "warehouse": "АВТОРУСЬ Ярославка",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "25",
+            "warehouse": "АВТОРУСЬ Ленинградка",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "7706.93",
+              "kop": 770693,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "50",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 50
+            },
+            "availableInHours": {
+              "raw": "96",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 96
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "682",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9759",
+              "kop": 975900,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "0",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 0
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "23",
+            "warehouse": "АВТОРУСЬ Севастопольский",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "13096.36",
+              "kop": 1309636,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "availableInHours": {
+              "raw": "72",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 72
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "752",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "7758.38",
+              "kop": 775838,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "2",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 2
+            },
+            "availableInHours": {
+              "raw": "72",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 72
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "435",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9524.4",
+              "kop": 952440,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "3",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 3
+            },
+            "availableInHours": {
+              "raw": "72",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 72
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "548",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          },
+          {
+            "price": {
+              "raw": "9242.08",
+              "kop": 924208,
+              "partsprice_lexical_valid": true
+            },
+            "quantity": {
+              "raw": "3",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 3
+            },
+            "availableInHours": {
+              "raw": "96",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 96
+            },
+            "multiplicity": {
+              "raw": "1",
+              "exponent": false,
+              "integral": true,
+              "nonnegative": true,
+              "integer_value": 1
+            },
+            "returnable": true,
+            "unit": "шт.",
+            "priceListUuid": "508",
+            "warehouse": "АВТОРУСЬ Центральный склад",
+            "missing_core_fields": [],
+            "invalid_field_types": [],
+            "additional_fields": [],
+            "partsprice_shape_valid": true,
+            "currency_basis_confirmed": false,
+            "multiplicity_semantics_confirmed": false
+          }
+        ],
+        "offer_count": 16,
+        "invalid_field_types": [],
+        "additional_fields": [],
+        "product_schema_valid": true
+      }
+    ],
+    "schema_sample": null,
+    "documented_product_limit": 100,
+    "product_limit_reached": false,
+    "incomplete": false,
+    "pagination_confirmed": false,
+    "direct_analogs_confirmed": false,
+    "other_products_are_analogs": false,
+    "partsprice_shape_valid": true,
+    "commercial_mapping_status": "CONFIRMATION_REQUIRED",
+    "currency": null,
+    "price_basis": null,
+    "quantity_semantics_confirmed": false,
+    "raw_response_stored": false
+  }
+}

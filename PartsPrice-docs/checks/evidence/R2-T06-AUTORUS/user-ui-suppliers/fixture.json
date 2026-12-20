@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED",
+  "user_ui": "NOT_RUN",
+  "executable": {
+    "path": "C:\\PartsPrice\\artifacts\\r2-t06-suppliers-v2\\PartsPrice.exe",
+    "size_bytes": 2499072,
+    "sha256": "B420E8706EF56D517661EC683014E05C04B3647D3FA2D96E95BB37D29562C7C4"
+  },
+  "auto_evidence": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06\\final-auto-v2\\r2-acceptance-report.json",
+  "fixture": {
+    "database": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\user-ui-suppliers\\fixture\\partsprice.db",
+    "sha256": "9BEEFE955D20BA9EB7E7D127EE6F2DD8AF8FFC23A27847942D924EA4254F68DB",
+    "schema": 5,
+    "quick_check": "ok",
+    "foreign_key_violations": 0,
+    "drafts": 0,
+    "enabled_capabilities": 0,
+    "profiles": ["AUTORUS_KEY"],
+    "secret_format": "DPAPI ciphertext only",
+    "plaintext_copied": false,
+    "working_draft_copied": false
+  },
+  "launch": [
+    "C:\\PartsPrice\\artifacts\\r2-t06-suppliers-v2\\PartsPrice.exe",
+    "--r1-ui-smoke",
+    "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\user-ui-suppliers\\fixture"
+  ],
+  "expected_real_calls": {
+    "connection_check_profile": 1,
+    "first_search_brands": 1,
+    "first_search_selected_LUK_offers": 1,
+    "second_search_brands_before_cancel": 1,
+    "INA_offers": 0,
+    "order_calls": 0
+  }
+}

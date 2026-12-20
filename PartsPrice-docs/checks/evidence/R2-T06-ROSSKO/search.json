@@ -1,0 +1,2404 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-20T13:58:28.975120+00:00",
+  "search": {
+    "success": true,
+    "message_present": true,
+    "query_text": null,
+    "parts": [
+      {
+        "guid": "NSII0026235889",
+        "brand": "SUFIX",
+        "partnumber": "FB-3119",
+        "name": "Ремень поликлиновой 6PK0893",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "237",
+            "count": "6",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          },
+          {
+            "id": "HST302031288",
+            "price": "237",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T15:00:00",
+            "deliveryEnd": "2026-12-22T17:00:00"
+          },
+          {
+            "id": "HST123709258",
+            "price": "237",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T15:00:00",
+            "deliveryEnd": "2026-12-22T17:00:00"
+          },
+          {
+            "id": "HST302081489",
+            "price": "237",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T18:00:00",
+            "deliveryEnd": "2026-12-22T20:00:00"
+          },
+          {
+            "id": "HST8526128",
+            "price": "237",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST456811329",
+            "price": "237",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T13:30:00",
+            "deliveryEnd": "2026-12-23T15:30:00"
+          },
+          {
+            "id": "HST8527126",
+            "price": "237",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T15:00:00",
+            "deliveryEnd": "2026-12-24T17:00:00"
+          }
+        ]
+      }
+    ],
+    "direct_crosses": [
+      {
+        "guid": "NSIN0019727682",
+        "brand": "LYNXauto",
+        "partnumber": "6PK0893",
+        "name": "Ремень поликлиновой (EPDM, Power Max)",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "531",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          },
+          {
+            "id": "HST302031288",
+            "price": "531",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T15:00:00",
+            "deliveryEnd": "2026-12-22T17:00:00"
+          },
+          {
+            "id": "HST123709258",
+            "price": "531",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T15:00:00",
+            "deliveryEnd": "2026-12-22T17:00:00"
+          },
+          {
+            "id": "HST302081489",
+            "price": "531",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T18:00:00",
+            "deliveryEnd": "2026-12-22T20:00:00"
+          },
+          {
+            "id": "HST8526128",
+            "price": "531",
+            "count": "3",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST8527125",
+            "price": "531",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T12:00:00",
+            "deliveryEnd": "2026-12-23T14:00:00"
+          },
+          {
+            "id": "HST456811329",
+            "price": "531",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T13:30:00",
+            "deliveryEnd": "2026-12-23T15:30:00"
+          },
+          {
+            "id": "HST8527126",
+            "price": "531",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T15:00:00",
+            "deliveryEnd": "2026-12-24T17:00:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0028464541",
+        "brand": "LYNXauto",
+        "partnumber": "6PK0893-SP",
+        "name": "Снят с производства 6PK0893 Ремень поликлиновой (EPDM)",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "358",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          },
+          {
+            "id": "HST123709258",
+            "price": "358",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T15:00:00",
+            "deliveryEnd": "2026-12-22T17:00:00"
+          },
+          {
+            "id": "HST302081489",
+            "price": "358",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T18:00:00",
+            "deliveryEnd": "2026-12-22T20:00:00"
+          },
+          {
+            "id": "HST456811329",
+            "price": "358",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T13:30:00",
+            "deliveryEnd": "2026-12-23T15:30:00"
+          },
+          {
+            "id": "HST8527126",
+            "price": "358",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T15:00:00",
+            "deliveryEnd": "2026-12-24T17:00:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0005659953",
+        "brand": "GM",
+        "partnumber": "9118614",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1488638408",
+            "price": "1021",
+            "count": "3",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T09:00:00",
+            "deliveryEnd": "2026-12-22T10:20:00"
+          },
+          {
+            "id": "HST1468236262",
+            "price": "1021",
+            "count": "3",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0021110964",
+        "brand": "BMW",
+        "partnumber": "11 28 7 604 014",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1479165751",
+            "price": "3716",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1863604358",
+            "price": "3670",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          },
+          {
+            "id": "HST1802716632",
+            "price": "6086",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0013411298",
+        "brand": "BMW",
+        "partnumber": "V76040148001",
+        "name": "поликлиновой ремень mini",
+        "stocks": [
+          {
+            "id": "HST1540705995",
+            "price": "974",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1540712894",
+            "price": "974",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0010378984",
+        "brand": "Citroen/Peugeot",
+        "partnumber": "V760401480",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1537225378",
+            "price": "2838.01",
+            "count": "50",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1477284308",
+            "price": "2838.01",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1527484186",
+            "price": "2838.01",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0018271162",
+        "brand": "Trialli",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST8527126",
+            "price": "480.68",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T15:00:00",
+            "deliveryEnd": "2026-12-24T17:00:00"
+          },
+          {
+            "id": "HST1498728418",
+            "price": "481",
+            "count": "9",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1498670418",
+            "price": "481",
+            "count": "24",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1909896959",
+            "price": "634",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0018271163",
+        "brand": "Trialli",
+        "partnumber": "6PK894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST8527126",
+            "price": "521.55",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T15:00:00",
+            "deliveryEnd": "2026-12-24T17:00:00"
+          },
+          {
+            "id": "HST1498728418",
+            "price": "547",
+            "count": "6",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1498670418",
+            "price": "547",
+            "count": "80",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1909896959",
+            "price": "705",
+            "count": "17",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0002879252",
+        "brand": "Gates",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "833.71",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "1",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000419403",
+        "brand": "Gates",
+        "partnumber": "6PK893",
+        "name": "XF 68817 Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "850.89",
+            "count": "37",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          },
+          {
+            "id": "HST123709258",
+            "price": "850.89",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T15:00:00",
+            "deliveryEnd": "2026-12-22T17:00:00"
+          },
+          {
+            "id": "HST302081489",
+            "price": "850.89",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T18:00:00",
+            "deliveryEnd": "2026-12-22T20:00:00"
+          },
+          {
+            "id": "HST8527126",
+            "price": "850.89",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T15:00:00",
+            "deliveryEnd": "2026-12-24T17:00:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0018495507",
+        "brand": "Gates",
+        "partnumber": "6PK893XS",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "1252.02",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          },
+          {
+            "id": "HST302081489",
+            "price": "1252.02",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T18:00:00",
+            "deliveryEnd": "2026-12-22T20:00:00"
+          },
+          {
+            "id": "HST456811329",
+            "price": "1252.02",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T13:30:00",
+            "deliveryEnd": "2026-12-23T15:30:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0026061663",
+        "brand": "METACO",
+        "partnumber": "6PK895",
+        "name": "Ремень ручейковый",
+        "stocks": [
+          {
+            "id": "HST1527030756",
+            "price": "748",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1529417289",
+            "price": "568",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1563201124",
+            "price": "785",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0025285044",
+        "brand": "Krauf",
+        "partnumber": "RRB0102PG",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1521673843",
+            "price": "300",
+            "count": "43",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1521353897",
+            "price": "315",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1540729571",
+            "price": "316",
+            "count": "25",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0007586060",
+        "brand": "SNR",
+        "partnumber": "CA6PK888",
+        "name": "Поликлиновой ремень",
+        "stocks": [
+          {
+            "id": "HST1534893894",
+            "price": "1038",
+            "count": "18",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1500329588",
+            "price": "1152",
+            "count": "18",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0023063093",
+        "brand": "INA",
+        "partnumber": "529 0503 10",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1513875430",
+            "price": "12044",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T09:00:00",
+            "deliveryEnd": "2026-12-22T10:20:00"
+          },
+          {
+            "id": "HST1945789602",
+            "price": "8228",
+            "count": "4",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1469288786",
+            "price": "12005",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0024397227",
+        "brand": "Marshall",
+        "partnumber": "M6310342",
+        "name": "Ремень поликлиновый для а/м AUDI 80 V, AUDI A6 I, FIAT DUCATO, NISSAN BLUEBIRD, OPEL ASTRA, OPEL CO",
+        "stocks": [
+          {
+            "id": "HST1509134994",
+            "price": "687",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1498699527",
+            "price": "672",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0027400874",
+        "brand": "Marshall",
+        "partnumber": "M6310533",
+        "name": "Ремень поликлиновый для а/м AUDI 80 V, AUDI A6 I, FIAT DUCATO, OPEL ASTRA, OPEL CORSA",
+        "stocks": [
+          {
+            "id": "HST1509134994",
+            "price": "644",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1488860663",
+            "price": "488",
+            "count": "31",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1529417289",
+            "price": "644",
+            "count": "6",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000236539",
+        "brand": "Bosch",
+        "partnumber": "1 987 947 934",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1999452692",
+            "price": "667",
+            "count": "8",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1498170602",
+            "price": "619",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1563201123",
+            "price": "641",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000236540",
+        "brand": "Bosch",
+        "partnumber": "1 987 947 935",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1527323036",
+            "price": "612.86",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1563201123",
+            "price": "634",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1540729571",
+            "price": "646",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0001145879",
+        "brand": "Meyle",
+        "partnumber": "050 006 0890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1475919273",
+            "price": "1099",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1804551872",
+            "price": "619",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0001145880",
+        "brand": "Meyle",
+        "partnumber": "050 006 0894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1513875430",
+            "price": "749",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T09:00:00",
+            "deliveryEnd": "2026-12-22T10:20:00"
+          },
+          {
+            "id": "HST1804551872",
+            "price": "509",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0001145881",
+        "brand": "Meyle",
+        "partnumber": "050 006 0900",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1554630197",
+            "price": "701",
+            "count": "4",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0004685085",
+        "brand": "Stellox",
+        "partnumber": "06-00894-SX",
+        "name": "Ремень поликлиновой 6PK894",
+        "stocks": [
+          {
+            "id": "HST1527030756",
+            "price": "490",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1498699527",
+            "price": "373.75",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1499831094",
+            "price": "373.75",
+            "count": "43",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0022042795",
+        "brand": "Mobiland",
+        "partnumber": "501260893",
+        "name": "Ремень приводной",
+        "stocks": [
+          {
+            "id": "HST1498672551",
+            "price": "487",
+            "count": "100",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1488533616",
+            "price": "648",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "9",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-29T09:00:00",
+            "deliveryEnd": "2026-12-29T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0022042796",
+        "brand": "Mobiland",
+        "partnumber": "501260900",
+        "name": "Ремень приводной",
+        "stocks": [
+          {
+            "id": "HST1498672551",
+            "price": "638",
+            "count": "101",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1488533616",
+            "price": "830",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "9",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-29T09:00:00",
+            "deliveryEnd": "2026-12-29T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000053421",
+        "brand": "Dayco",
+        "partnumber": "6PK888",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1565368818",
+            "price": "606.45",
+            "count": "15",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1925887993",
+            "price": "651",
+            "count": "88",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1543224308",
+            "price": "769",
+            "count": "226",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0007160992",
+        "brand": "Mitsuboshi",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1469347009",
+            "price": "830",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1498170602",
+            "price": "724",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0007285431",
+        "brand": "Toyopower",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновый",
+        "stocks": [
+          {
+            "id": "HST1509134994",
+            "price": "479",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1565073861",
+            "price": "562",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1565276078",
+            "price": "592",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0007373346",
+        "brand": "Bando",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST2024776311",
+            "price": "796",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "9",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-29T09:00:00",
+            "deliveryEnd": "2026-12-29T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0010114167",
+        "brand": "Dongil",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой  SuperStar",
+        "stocks": [
+          {
+            "id": "HST1540637816",
+            "price": "593",
+            "count": "38",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST2033570743",
+            "price": "574",
+            "count": "38",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "8",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-28T09:00:00",
+            "deliveryEnd": "2026-12-28T10:20:00"
+          },
+          {
+            "id": "HST1909896959",
+            "price": "585",
+            "count": "42",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0010114175",
+        "brand": "CONTINENTAL",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1501725969",
+            "price": "1372",
+            "count": "3",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1537122955",
+            "price": "1236",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1943354548",
+            "price": "1362",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000330276",
+        "brand": "Contitech",
+        "partnumber": "6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1999452692",
+            "price": "1158",
+            "count": "16",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1477273215",
+            "price": "1194",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1542906108",
+            "price": "1197",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000053422",
+        "brand": "Dayco",
+        "partnumber": "6PK892",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1999452692",
+            "price": "736",
+            "count": "4",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1496502820",
+            "price": "657.76",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1477273215",
+            "price": "761",
+            "count": "6",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0013579092",
+        "brand": "Dongil",
+        "partnumber": "6PK893",
+        "name": "Ремень приводной поликлиновой 6pk893 dongil",
+        "stocks": [
+          {
+            "id": "HST1479165751",
+            "price": "546",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1509134994",
+            "price": "581",
+            "count": "16",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1500106187",
+            "price": "604",
+            "count": "25",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0013579093",
+        "brand": "Dongil",
+        "partnumber": "6PK894",
+        "name": "Ремень приводной поликлиновой 6pk894 dongil",
+        "stocks": [
+          {
+            "id": "HST1540637816",
+            "price": "625",
+            "count": "34",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1863604358",
+            "price": "595",
+            "count": "27",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          },
+          {
+            "id": "HST2033570743",
+            "price": "604",
+            "count": "34",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "8",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-28T09:00:00",
+            "deliveryEnd": "2026-12-28T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0022138104",
+        "brand": "Miles",
+        "partnumber": "6PK894",
+        "name": "Ремень приводной поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1510492734",
+            "price": "456",
+            "count": "3",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1540729571",
+            "price": "414",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1909896959",
+            "price": "523",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0022900858",
+        "brand": "Carberry",
+        "partnumber": "6PK894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1491663521",
+            "price": "572",
+            "count": "50",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1542906108",
+            "price": "572",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1540637816",
+            "price": "739",
+            "count": "22",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0026684925",
+        "brand": "CONTINENTAL",
+        "partnumber": "6PK894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1501725969",
+            "price": "1114",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1943354548",
+            "price": "1223",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1522907873",
+            "price": "1224",
+            "count": "8",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000053423",
+        "brand": "Dayco",
+        "partnumber": "6PK894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1488638408",
+            "price": "546.62",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T09:00:00",
+            "deliveryEnd": "2026-12-22T10:20:00"
+          },
+          {
+            "id": "HST1468236262",
+            "price": "546.62",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1534895024",
+            "price": "708",
+            "count": "14",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000330277",
+        "brand": "Contitech",
+        "partnumber": "6PK894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1695761787",
+            "price": "1050",
+            "count": "78",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1542856634",
+            "price": "1001",
+            "count": "25",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1503265133",
+            "price": "1046",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0007592243",
+        "brand": "Bando",
+        "partnumber": "6PK895",
+        "name": "Поликлиновой ремень",
+        "stocks": [
+          {
+            "id": "HST2024776311",
+            "price": "928",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "9",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-29T09:00:00",
+            "deliveryEnd": "2026-12-29T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0010757534",
+        "brand": "Mitsuboshi",
+        "partnumber": "6PK895",
+        "name": "Libstar",
+        "stocks": [
+          {
+            "id": "HST1490428513",
+            "price": "990",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1563114711",
+            "price": "825",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1477180063",
+            "price": "849",
+            "count": "10",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0017197281",
+        "brand": "Dongil",
+        "partnumber": "6PK895",
+        "name": "Ремень приводной (6PK895)",
+        "stocks": [
+          {
+            "id": "HST1499831094",
+            "price": "578",
+            "count": "38",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1565102258",
+            "price": "680",
+            "count": "38",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "8",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-28T09:00:00",
+            "deliveryEnd": "2026-12-28T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0017418494",
+        "brand": "Dayco",
+        "partnumber": "6PK895DT",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1655563638",
+            "price": "1010",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1542856634",
+            "price": "874",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1496502820",
+            "price": "889",
+            "count": "5",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0007285433",
+        "brand": "Toyopower",
+        "partnumber": "6PK900",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1565073861",
+            "price": "547",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1467780256",
+            "price": "629",
+            "count": "2",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "6",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-26T11:30:00",
+            "deliveryEnd": "2026-12-26T14:00:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000053424",
+        "brand": "Dayco",
+        "partnumber": "6PK900",
+        "name": "Ремень поликлиновый",
+        "stocks": [
+          {
+            "id": "HST1815336244",
+            "price": "606",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1540637816",
+            "price": "621",
+            "count": "22",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1563180032",
+            "price": "646",
+            "count": "7",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSIN0000330278",
+        "brand": "Contitech",
+        "partnumber": "6PK900",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1488638408",
+            "price": "677.84",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "2",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-22T09:00:00",
+            "deliveryEnd": "2026-12-22T10:20:00"
+          },
+          {
+            "id": "HST1534893894",
+            "price": "677.84",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST2053295493",
+            "price": "677.84",
+            "count": "8",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0010223119",
+        "brand": "NTN",
+        "partnumber": "CA6PK888",
+        "name": "Поликлиновой ремень",
+        "stocks": [
+          {
+            "id": "HST1565368818",
+            "price": "1063",
+            "count": "18",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1516040778",
+            "price": "862",
+            "count": "18",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0025274749",
+        "brand": "GANZ",
+        "partnumber": "GIE37299",
+        "name": "Ремень поликлиновой 6PK893 AD 80/A6 95-97 4cyl дизель VW G3/B4",
+        "stocks": [
+          {
+            "id": "HST1466173323",
+            "price": "578",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1529023832",
+            "price": "490",
+            "count": "98",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1540637816",
+            "price": "578",
+            "count": "98",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0026690474",
+        "brand": "KRAFT",
+        "partnumber": "KT 685592",
+        "name": "Ремень поликлиновой 6PK890 Toyota Yaris (10-) 1.33 VVT-i",
+        "stocks": [
+          {
+            "id": "HST1491709022",
+            "price": "436",
+            "count": "48",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1563201123",
+            "price": "471",
+            "count": "48",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1554630197",
+            "price": "500",
+            "count": "48",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0026852243",
+        "brand": "KRAFT",
+        "partnumber": "KT 685593",
+        "name": "Ремень поликлиновой 6PK900 Fiat Ducato (94-) 2.5D",
+        "stocks": [
+          {
+            "id": "HST1491709022",
+            "price": "551",
+            "count": "54",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1563201123",
+            "price": "595",
+            "count": "54",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          },
+          {
+            "id": "HST1554630197",
+            "price": "629",
+            "count": "54",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0028859005",
+        "brand": "SEGMATIC",
+        "partnumber": "SGSB3306",
+        "name": "Ремень поликлиновой 6PK894",
+        "stocks": [
+          {
+            "id": "HST1469308824",
+            "price": "315",
+            "count": "15",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1863604358",
+            "price": "308",
+            "count": "15",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          },
+          {
+            "id": "HST1563180032",
+            "price": "317",
+            "count": "15",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0023840095",
+        "brand": "TATSUMI",
+        "partnumber": "TFB1218",
+        "name": "Ремень поликлиновой 6PK894",
+        "stocks": [
+          {
+            "id": "HST139",
+            "price": "525",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "0",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-20T17:30:00",
+            "deliveryEnd": "2026-12-20T20:00:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0000724529",
+        "brand": "SKF",
+        "partnumber": "VKMV 6PK890",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1490428513",
+            "price": "1293",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1542856634",
+            "price": "1027",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0000724531",
+        "brand": "SKF",
+        "partnumber": "VKMV 6PK894",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1565097796",
+            "price": "1120",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1550963460",
+            "price": "904",
+            "count": "1",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "4",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-24T09:00:00",
+            "deliveryEnd": "2026-12-24T10:20:00"
+          }
+        ]
+      },
+      {
+        "guid": "NSII0000724532",
+        "brand": "SKF",
+        "partnumber": "VKMV 6PK895",
+        "name": "Ремень поликлиновой",
+        "stocks": [
+          {
+            "id": "HST1695761787",
+            "price": "1509",
+            "count": "4",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "3",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-23T09:00:00",
+            "deliveryEnd": "2026-12-23T10:20:00"
+          },
+          {
+            "id": "HST1554630197",
+            "price": "1615",
+            "count": "4",
+            "multiplicity": "1",
+            "type": "0",
+            "delivery": "5",
+            "extra": "0",
+            "description_present": true,
+            "deliveryStart": "2026-12-25T09:00:00",
+            "deliveryEnd": "2026-12-25T10:20:00"
+          }
+        ]
+      }
+    ],
+    "parts_count": 1,
+    "direct_crosses_count": 56,
+    "parts_limit_80_reached": false,
+    "nested_crosses_expanded": false
+  },
+  "operation": "GetSearch",
+  "http_status": 200,
+  "content_type": "text/xml; charset=utf-8",
+  "response_namespace": "https://api.rossko.ru/",
+  "elapsed_ms": 1189.374,
+  "network_calls": 1,
+  "retries": 0,
+  "redirects": 0,
+  "cookies": false,
+  "certificate_hostname_validation": true,
+  "sensitive_fields_stored": false
+}

@@ -1,0 +1,6 @@
+"vswhere.exe" не является внутренней или внешней
+командой, исполняемой программой или пакетным файлом.
+   Compiling partsprice v0.0.0 (C:\PartsPrice)
+    Checking libsqlite3-sys v0.41.0
+    Checking rusqlite v0.44.0
+    Finished `release` profile [optimized] target(s) in 5.12s

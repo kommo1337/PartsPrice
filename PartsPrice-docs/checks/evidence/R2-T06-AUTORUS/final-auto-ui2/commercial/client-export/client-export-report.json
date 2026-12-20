@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "schema": 5,
+  "tables": 26,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "exports": [
+    {
+      "version_id": "47F2B5C52CD04B69BC5AB2D12DE53C62",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\mvp\\exports\\client-v1.pdf",
+      "sha256": "B516AAE0020F817259E31430E731EC08F54AAC84E582F91843AD8FFB628D2944",
+      "size_bytes": 55917
+    },
+    {
+      "version_id": "47F2B5C52CD04B69BC5AB2D12DE53C62",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\mvp\\exports\\client-v1.txt",
+      "sha256": "540FD25F6040850F209EA92ECFE239583D33F5881B476F87EB3AF0E43967666F",
+      "size_bytes": 2341
+    },
+    {
+      "version_id": "D2D5E86775B64B299CB6273BF073F73C",
+      "path": "\\\\?\\C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\mvp\\exports\\client-v2.pdf",
+      "sha256": "1A61A2EB4FDA79B4B485CBDDADD09983F00E5D7D9DEA3EAB2651A9F80C49CB70",
+      "size_bytes": 55917
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\mvp\\exports\\client-v1.pdf",
+      "pages": 1,
+      "sha256": "B516AAE0020F817259E31430E731EC08F54AAC84E582F91843AD8FFB628D2944",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    },
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\mvp\\exports\\client-v2.pdf",
+      "pages": 1,
+      "sha256": "1A61A2EB4FDA79B4B485CBDDADD09983F00E5D7D9DEA3EAB2651A9F80C49CB70",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    },
+    {
+      "path": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\mvp\\exports\\layout-long.pdf",
+      "pages": 13,
+      "sha256": "91A36FDF665284B691EBFC1559BC4800405EE867862FE976AE4ED15F7A8A9AD6",
+      "unicode_pypdf_xpdf_pymupdf": true,
+      "embedded_font": true
+    }
+  ],
+  "text_collisions": [],
+  "history_query_plans": {
+    "date": [
+      "SEARCH p USING COVERING INDEX proposal_history_date_id (created_utc>? AND created_utc<?)"
+    ],
+    "client": [
+      "SEARCH p USING COVERING INDEX proposal_history_client_id (client_name=?)"
+    ],
+    "state": [
+      "SEARCH p USING COVERING INDEX proposal_history_state_id (state=?)"
+    ],
+    "number": [
+      "CO-ROUTINE nf",
+      "SEARCH g USING COVERING INDEX proposal_history_number (normalized=?)",
+      "SEARCH p2 USING INDEX proposal_history_active_version (active_version_id=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN nf",
+      "SEARCH p USING COVERING INDEX sqlite_autoindex_proposals_1 (id=?)"
+    ],
+    "supplier": [
+      "CO-ROUTINE sf",
+      "SEARCH l USING COVERING INDEX proposal_history_supplier (supplier=?)",
+      "SEARCH g USING INDEX sqlite_autoindex_proposal_groups_1 (id=?)",
+      "SEARCH v2 USING INDEX sqlite_autoindex_proposal_versions_1 (id=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN sf",
+      "SEARCH p USING COVERING INDEX sqlite_autoindex_proposals_1 (id=?)"
+    ]
+  },
+  "contact_sheet": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\commercial\\client-export\\renders\\contact.png",
+  "backup_count": 5,
+  "plaintext_markers_absent": true,
+  "contacts_cleared": true,
+  "second_windows_pc": "NOT_RUN",
+  "second_user": "NOT_RUN",
+  "benchmark": "NOT_RUN"
+}

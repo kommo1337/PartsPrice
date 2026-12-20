@@ -1,0 +1,7 @@
+R2 phase: coordinator
+R2 coordinator: progressive PASS
+R2 coordinator: cancel/late callback PASS
+R2 phase: deadlines
+R2 phase: parsers
+R2 phase: sources
+R2 phase: direct analogs

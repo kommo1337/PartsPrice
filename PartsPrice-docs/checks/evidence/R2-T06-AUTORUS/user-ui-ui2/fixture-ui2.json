@@ -1,0 +1,44 @@
+{
+  "status": "PREPARED",
+  "user_ui": "NOT_RUN",
+  "executable": {
+    "path": "C:\\PartsPrice\\artifacts\\r2-t06-autorus-ui2\\PartsPrice.exe",
+    "size_bytes": 2427904,
+    "sha256": "0B05AC16A28CFDD3C42DC95F3DB3954F5FE1B3024076AD978CD77A11B0B846C3"
+  },
+  "auto_evidence": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto-ui2\\r2-acceptance-report.json",
+  "input_regression": {
+    "before_pe_sha256": "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4",
+    "before_limit": 2,
+    "after_pe_sha256": "0B05AC16A28CFDD3C42DC95F3DB3954F5FE1B3024076AD978CD77A11B0B846C3",
+    "after_limit": 52000,
+    "after_text": "620316600;1"
+  },
+  "fixture": {
+    "database": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\user-ui-ui2\\fixture\\partsprice.db",
+    "sha256": "B0A95E54A6B827D5DC02F1E467C2CFEB5099D81271EE054A607C15526C719609",
+    "schema": 5,
+    "quick_check": "ok",
+    "foreign_key_violations": 0,
+    "drafts": 0,
+    "enabled_capabilities": 0,
+    "passport_version": "0.3-read-only-verified",
+    "credentials_profile": "AUTORUS_KEY",
+    "secret_format": "DPAPI ciphertext only",
+    "plaintext_copied": false,
+    "working_draft_copied": false
+  },
+  "launch": [
+    "C:\\PartsPrice\\artifacts\\r2-t06-autorus-ui2\\PartsPrice.exe",
+    "--r1-ui-smoke",
+    "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\user-ui-ui2\\fixture"
+  ],
+  "expected_real_calls": {
+    "connection_check_profile": 1,
+    "first_search_brands": 1,
+    "first_search_selected_LUK_offers": 1,
+    "second_search_brands_before_cancel": 1,
+    "INA_offers": 0,
+    "order_calls": 0
+  }
+}

@@ -1,10 +1,11 @@
 use std::collections::BTreeMap;
 use std::ffi::c_void;
 use std::ptr::null;
+use std::sync::{Arc, Mutex, mpsc::Sender};
 
 use rusqlite::{OptionalExtension, Transaction, params};
 
-use crate::coordinator::{SearchSource, SourceState};
+use crate::coordinator::{Event, SearchSource, SourceState};
 use crate::db::{Storage, StorageError, new_uuid, utc_millis};
 use crate::security::{SecretBuffer, save_secret, secret_requires_reentry};
 
@@ -22,12 +23,8 @@ pub const CAPABILITIES: [&str; 10] = [
 ];
 
 const KNOWN: [(&str, &str, &str); 3] = [
-    ("Rossko", "0.1-obstacle", "Не настроен"),
-    (
-        "АвтоРусь",
-        "0.1-obstacle",
-        "Требуется действие пользователя",
-    ),
+    ("Rossko", "0.3-read-only-verified", "Не настроен"),
+    ("АвтоРусь", "0.3-read-only-verified", "Не настроен"),
     ("Armtek", "0.1-obstacle", "Не настроен"),
 ];
 
@@ -41,13 +38,40 @@ pub struct Passport {
 }
 
 pub fn passport(supplier: &str) -> Passport {
+    if supplier == "Rossko" {
+        return Passport {
+            verified: true,
+            allowed_https_hosts: &[crate::rossko::HOST],
+            connection_path: "/service/v2.1/GetCheckoutDetails",
+            capability_evidence: &[
+                (
+                    "SEARCH_EXACT",
+                    "Rossko API 2.1 GetSearch WSDL; checks/evidence/R2-T06-ROSSKO/search.json; SUFIX FB-3119 и семь складов",
+                    "checks/AT-R2-T06-ROSSKO.md",
+                ),
+                (
+                    "DIRECT_ANALOGS",
+                    "Rossko API 2.1 GetSearch PartsList/Part/crosses/Part; checks/evidence/R2-T06-ROSSKO/search.json; 56 прямых связей со stocks",
+                    "checks/AT-R2-T06-ROSSKO.md",
+                ),
+            ],
+            obstacle: "Выполните checkout, сохраните delivery/address и включите только SEARCH_EXACT/DIRECT_ANALOGS; вторая фаза и заказ не подтверждены",
+        };
+    }
+    if supplier == "АвтоРусь" {
+        return Passport {
+            verified: true,
+            allowed_https_hosts: &[crate::autorus::HOST],
+            connection_path: "/papi/v1/profile/me",
+            capability_evidence: &[(
+                "SEARCH_EXACT",
+                "https://public.api.autorus.ru/papi/v1/openapi; checks/evidence/R2-T06-AUTORUS/offers-luk-620316600.json; пользователь подтвердил RUB/PER_UNIT, НДС включён и только multiplicity=1",
+                "checks/AT-R2-T06-AUTORUS.md",
+            )],
+            obstacle: "Выполните read-only проверку соединения и включите только SEARCH_EXACT; brand selection обязателен при нескольких кандидатах",
+        };
+    }
     let obstacle = match supplier {
-        "Rossko" => {
-            "Нужны VERIFIED региональный HTTPS/WSDL паспорт, KEY1/KEY2 и разрешённый read-only контур"
-        }
-        "АвтоРусь" => {
-            "Нужны official MCP endpoint, Bearer key, integration guide и разрешение автоматизации; Security Check не обходится"
-        }
         "Armtek" => "Нужны официальный API-контракт, доступ и HTTPS endpoint",
         _ => "Поставщик отсутствует в проверенном реестре",
     };
@@ -70,6 +94,13 @@ pub struct Capability {
 }
 
 #[derive(Clone, Debug)]
+pub struct RosskoSettings {
+    pub key2_profile: String,
+    pub delivery_id: Option<String>,
+    pub address_id: Option<String>,
+}
+
+#[derive(Clone, Debug)]
 pub struct SourceConfig {
     pub id: [u8; 16],
     pub supplier: String,
@@ -77,6 +108,7 @@ pub struct SourceConfig {
     pub state: String,
     pub passport_version: String,
     pub credentials_profile: Option<String>,
+    pub rossko: Option<RosskoSettings>,
     pub last_success_utc: Option<i64>,
     pub timeout_seconds: u64,
     pub capabilities: BTreeMap<String, Capability>,
@@ -84,9 +116,18 @@ pub struct SourceConfig {
 
 impl SourceConfig {
     pub fn secret_available(&self, storage: &Storage) -> bool {
-        self.credentials_profile
+        let primary = self
+            .credentials_profile
             .as_ref()
-            .is_some_and(|profile| !secret_requires_reentry(storage, profile))
+            .is_some_and(|profile| !secret_requires_reentry(storage, profile));
+        if self.supplier == "Rossko" {
+            primary
+                && self.rossko.as_ref().is_some_and(|settings| {
+                    !secret_requires_reentry(storage, &settings.key2_profile)
+                })
+        } else {
+            primary
+        }
     }
 
     pub fn state_label(&self, storage: &Storage) -> String {
@@ -98,7 +139,7 @@ impl SourceConfig {
         }
         match &self.credentials_profile {
             None => SourceState::NotConfigured.as_str().to_string(),
-            Some(profile) if secret_requires_reentry(storage, profile) => {
+            Some(_) if !self.secret_available(storage) => {
                 "Требуется повторный ввод доступа".to_string()
             }
             Some(_) if !passport(&self.supplier).verified => {
@@ -149,6 +190,14 @@ pub(crate) fn seed(transaction: &Transaction<'_>) -> Result<(), StorageError> {
             ).map_err(|error| StorageError::sqlite("SOURCE_CAPABILITY_SEED", error))?;
         }
     }
+    transaction.execute(
+        "UPDATE sources SET passport_version='0.3-read-only-verified' WHERE supplier='АвтоРусь' AND source_type='ONLINE_API' AND (passport_version IS NULL OR passport_version IN ('0.1-obstacle', '0.2-access-verified'))",
+        [],
+    ).map_err(|error| StorageError::sqlite("SOURCE_PASSPORT_UPGRADE", error))?;
+    transaction.execute(
+        "UPDATE sources SET passport_version='0.3-read-only-verified' WHERE supplier='Rossko' AND source_type='ONLINE_API' AND (passport_version IS NULL OR passport_version IN ('0.1-obstacle', '0.2-documentation'))",
+        [],
+    ).map_err(|error| StorageError::sqlite("SOURCE_PASSPORT_UPGRADE", error))?;
     Ok(())
 }
 
@@ -250,6 +299,20 @@ impl Registry {
                         protocol: None,
                     });
             }
+            let rossko = if supplier == "Rossko" {
+                let key2_profile = storage
+                    .setting(&crate::rossko::key2_profile_setting(&id))?
+                    .unwrap_or_else(|| "ROSSKO_KEY2".to_string());
+                let delivery_id = storage.setting(&crate::rossko::delivery_setting(&id))?;
+                let address_id = storage.setting(&crate::rossko::address_setting(&id))?;
+                Some(RosskoSettings {
+                    key2_profile,
+                    delivery_id,
+                    address_id,
+                })
+            } else {
+                None
+            };
             sources.push(SourceConfig {
                 id,
                 supplier,
@@ -257,6 +320,7 @@ impl Registry {
                 state,
                 passport_version: version.unwrap_or_else(|| "UNVERIFIED".to_string()),
                 credentials_profile: profile,
+                rossko,
                 last_success_utc: last_success,
                 timeout_seconds,
                 capabilities,
@@ -297,6 +361,52 @@ impl Registry {
                 "UPDATE sources SET credentials_profile=?1, state=CASE WHEN state='Отключён' THEN state ELSE 'Не проверен' END WHERE id=?2 AND source_type LIKE 'ONLINE_%'",
                 params![profile, id.as_slice()],
             ).map(|_| ()).map_err(|error| StorageError::sqlite("SOURCE_ACCESS_SAVE", error))
+        })?;
+        Ok(())
+    }
+
+    pub fn save_rossko_access(
+        &self,
+        storage: &Storage,
+        id: [u8; 16],
+        profile1: String,
+        secret1: Option<SecretBuffer>,
+        profile2: String,
+        secret2: Option<SecretBuffer>,
+    ) -> Result<(), StorageError> {
+        let source = self.get(&id)?;
+        if source.supplier != "Rossko"
+            || profile1.is_empty()
+            || profile2.is_empty()
+            || profile1 == profile2
+            || profile1.len() > 256
+            || profile2.len() > 256
+            || profile1.chars().any(char::is_control)
+            || profile2.chars().any(char::is_control)
+        {
+            return Err(StorageError::new(
+                "SECRET_PROFILE",
+                "Для Rossko нужны два разных credentials profile",
+            ));
+        }
+        if secret1.is_none() {
+            drop(crate::security::read_secret(storage, &profile1)?);
+        }
+        if secret2.is_none() {
+            drop(crate::security::read_secret(storage, &profile2)?);
+        }
+        if let Some(secret) = secret1 {
+            save_secret(storage, profile1.clone(), "API_KEY".to_string(), secret)?;
+        }
+        if let Some(secret) = secret2 {
+            save_secret(storage, profile2.clone(), "API_KEY".to_string(), secret)?;
+        }
+        storage.save_setting(&crate::rossko::key2_profile_setting(&id), profile2)?;
+        storage.transact(move |transaction| {
+            transaction.execute(
+                "UPDATE sources SET credentials_profile=?1, state=CASE WHEN state='Отключён' THEN state ELSE 'Не проверен' END WHERE id=?2 AND supplier='Rossko'",
+                params![profile1, id.as_slice()],
+            ).map(|_| ()).map_err(|error| StorageError::sqlite("ROSSKO_ACCESS_SAVE", error))
         })?;
         Ok(())
     }
@@ -375,6 +485,126 @@ impl Registry {
         })
     }
 
+    pub fn check_connection_live(
+        &self,
+        storage: &Arc<Mutex<Storage>>,
+        id: [u8; 16],
+        cancel: &crate::coordinator::Cancellation,
+    ) -> Result<CheckResult, StorageError> {
+        let source = self.get(&id)?.clone();
+        if !matches!(source.supplier.as_str(), "АвтоРусь" | "Rossko") {
+            let storage = storage
+                .lock()
+                .map_err(|_| StorageError::new("STORAGE_UNAVAILABLE", "Хранилище недоступно"))?;
+            return self.check_connection(&storage, id);
+        }
+        let profile = source
+            .credentials_profile
+            .clone()
+            .ok_or_else(|| StorageError::new("SOURCE_ACCESS_REQUIRED", "Сохраните API key"))?;
+        let before = crate::http::network_operations();
+        let result: Result<(), String> = match source.supplier.as_str() {
+            "АвтоРусь" => crate::autorus::check_connection(
+                storage,
+                source.id,
+                &profile,
+                source.timeout_seconds,
+                cancel,
+            )
+            .map(|_| ()),
+            "Rossko" => {
+                let settings = source.rossko.clone().ok_or_else(|| {
+                    StorageError::new("ROSSKO_SETTINGS_MISSING", "Настройки Rossko недоступны")
+                })?;
+                crate::rossko::check_connection(
+                    storage,
+                    source.id,
+                    &profile,
+                    &settings.key2_profile,
+                    source.timeout_seconds,
+                    cancel,
+                )
+                .and_then(|connection| {
+                    crate::rossko::save_checkout_settings(
+                        storage,
+                        &source.id,
+                        &connection.selection,
+                    )
+                })
+            }
+            _ => unreachable!(),
+        };
+        let network_calls = crate::http::network_operations().saturating_sub(before);
+        match result {
+            Ok(_) => {
+                let observed = utc_millis()?;
+                let state = if source.state == SourceState::Ready.as_str() {
+                    SourceState::Ready
+                } else if source.state == SourceState::Disabled.as_str() {
+                    SourceState::Disabled
+                } else {
+                    SourceState::NotChecked
+                };
+                {
+                    let storage = storage.lock().map_err(|_| {
+                        StorageError::new("STORAGE_UNAVAILABLE", "Хранилище недоступно")
+                    })?;
+                    storage.transact(move |transaction| {
+                        transaction.execute(
+                            "UPDATE sources SET state=?1, passport_version='0.3-read-only-verified', last_success_utc=?2 WHERE id=?3",
+                            params![state.as_str(), observed, id.as_slice()],
+                        ).map(|_| ()).map_err(|error| StorageError::sqlite("SOURCE_CHECK_SUCCESS", error))
+                    })?;
+                }
+                Ok(CheckResult {
+                    state,
+                    reason: if source.supplier == "Rossko" {
+                        "SOURCE_CONNECTION_VERIFIED: checkout успешен; delivery/address сохранены"
+                            .to_string()
+                    } else {
+                        "SOURCE_CONNECTION_VERIFIED: Bearer auth и profile schema подтверждены"
+                            .to_string()
+                    },
+                    network_calls,
+                    connection_verified: true,
+                })
+            }
+            Err(error) => {
+                let state = if error.contains("DEADLINE_EXCEEDED") {
+                    SourceState::Timeout
+                } else if error.contains("SEARCH_CANCELLED") {
+                    SourceState::Cancelled
+                } else if error.contains("ACCESS_DENIED")
+                    || error.contains("DPAPI")
+                    || error.contains("SECRET_")
+                {
+                    SourceState::UserActionRequired
+                } else if error.contains("TEMPORARY_NETWORK") {
+                    SourceState::Unavailable
+                } else {
+                    SourceState::Error
+                };
+                {
+                    let storage = storage.lock().map_err(|_| {
+                        StorageError::new("STORAGE_UNAVAILABLE", "Хранилище недоступно")
+                    })?;
+                    storage.transact(move |transaction| {
+                        transaction.execute(
+                            "UPDATE sources SET state=?1, passport_version='0.3-read-only-verified' WHERE id=?2",
+                            params![state.as_str(), id.as_slice()],
+                        ).map(|_| ()).map_err(|error| StorageError::sqlite("SOURCE_CHECK_FAILURE", error))
+                    })?;
+                }
+                Ok(CheckResult {
+                    state,
+                    reason: error,
+                    network_calls,
+                    connection_verified: false,
+                })
+            }
+        }
+    }
+
     pub fn enable(&self, storage: &Storage, id: [u8; 16]) -> Result<(), StorageError> {
         let source = self.get(&id)?;
         let assessment = assess_connection(storage, source)?;
@@ -401,8 +631,64 @@ impl Registry {
         Ok(())
     }
 
-    pub fn searchable_sources(&self, _storage: &Storage) -> Vec<SearchSource> {
-        Vec::new()
+    pub fn searchable_sources(
+        &self,
+        storage: &Arc<Mutex<Storage>>,
+        events: Sender<Event>,
+    ) -> Vec<SearchSource> {
+        let Ok(storage_guard) = storage.lock() else {
+            return Vec::new();
+        };
+        self.sources
+            .iter()
+            .filter(|source| {
+                matches!(source.supplier.as_str(), "АвтоРусь" | "Rossko")
+                    && source.state == SourceState::Ready.as_str()
+                    && passport(&source.supplier).verified
+                    && source.secret_available(&storage_guard)
+                    && source
+                        .capabilities
+                        .get("SEARCH_EXACT")
+                        .is_some_and(|capability| capability.enabled)
+            })
+            .filter_map(|source| {
+                let profile = source.credentials_profile.clone().unwrap_or_default();
+                let adapter: Arc<dyn crate::coordinator::SearchAdapter> =
+                    match source.supplier.as_str() {
+                        "АвтоРусь" => Arc::new(crate::autorus::Autorus::new(
+                            Arc::clone(storage),
+                            profile.clone(),
+                            Some(events.clone()),
+                        )),
+                        "Rossko" => {
+                            let settings = source.rossko.clone()?;
+                            Arc::new(crate::rossko::Rossko::new(
+                                Arc::clone(storage),
+                                profile.clone(),
+                                settings.key2_profile,
+                            ))
+                        }
+                        _ => return None,
+                    };
+                Some(SearchSource {
+                    id: source.id,
+                    name: source.supplier.clone(),
+                    adapter,
+                    batch_search: false,
+                    timeout_ms: source.timeout_seconds.saturating_mul(1000),
+                    search_exact: true,
+                    direct_analogs: source
+                        .capabilities
+                        .get("DIRECT_ANALOGS")
+                        .is_some_and(|capability| capability.enabled),
+                    search_analog_number: source
+                        .capabilities
+                        .get("SEARCH_ANALOG_NUMBER")
+                        .is_some_and(|capability| capability.enabled),
+                    credentials_profile: Some(profile),
+                })
+            })
+            .collect()
     }
 
     pub fn set_capability(
@@ -463,8 +749,21 @@ impl Registry {
                 .filter(|capability| capability.enabled)
                 .count();
         }
+        let network_enabled = self
+            .sources
+            .iter()
+            .filter(|source| {
+                source.state == SourceState::Ready.as_str()
+                    && passport(&source.supplier).verified
+                    && source.secret_available(storage)
+                    && source
+                        .capabilities
+                        .get("SEARCH_EXACT")
+                        .is_some_and(|capability| capability.enabled)
+            })
+            .count();
         format!(
-            "sources={};enabled_capabilities={capabilities};network_enabled=0",
+            "sources={};enabled_capabilities={capabilities};network_enabled={network_enabled}",
             states.join(";")
         )
     }

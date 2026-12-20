@@ -192,6 +192,48 @@ for mapping, protocol in [
         entry = f"{code}; {protocol}"
         EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
 
+R2_T05_PROTOCOL = "[R2-T05 protocol](../checks/AT-R2-T05.md)"
+R2_T05_COORDINATOR = "[coordinator.rs](../../src/coordinator.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)"
+R2_T05_UI = "[coordinator.rs](../../src/coordinator.rs), [ui.rs](../../src/ui.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)"
+for requirement, code in {
+    "NUM-007": R2_T05_COORDINATOR,
+    "NUM-017": "[analogs.rs](../../src/analogs.rs), [response.rs](../../src/response.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "NUM-018": "[analogs.rs](../../src/analogs.rs), " + R2_T05_COORDINATOR,
+    "NUM-019": "[analogs.rs](../../src/analogs.rs), [ui.rs](../../src/ui.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "NUM-020": "[analogs.rs](../../src/analogs.rs), " + R2_T05_COORDINATOR,
+    "NUM-021": "[analogs.rs](../../src/analogs.rs), [ui.rs](../../src/ui.rs), [selftest.rs](../../src/selftest.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "NUM-022": "[analogs.rs](../../src/analogs.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "NUM-023": R2_T05_COORDINATOR,
+    "NUM-024": "[coordinator.rs](../../src/coordinator.rs), [response.rs](../../src/response.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "NUM-025": "[coordinator.rs](../../src/coordinator.rs), [response.rs](../../src/response.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "NUM-026": R2_T05_UI,
+    "NUM-027": R2_T05_UI,
+    "SUP-007": R2_T05_COORDINATOR,
+    "SUP-008": "[coordinator.rs](../../src/coordinator.rs), [response.rs](../../src/response.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+    "SUP-013": R2_T05_COORDINATOR,
+    "SUP-014": "[response.rs](../../src/response.rs), [r2_analogs_selftest.rs](../../src/r2_analogs_selftest.rs)",
+}.items():
+    entry = f"{code}; {R2_T05_PROTOCOL}"
+    EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
+
+R2_T06_PROTOCOL = "[R2-T06 Autorus protocol](../checks/AT-R2-T06-AUTORUS.md)"
+R2_AUTORUS = "[autorus.rs](../../src/autorus.rs), [autorus_selftest.rs](../../src/autorus_selftest.rs), [verify-autorus.py](../../scripts/verify-autorus.py), [verify-ui-input.py](../../scripts/verify-ui-input.py)"
+for requirement in [
+    "PRD-032", "PRD-034", "SUP-002", "SUP-006", "SUP-007", "SUP-016", "SUP-023", "SUP-024", "SUP-029", "SUP-031",
+    "SEC-001", "SEC-004", "SEC-014", "DATA-025", "PRICE-001", "PRICE-005", "UI-022",
+]:
+    entry = f"{R2_AUTORUS}; {R2_T06_PROTOCOL}"
+    EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
+
+R2_ROSSKO = "[rossko.rs](../../src/rossko.rs), [rossko_selftest.rs](../../src/rossko_selftest.rs), [verify-rossko.py](../../scripts/verify-rossko.py)"
+R2_T06_ROSSKO_PROTOCOL = "[R2-T06 Rossko protocol](../checks/AT-R2-T06-ROSSKO.md)"
+for requirement in [
+    "PRD-032", "PRD-034", "SUP-002", "SUP-006", "SUP-007", "SUP-008", "SUP-015", "SUP-023", "SUP-024", "SUP-029", "SUP-030", "SUP-031",
+    "SEC-001", "SEC-004", "SEC-014", "DATA-025", "PRICE-001", "PRICE-005", "NUM-017", "NUM-024", "NUM-025",
+]:
+    entry = f"{R2_ROSSKO}; {R2_T06_ROSSKO_PROTOCOL}"
+    EVIDENCE[requirement] = f"{EVIDENCE[requirement]}; {entry}" if requirement in EVIDENCE else entry
+
 requirements = []
 for path in sorted((ROOT / "docs/requirements").glob("*.md")):
     text = path.read_text(encoding="utf-8")

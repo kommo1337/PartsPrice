@@ -1,0 +1,1 @@
+{"status": "PASS", "report": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto\\commercial\\migration-v1\\migration-v1-v5.json"}

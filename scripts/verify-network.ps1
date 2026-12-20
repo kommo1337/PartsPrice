@@ -138,6 +138,7 @@ function Invoke-Case {
         "R2Post" { "--r2-t02-read `"$Url`" $DeadlineMs --post-read-only" }
         "R2Cancel" { "--r2-t02-cancel `"$Url`" 50" }
         "R2RetryCancel" { "--r2-t02-cancel `"$Url`" 4000" }
+        "R2SupplierRetry" { "--r2-t06-retry `"$Url`"" }
         default { "--r0-t04 `"$Url`" $DeadlineMs" + $(if ($TestHeaders) { " --test-headers" } else { "" }) }
     }
     $info.UseShellExecute = $false
@@ -163,7 +164,7 @@ function Invoke-Case {
     $payload = $stdout | ConvertFrom-Json
     $after = Get-RequestCount $Role $CountPath
     $actualRequests = $after - $before
-    $codePass = if ($ExpectedCode -eq "PASS") { $process.ExitCode -eq 0 -and $payload.status -eq "PASS" -and $payload.prototype_body_match } else { $process.ExitCode -eq 2 -and $payload.error_code -eq $ExpectedCode }
+    $codePass = if ($Mode -eq "R2SupplierRetry") { $process.ExitCode -eq 0 -and $payload.error_code -eq $ExpectedCode } elseif ($ExpectedCode -eq "PASS") { $process.ExitCode -eq 0 -and $payload.status -eq "PASS" -and $payload.prototype_body_match } else { $process.ExitCode -eq 2 -and $payload.error_code -eq $ExpectedCode }
     $countPass = $ExpectedRequests -lt 0 -or $actualRequests -eq $ExpectedRequests
     $counterPass = if ($ExpectedCode -eq "CERTIFICATE_VALIDATION") { [int]$payload.requests -eq 1 -and [int]$payload.retries -eq 0 } else { $ExpectedRequests -lt 0 -or [int]$payload.requests -eq $actualRequests }
     $script:results += [ordered]@{
@@ -269,6 +270,7 @@ try {
         Invoke-Case "R2 Content-Type rejected" "$base/html" 5000 $false "RESPONSE_CONTENT_TYPE" 1 "valid" "/html" "R2Get"
         Invoke-Case "R2 access is not empty success" "$base/access-denied" 5000 $false "ACCESS_DENIED" 1 "valid" "/access-denied" "R2Get"
         Invoke-Case "R2 three attempts maximum" "$base/retry/exhausted" 5000 $false "RETRY_EXHAUSTED" 3 "valid" "/retry/exhausted" "R2Get"
+        Invoke-Case "Autorus 503 not retried" "$base/retry/exhausted" 5000 $false "HTTP_STATUS" 1 "valid" "/retry/exhausted" "R2SupplierRetry"
         Invoke-Case "R2 WinHTTP cancellation" "$base/slow" 5000 $false "SEARCH_CANCELLED" -1 "valid" "/slow" "R2Cancel"
         ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").pass = ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").pass -and ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").elapsed_ms -lt 1500 -and ($script:results | Where-Object name -eq "R2 WinHTTP cancellation").server_requests -le 1
         Invoke-Case "R2 Retry-After cancellation" "$base/retry/cancel" 5000 $false "SEARCH_CANCELLED" -1 "valid" "/retry/cancel" "R2RetryCancel"

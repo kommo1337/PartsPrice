@@ -1,0 +1,17 @@
+Working directory: C:\PartsPrice
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\PartsPrice\scripts\verify-release.ps1 -ArtifactName r2-t05 -VerifyExisting
+
+C:\PartsPrice\artifacts\r2-t05\PartsPrice.exe --r2-t01-t04 C:\PartsPrice\PartsPrice-docs\checks\evidence\R2-T05\selftest
+
+C:\PartsPrice\artifacts\r2-t05\PartsPrice.exe --r2-t02-deadline
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\PartsPrice\scripts\verify-network.ps1 -ArtifactName r2-t05 -IncludeR2
+
+"C:\Users\Лиза Блинова\AppData\Local\Programs\Python\Python314\python.exe" C:\PartsPrice\scripts\verify-r1-commercial.py --exe C:\PartsPrice\artifacts\r2-t05\PartsPrice.exe --reference C:\PartsPrice\PartsPrice-docs\sklad.db --v1-database C:\PartsPrice\artifacts\r1-t03\migration-v1-final\v1-upgrade\backups\pre-migration-v1-1797195532780-8928-1.db --v2-database C:\PartsPrice\artifacts\r1-t03\migration-v2-final\v2-upgrade\backups\pre-migration-v2-1797195534382-4648-1.db --v3-database C:\PartsPrice\artifacts\r1-t03\migration-v2-final\v2-upgrade\partsprice.db --previous-exe C:\PartsPrice\artifacts\r1-t04-t07\PartsPrice.exe --pdf-tools C:\PartsPrice\artifacts\pdf-tools --include-ops --output C:\PartsPrice\PartsPrice-docs\checks\evidence\R2-T05\commercial
+
+"C:\Users\Лиза Блинова\AppData\Local\Programs\Python\Python314\python.exe" C:\PartsPrice\scripts\verify-ui-smoke.py --exe C:\PartsPrice\artifacts\r2-t05\PartsPrice.exe --fixture R2-T01= --fixture R2-T02= --fixture R2-T03= --fixture R2-T04= --fixture R2-T05= --output C:\PartsPrice\PartsPrice-docs\checks\evidence\R2-T05\ui-smoke
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\PartsPrice\scripts\check-quality.ps1
+
+"C:\Users\Лиза Блинова\AppData\Local\Programs\Python\Python314\python.exe" C:\PartsPrice\PartsPrice-docs\checks\check_docs.py

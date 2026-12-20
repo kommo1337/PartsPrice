@@ -47,8 +47,10 @@ def main():
     parser.add_argument("--v3-database", type=Path, required=True)
     parser.add_argument("--previous-exe", type=Path, default=ROOT / "artifacts/r1-t04-t07/PartsPrice.exe")
     parser.add_argument("--pdf-tools", type=Path, default=ROOT / "artifacts/pdf-tools")
-    parser.add_argument("--artifact-name", default="r2-t01-t04")
+    parser.add_argument("--artifact-name", default="r2-t05")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--autorus-evidence", type=Path)
+    parser.add_argument("--rossko-evidence", type=Path)
     args = parser.parse_args()
     exe = args.exe.resolve()
     output = args.output.resolve()
@@ -102,9 +104,10 @@ def main():
         run("pe", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SCRIPTS / "verify-release.ps1", "-ArtifactName", args.artifact_name, "-VerifyExisting"], 300)
         r2 = json.loads(run("r2-selftest", [exe, "--r2-t01-t04", output / "selftest"], 120, measure=True))
         run("r2-deadline", [exe, "--r2-t02-deadline"], 30)
+        ui_input = json.loads(run("ui-input", [sys.executable, SCRIPTS / "verify-ui-input.py", "--exe", exe, "--output", output / "ui-input-data", "--report", output / "ui-input-report.json"], 60))
         run("network", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SCRIPTS / "verify-network.ps1", "-ArtifactName", args.artifact_name, "-IncludeR2"], 300)
         run("commercial", [sys.executable, SCRIPTS / "verify-r1-commercial.py", "--exe", exe, "--reference", args.reference.resolve(), "--v1-database", args.v1_database.resolve(), "--v2-database", args.v2_database.resolve(), "--v3-database", args.v3_database.resolve(), "--previous-exe", args.previous_exe.resolve(), "--pdf-tools", args.pdf_tools.resolve(), "--include-ops", "--output", output / "commercial"], 900)
-        run("ui-smoke", [sys.executable, SCRIPTS / "verify-ui-smoke.py", "--exe", exe, *(item for task in ("R2-T01", "R2-T02", "R2-T03", "R2-T04") for item in ("--fixture", f"{task}=")), "--output", output / "ui-smoke"], 120)
+        run("ui-smoke", [sys.executable, SCRIPTS / "verify-ui-smoke.py", "--exe", exe, *(item for task in ("R2-T01", "R2-T02", "R2-T03", "R2-T04", "R2-T05", "R2-T06-AUTORUS", "R2-T06-ROSSKO") for item in ("--fixture", f"{task}=")), "--output", output / "ui-smoke"], 120)
         run("quality", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SCRIPTS / "check-quality.ps1"], 600)
         artifact = ROOT / "artifacts" / args.artifact_name
         pe = json.loads((artifact / "pe-report.json").read_text(encoding="utf-8-sig"))
@@ -116,19 +119,80 @@ def main():
             raise AssertionError("PE identity or 3 MiB limit differs")
         if not reproducibility.get("match") or not network.get("certificate_trust_removed") or network["status"] != "PASS":
             raise AssertionError("Reproducibility/network trust cleanup is not PASS")
-        expected_r2 = {"R2 GET body and Content-Type", "R2 read-only POST body and Content-Type", "R2 Content-Type rejected", "R2 access is not empty success", "R2 three attempts maximum", "R2 WinHTTP cancellation", "R2 Retry-After cancellation"}
+        expected_r2 = {"R2 GET body and Content-Type", "R2 read-only POST body and Content-Type", "R2 Content-Type rejected", "R2 access is not empty success", "R2 three attempts maximum", "Autorus 503 not retried", "R2 WinHTTP cancellation", "R2 Retry-After cancellation"}
         actual_r2 = {case["name"] for case in network["cases"] if case["pass"]}
         if not expected_r2.issubset(actual_r2):
             raise AssertionError("R2 transport cases are incomplete")
-        if r2["status"] != "PASS" or r2["external_supplier_calls"] != 0:
+        if r2["status"] != "PASS" or r2["external_supplier_calls"] != 0 or not r2.get("autorus", {}).get("mapping") or not r2.get("rossko", {}).get("mapping"):
             raise AssertionError("R2 offline selftest failed or called a supplier")
+        if ui_input["status"] != "PASS" or ui_input["after_recent"]["limit"] < 52_000 or ui_input["actual_text"] != "620316600;1":
+            raise AssertionError("Native editor limit regression after short recent request")
         if commercial["status"] != "PASS" or commercial["mvp"]["network_calls"] != 0 or commercial["ops"]["network_calls"] != 0 or not commercial["source_unchanged"]:
             raise AssertionError("Local MVP regression or source immutability failed")
-        if smoke["status"] != "PASS" or len(smoke["results"]) != 4:
-            raise AssertionError("Four create-close UI smoke checks are not PASS")
+        if smoke["status"] != "PASS" or len(smoke["results"]) != 7:
+            raise AssertionError("Seven create-close UI smoke checks are not PASS")
+        autorus_real = None
+        if args.autorus_evidence:
+            source = args.autorus_evidence.resolve()
+            autorus_real = json.loads(source.read_text(encoding="utf-8-sig"))
+            if (
+                autorus_real.get("status") != "PASS"
+                or autorus_real.get("executable", {}).get("sha256") != pe["exe"]["sha256"]
+                or autorus_real.get("query_brand") != "LUK"
+                or autorus_real.get("query_number") != "620316600"
+                or not autorus_real.get("search_exact")
+                or not autorus_real.get("selection_required")
+                or autorus_real.get("logical_operations") != 3
+                or autorus_real.get("network_calls") != 3
+                or autorus_real.get("retries") != 0
+                or autorus_real.get("redirects") != 0
+                or autorus_real.get("secret_stored")
+                or autorus_real.get("personal_data_stored")
+                or autorus_real.get("raw_response_stored")
+                or autorus_real.get("row_count") != len(autorus_real.get("rows", []))
+                or not autorus_real.get("rows")
+                or any(row.get("brand") != "LUK" or row.get("currency") != "RUB" or row.get("basis") != "PER_UNIT" for row in autorus_real["rows"])
+            ):
+                raise AssertionError("Autorus real AT-72 evidence is invalid")
+            if len(autorus_real.get("calls", [])) != 3 or sum(call["requests"] for call in autorus_real["calls"]) != 3:
+                raise AssertionError("Autorus real call counters differ")
+            shutil.copyfile(source, output / "autorus-real.json")
+        rossko_real = None
+        if args.rossko_evidence:
+            source = args.rossko_evidence.resolve()
+            rossko_real = json.loads(source.read_text(encoding="utf-8-sig"))
+            if (
+                rossko_real.get("status") != "PASS"
+                or rossko_real.get("executable", {}).get("sha256") != pe["exe"]["sha256"]
+                or rossko_real.get("query_number") != "FB3119"
+                or rossko_real.get("delivery_id") != "000000002"
+                or rossko_real.get("address_id") != "254889"
+                or not rossko_real.get("search_exact")
+                or not rossko_real.get("direct_analogs")
+                or rossko_real.get("search_analog_number")
+                or rossko_real.get("nested_crosses_expanded")
+                or rossko_real.get("logical_operations") != 2
+                or rossko_real.get("network_calls") != 2
+                or rossko_real.get("retries") != 0
+                or rossko_real.get("redirects") != 0
+                or rossko_real.get("secret_stored")
+                or rossko_real.get("personal_data_stored")
+                or rossko_real.get("raw_response_stored")
+                or rossko_real.get("row_count") != len(rossko_real.get("rows", []))
+                or rossko_real.get("link_count") != len(rossko_real.get("links", []))
+                or not rossko_real.get("rows")
+                or not rossko_real.get("links")
+                or any(link.get("reversible") or link.get("relation_type") != "UNKNOWN" for link in rossko_real["links"])
+            ):
+                raise AssertionError("Rossko real AT-72 evidence is invalid")
+            if len(rossko_real.get("calls", [])) != 2 or sum(call["requests"] for call in rossko_real["calls"]) != 2:
+                raise AssertionError("Rossko real call counters differ")
+            shutil.copyfile(source, output / "rossko-real.json")
         for source in ("pe-report.json", "reproducibility.json", "cargo-metadata.json", "cargo-features.txt", "pe-headers.txt", "pe-imports.txt", "network-report.json"):
             shutil.copyfile(artifact / source, output / source)
         at = {}
+        for number in (4, 5, 8):
+            at[f"AT-{number:02d}"] = {"status": "AUTO_PASS", "scope": "deterministic direct analog mock, fan-out limits and exact raw dedup", "user_ui": "NOT_RUN"}
         for number in (17, 18, 19, 20, 21):
             at[f"AT-{number:02d}"] = {"status": "AUTO_PASS", "scope": "deterministic coordinator mock and local model", "user_ui": "NOT_RUN"}
         for number in (22, 23, 24, 25, 26):
@@ -138,17 +202,28 @@ def main():
         for number in (64, 65, 66):
             at[f"AT-{number:02d}"] = {"status": "FINAL_BENCHMARK_NOT_RUN", "reason": "финальный release и физический HDD-стенд в конце разработки"}
         at["AT-67"] = {"status": "AUTO_PASS", "evidence": "pe-report.json"}
-        at["AT-68"] = {"status": "USER_UI_NOT_RUN", "scope": "новый Ctrl+R и обход источников"}
-        at["AT-69"] = {"status": "USER_UI_NOT_RUN", "scope": "экран источников и DPI"}
+        at["AT-68"] = {"status": "USER_UI_NOT_RUN", "scope": "Ctrl+R, обход источников и UI-022 выбор бренда LUK/INA до offers"}
+        at["AT-69"] = {"status": "USER_UI_NOT_RUN", "scope": "экран источников, выбор бренда и DPI"}
         at["AT-71"] = {"status": "AUTO_PASS", "evidence": "commercial/r1-commercial-report.json"}
         at["AT-73"] = {"status": "AUTO_PASS", "evidence": ["r2-selftest.stdout.txt", "network-report.json", "ui-smoke/ui-smoke-report.json"], "user_ui": "NOT_RUN"}
-        at["AT-72"] = {"status": "NOT_APPLICABLE", "suppliers": {name: "доступ и VERIFIED passport отсутствуют; mock не засчитан" for name in ("Rossko", "АвтоРусь", "Armtek")}}
+        at["AT-72"] = {
+            "status": "AUTO_PASS" if autorus_real and rossko_real else "PARTIAL_REAL_AT72",
+            "suppliers": {
+                "АвтоРусь": "AUTO_PASS через production adapter: profile → brands → LUK selection → offers" if autorus_real else "production adapter AT-72 для этого PE NOT_RUN",
+                "Rossko": "AUTO_PASS через production adapter: checkout → number-only search → direct crosses" if rossko_real else "предварительный probe PASS; production adapter AT-72 для этого PE NOT_RUN",
+                "Armtek": "NOT_APPLICABLE: доступ и VERIFIED passport отсутствуют",
+            },
+            "evidence": [name for name, present in (("autorus-real.json", autorus_real), ("rossko-real.json", rossko_real)) if present],
+        }
         report = {
             "status": "AUTO_PENDING_DOCUMENTATION",
-            "tasks": {"R2-T01": "IMPLEMENTED", "R2-T02": "IMPLEMENTED", "R2-T03": "IMPLEMENTED", "R2-T04": "IMPLEMENTED"},
+            "tasks": {"R2-T01": "IMPLEMENTED", "R2-T02": "IMPLEMENTED", "R2-T03": "IMPLEMENTED", "R2-T04": "IMPLEMENTED", "R2-T05": "IMPLEMENTED", "R2-T06": "IMPLEMENTED" if autorus_real and rossko_real else "IN_PROGRESS", "R2-T06/Autorus": "IMPLEMENTED" if autorus_real else "IN_PROGRESS", "R2-T06/Rossko": "IMPLEMENTED" if rossko_real else "IN_PROGRESS"},
             "exe": pe["exe"],
             "reproducibility": reproducibility,
             "r2_selftest": r2,
+            "ui_input": ui_input,
+            "autorus_real": None if not autorus_real else {"status": "PASS", "query": "LUK 620316600", "row_count": autorus_real["row_count"], "network_calls": autorus_real["network_calls"], "retries": autorus_real["retries"], "redirects": autorus_real["redirects"], "selection_required": autorus_real["selection_required"], "evidence": "autorus-real.json"},
+            "rossko_real": None if not rossko_real else {"status": "PASS", "query": "FB3119", "row_count": rossko_real["row_count"], "link_count": rossko_real["link_count"], "network_calls": rossko_real["network_calls"], "retries": rossko_real["retries"], "redirects": rossko_real["redirects"], "evidence": "rossko-real.json"},
             "network": {"status": network["status"], "cases": network["cases"], "private_bytes_peak_sampled": network["private_bytes_peak_sampled"], "trust_removed": network["certificate_trust_removed"], "server": network["server"]},
             "local_regression": {"status": commercial["status"], "schema": commercial["mvp"]["schema"], "tables": commercial["mvp"]["tables"], "source_unchanged": commercial["source_unchanged"], "offline_network_calls": {"mvp": commercial["mvp"]["network_calls"], "ops": commercial["ops"]["network_calls"]}},
             "ui_smoke": {"status": smoke["status"], "scope": smoke["scope"], "tasks": [result["task"] for result in smoke["results"]]},

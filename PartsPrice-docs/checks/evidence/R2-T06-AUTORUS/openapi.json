@@ -1,0 +1,1633 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "ARUS API",
+        "description": "\n## 1. Введение\n\nГруппа компаний «Авторусь» предоставляет корпоративным клиентам программный доступ к своим сервисам через публичное REST API. Данный интерфейс предназначен для создания интегрированных решений, позволяющих автоматизировать бизнес-процессы, такие как получение актуальных данных о товарах и формирование заказов.\n\n**Основные возможности API включают:**\n\n- **Получение актуальных остатков и цен:** Доступ к реальной информации о наличии товаров на складах и их стоимости.\n- **Автоматизация формирования заказов:** Интеграция процесса заказа в Ваши внутренние системы.\n- **Просмотр истории заказов:** Получение информации о статусах и деталях текущих заказов, еще не перенесенных в архив.\n\n## 2. Базовые принципы работы с API\n\n- **RESTful архитектура:** API следует принципам REST. Для взаимодействия используются методы GET и POST.\n- **Формат данных:** Данные запросов и ответов передаются в формате JSON.\n- **Аутентификация:** Для доступа к API используется Bearer Token-аутентификация. Полученный токен должен передаваться в заголовке каждого запроса.\n- **Безопасность:** Все взаимодействия с API происходят через защищенный протокол HTTPS.\n- **Статус-коды:** API использует стандартные HTTP-статус коды для информирования о результатах обработки запросов.\n\n## 3. Требования к использованию и получение доступа\n\n- **Условие доступа:** Для подключения API необходимо обратиться к Вашему персональному менеджеру.\n- **Получение токена:** После предоставления доступа в профиле клиента будет активирован раздел «Настройки API», где можно сгенерировать ключ доступа (токен).\n\n## 4. Процесс создания токена и управления им\n\nДля работы с API необходим ключ доступа (токен). Получить и управлять им можно через личный кабинет корпоративного клиента на сайте.\n\n**Шаги для получения токена:**\n\n1. Авторизуйтесь в личном кабинете корпоративного клиента на сайте.\n2. Перейдите в профиль и найдите блок «Настройки API» (расположен в нижней части страницы).\n3. Нажмите кнопку «Сгенерировать».\n\n**Важные предупреждения:**\n\n- **Единственный активный токен:** Одна учетная запись может иметь только один активный токен. Если ранее был сгенерирован токен, нажатие кнопки «Сгенерировать» перезапишет старый ключ. После перезаписи предыдущий токен немедленно становится недействительным, и его невозможно восстановить. Все интеграции, использующие старый ключ, перестанут работать.\n- **Однократное отображение:** Новый токен отображается в открытом виде только один раз - непосредственно после генерации. Система не хранит его в видимом виде.\n- **При утере:** В случае утери токена необходимо создать новый, следуя указанной процедуре, и обновить его во всех интеграциях.\n\n## 5. Авторизация\n\nДля авторизации в API необходимо включить в заголовок каждого запроса Ваш токен доступа.\n\n- **Параметр:** Authorization\n- **Значение:** Bearer <your_api_token>\n\n**Пример заголовка:**\n\n<pre><code>headers={'Authorization': 'Bearer f0PSQEXV*****wITreZch207f8655'}</code></pre>\n\nТокен действует бессрочно до момента его перевыпуска.\n\n## 6. Лимиты и ограничения\n\n- **Лимиты запросов:** Для каждого клиента установлены лимиты на количество запросов в секунду, час и сутки. Актуальные значения лимитов и текущий остаток запросов отображаются в профиле в личном кабинете.\n- **Ограничение на количество товаров:** Если в ответе на запрос содержится более 100 наименований товаров, будут возвращены данные только по первым 100 позициям.\n\n## 7. Справочная информация по взаимодействию с API\n\nВсе атрибуты тел запросов и структур ответов приведены в разделе **Schemas** в нижней части документации: откройте нужную модель (например, `OrderCreateRequest`, `OfferResource`, `OrderResource`) - там перечислены поля, типы и пояснения. Имена схем совпадают с объектами, на которые ссылаются операции в блоке **Request body** и **Responses**.\n\n### Рекомендуемая последовательность интеграции\n\n1. **`GET /papi/v1/profile/me`** - проверить действительность токена и получить основные реквизиты пользователя API.\n\n2. **`GET /papi/v1/profile/clients`** - получить доступных клиентов и контрагентов текущего пользователя.\n   - `data.*.uuid` - это уникальный идентификатор клиента. **Значение этого поля необходимо указывать как `clientUuid` в последующих запросах (например, при оформлении заказа).** Клиент содержит в себе адрес доставки, интервалы доставки и плательщиков.\n   - `data.*.contractors.*.uuid` - это уникальный идентификатор плательщика. **Значение этого поля необходимо указывать как `contractorUuid` в последующих запросах (например, при оформлении заказа).**\n\n3. **`GET /papi/v1/order/options`** - получить допустимые **`deliveryId`**, **`paymentId`** и перечень точек самовывоза: идентификатор точки - **ключ** объекта `data.deliveries.<тип>.stores`.\n\n4.  **`POST /papi/v1/product/offers`** - получить \"предложения\" по товару, каждое предложение содержит в себе код поставщика, цену, данные о товаре, количество и кратность. Для каждой строки заказа сохраните **`price`**, **`priceListUuid`**, **`brand`**, **`partNumber`** из выбранной строки `offers`. При необходимости уточнения данных по бренду и артикулу можно обратиться к методу **`POST /papi/v1/product/brands`**.\n\n5. **`POST /papi/v1/product/delivery/intervals`** - для оформления заказа с доставкой нужно получить доступные интервалы: передайте **`clientUuid`** с шага 2 и товары с их **`priceListUuid`**, из соответствующего предложения; из ответа можно взять дату и интервал времени для полей **`deliveryDate`**, **`deliveryTimeFrom`**, **`deliveryTimeTo`** в заказе.\n\n6. **`POST /papi/v1/order/create`** - создание заказа с обязательными полями из шагов 2–5. Значения **`price`** и **`priceListUuid`** в каждой позиции **`products`** должны **совпадать** с выбранной строкой из шага 4.\n\n7. **Контроль после оформления:**\n   - **`POST /papi/v1/order/list`** - список заказов и их номера (`number`), пагинация через `page` и `limit`;\n   - **`POST /papi/v1/order/read`** - подробности одного заказа по **`number`** (ровно 9 символов);\n   - **`POST /papi/v1/order/states`** - актуальные статусы сразу по нескольким номерам из списка.\n\n# Ошибки\n\nВ некоторых случаях можно столкнуться со следующими ошибками:\n\n| HTTP | Условие | Тело |\n|------|---------|------|\n| 401 | Нет или неверный Bearer-токен | `{\"message\":\"Пользователь не авторизован\"}` |\n| 404 | Нет данных по запросу или метода не существует | `{\"message\":\"Записей не найдено\"}` |\n| 405 | Метод не поддерживается | `{\"message\":\"Записей не найдено\"}` |\n| 422 | Ошибка валидации полей | `{\"message\":\"Ошибка валидации\",\"errors\":{ … }}` |\n| 429 | Превышен лимит | `{\"message\":\"Слишком много запросов\"}`\n| 500 | Ошибка сервера | `{\"message\":\"Server Error\"}`\n\n#### UPD: 2026-10-07\nВ методе **`/papi/v1/order/create`**, добавлен параметр **ignoreErrors** - Признак создания заказа даже при ошибках в позициях\n",
+        "contact": {
+            "name": "API Support",
+            "email": "support@autorus.ru"
+        },
+        "license": {
+            "name": "Группа компаний «АВТОРУСЬ»",
+            "url": "https://www.autorus.ru"
+        },
+        "version": "v1"
+    },
+    "servers": [
+        {
+            "url": "https://public.api.autorus.ru"
+        }
+    ],
+    "paths": {
+        "/papi/v1/order/create": {
+            "post": {
+                "tags": [
+                    "order"
+                ],
+                "summary": "Создание заказа",
+                "description": "Создание заказа\n    \n\nПоля `price` и `priceListUuid` каждого товара должны совпадать с выбранной строкой из ответа `/papi/v1/product/offers` для соответствующего товара.\n    \n\nИдентификаторы клиента и контрагента берутся из `GET /papi/v1/profile/clients`, параметры доставки и оплаты, а также список магазинов - из `GET /papi/v1/order/options`. Поля строк товаров должны соответствовать выбранным строкам из `POST /papi/v1/product/offers`.\n    \n\nПри отсутствии полей `deliveryDate`, `deliveryTimeFrom` и `deliveryTimeTo` будет выбран ближайший интервал (доставка как можно быстрее).\n    \n\n**Примечание: самовывоз со склада 15 невозможен.**",
+                "operationId": "48bacd677ec51b3358ef0c30b15c0ce1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderCreateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/order/list": {
+            "post": {
+                "tags": [
+                    "order"
+                ],
+                "summary": "Получение всех заказов для текущего пользователя",
+                "description": "Возвращает информацию о всех заказах с пагинацией.",
+                "operationId": "f82507a26a9f1615fc280ba8a88f9898",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Номер страницы",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Количество результатов на странице",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "description": "Список заказов",
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/OrderResource"
+                                            }
+                                        },
+                                        "meta": {
+                                            "description": "Метаданные ответа",
+                                            "properties": {
+                                                "pagination": {
+                                                    "$ref": "#/components/schemas/Pagination"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/order/options": {
+            "get": {
+                "tags": [
+                    "order"
+                ],
+                "summary": "Получение данных о вариантах доставки, оплаты и списке магазинов",
+                "description": "Возвращает варианты доставки, оплаты и список магазинов. Идентификаторы собственных магазинов/складов самовывоза содержатся в **ключах** объекта `data.deliveries.*.stores` (в узле - только `name` и `address`).",
+                "operationId": "69e5d22fb579859e5cfdf877eddab2a1",
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "properties": {
+                                                "deliveries": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "payments": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "stores": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "name": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "address": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "type": "object"
+                                                                }
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "payments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object",
+                                            "example": {
+                                                "deliveries": {
+                                                    "1": {
+                                                        "name": "Самовывоз",
+                                                        "payments": [
+                                                            3,
+                                                            4
+                                                        ],
+                                                        "stores": {
+                                                            "15": {
+                                                                "name": "АВТОРУСЬ Центральный склад",
+                                                                "address": "Ясенево"
+                                                            }
+                                                        }
+                                                    },
+                                                    "2": {
+                                                        "name": "Доставка",
+                                                        "payments": [
+                                                            3,
+                                                            4
+                                                        ]
+                                                    }
+                                                },
+                                                "payments": {
+                                                    "3": "Оплата наличными",
+                                                    "4": "Оплата по счету"
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/order/read": {
+            "post": {
+                "tags": [
+                    "order"
+                ],
+                "summary": "Получение всех данных о заказе",
+                "description": "Возвращает данные по одному заказу. Номер заказа можно получить из списка номеров от `POST /order/list` (`data.number`).",
+                "operationId": "d32ec6ccd6ef43ce47140a97d4fbb196",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderReadRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrderResource"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/order/states": {
+            "post": {
+                "tags": [
+                    "order"
+                ],
+                "summary": "Получение состояний заказов по номерам для текущего пользователя",
+                "description": "Возвращает информацию по нескольким заказам.",
+                "operationId": "1bf39c9c615bcfecda4835f685358916",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderStatesRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "description": "Список состояния заказов",
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/OrderStatesResource"
+                                            }
+                                        },
+                                        "meta": {
+                                            "description": "Метаданные ответа",
+                                            "properties": {
+                                                "pagination": {
+                                                    "$ref": "#/components/schemas/Pagination"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/product/brands": {
+            "post": {
+                "tags": [
+                    "product"
+                ],
+                "summary": "Получение производителей по артикулу",
+                "description": "Возвращает производителей по артикулу.",
+                "operationId": "88c26c333c6601c21ac02f9a439c7c92",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BrandRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/BrandResource"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "brand": "TRW",
+                                            "partNumber": "GDB1550",
+                                            "partNumberOriginal": "GDB1550",
+                                            "title": "Колодки передние AD VW SEAT SKODA PA 03->06 TRW GDB1550"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/product/delivery/intervals": {
+            "post": {
+                "tags": [
+                    "product"
+                ],
+                "summary": "Получение ближайшего доступного интервала доставки/готовности к самовывозу",
+                "description": "Возвращает ближайший доступный интервал доставки/готовности к самовывозу. Требует согласованности с выбранным предложением из `POST /product/offers` и клиентом из `GET /profile/clients`. Интервалы рассчитываются внутренней логикой сервера — формула расчёта не является частью контракта API.",
+                "operationId": "4e3f1ec227e37802ea7bf38b63b5152e",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductDeliveryIntervalsRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/DeliveryIntervalCollectionResource"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/product/offers": {
+            "post": {
+                "tags": [
+                    "product"
+                ],
+                "summary": "Получить предложения по товарам",
+                "description": "Возвращает предложения по товарам.\n    \n\nПоле `filter.partnerOffers` позволяет отфильтровать предложения: отсутствие данного поля или значение `null` покажет все предложения, `true` покажет предложения только поставщиков (заказ под заказ), `false` покажет только наличие на складах АВТОРУСЬ.\n    \nПоле `filter.priceListUuids` позволяет фильтровать предложения по номеру склада АВТОРУСЬ.\n    \nПримечание: фильтры комбинируются.",
+                "operationId": "a64f85b15768244c274be162924ab7e6",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductOffersRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/ProductResource"
+                                                    }
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "KEY_NAME": {
+                                                            "$ref": "#/components/schemas/ProductResource"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "data": {
+                                        "1": {
+                                            "brand": "TRW",
+                                            "partNumber": "GDB1550",
+                                            "title": "Колодки передние AD VW SEAT SKODA PA 03->06 TRW GDB1550",
+                                            "tax": "20",
+                                            "offers": [
+                                                {
+                                                    "price": 3448.23,
+                                                    "quantity": 2,
+                                                    "availableInHours": 120,
+                                                    "multiplicity": 1,
+                                                    "returnable": true,
+                                                    "unit": "шт.",
+                                                    "priceListUuid": "129",
+                                                    "warehouse": "АВТОРУСЬ Центральный склад"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/profile/clients": {
+            "get": {
+                "tags": [
+                    "profile"
+                ],
+                "summary": "Получение клиентов для текущего пользователя",
+                "description": "Возвращает клиентов для текущего пользователя. Клиент содержит в себе интервалы доставки, адрес, контрагентов (данные о плательщиках) пользователя и информацию о кредитном лимите. У одного пользователя может быть несколько \"клиентов\".",
+                "operationId": "6aa81c2ca1f62fe2d66fee741ee90307",
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ClientResource"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/papi/v1/profile/me": {
+            "get": {
+                "tags": [
+                    "profile"
+                ],
+                "summary": "Получить текущего пользователя",
+                "description": "Возвращает информацию о текущем аутентифицированном пользователе.",
+                "operationId": "334739525b55ac3e3538c6607099ff81",
+                "responses": {
+                    "200": {
+                        "description": "Успешно",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ProfileResource"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Pagination": {
+                "description": "Параметры постраничной выборки во вложенном объекте `pagination`.",
+                "required": [
+                    "total",
+                    "page",
+                    "limit"
+                ],
+                "properties": {
+                    "total": {
+                        "description": "Общее количество элементов в выборке.",
+                        "type": "integer",
+                        "example": 255
+                    },
+                    "page": {
+                        "description": "Номер текущей страницы.",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "limit": {
+                        "description": "Максимальное число элементов на странице.",
+                        "type": "integer",
+                        "example": 100
+                    }
+                },
+                "type": "object"
+            },
+            "OrderCreateRequest": {
+                "required": [
+                    "clientUuid",
+                    "contractorUuid",
+                    "paymentId",
+                    "deliveryId",
+                    "slippage",
+                    "products"
+                ],
+                "properties": {
+                    "test": {
+                        "description": "Признак тестового заказа",
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "ignoreErrors": {
+                        "description": "Признак игнорирования ошибок при создании заказа",
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "clientUuid": {
+                        "description": "UUID партнёра",
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "739cb611-4ae7-11e7-a184-9c8e89fbf56a"
+                    },
+                    "contractorUuid": {
+                        "description": "UUID контрагента",
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "739cb611-4ae7-11e7-a184-9c8e89fbf56a"
+                    },
+                    "paymentId": {
+                        "description": "ID типа оплаты",
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "deliveryId": {
+                        "description": "ID типа доставки",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "deliveryStoreId": {
+                        "description": "Идентификатор склада получения заказа",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "deliveryDate": {
+                        "description": "Дата доставки",
+                        "type": "string",
+                        "format": "Y-m-d",
+                        "example": "2025-11-09"
+                    },
+                    "deliveryTimeFrom": {
+                        "description": "Время начала интервала доставки",
+                        "type": "string",
+                        "format": "H:i",
+                        "example": "11:20"
+                    },
+                    "deliveryTimeTo": {
+                        "description": "Время окончания интервала доставки",
+                        "type": "string",
+                        "format": "H:i",
+                        "example": "13:10"
+                    },
+                    "deliveryComment": {
+                        "description": "Комментарий к доставке",
+                        "type": "string",
+                        "maxLength": 60,
+                        "example": ""
+                    },
+                    "comment": {
+                        "description": "Комментарий",
+                        "type": "string",
+                        "maxLength": 30,
+                        "example": ""
+                    },
+                    "slippage": {
+                        "description": "Допустимая в процентах разница между ожидаемой и фактической ценой исполнения заказа",
+                        "type": "integer",
+                        "maximum": 100,
+                        "minimum": 0,
+                        "example": 1
+                    },
+                    "orderByParts": {
+                        "description": "Заказ по частям",
+                        "type": "boolean"
+                    },
+                    "products": {
+                        "description": "Товары",
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "brand",
+                                "partNumber",
+                                "price",
+                                "priceListUuid"
+                            ],
+                            "properties": {
+                                "brand": {
+                                    "description": "Бренд",
+                                    "type": "string",
+                                    "maxLength": 100,
+                                    "example": "TRW"
+                                },
+                                "partNumber": {
+                                    "description": "Артикул",
+                                    "type": "string",
+                                    "maxLength": 100,
+                                    "example": "GDB1550"
+                                },
+                                "price": {
+                                    "description": "Цена",
+                                    "type": "number",
+                                    "format": "float",
+                                    "example": 10000
+                                },
+                                "quantity": {
+                                    "description": "Количество",
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "example": 10
+                                },
+                                "priceListUuid": {
+                                    "description": "ID прайс-листа",
+                                    "type": "string",
+                                    "example": "8"
+                                },
+                                "comment": {
+                                    "description": "Комментарий",
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "maxLength": 100,
+                                    "example": "Комментарий к позиции"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "additional": {
+                        "description": "Пользовательские данные",
+                        "properties": {
+                            "number": {
+                                "description": "Пользовательский номер заказа",
+                                "type": "string",
+                                "maxLength": 100,
+                                "example": ""
+                            },
+                            "comment": {
+                                "description": "Пользовательский комментарий",
+                                "type": "string",
+                                "maxLength": 255,
+                                "example": ""
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "OrderReadRequest": {
+                "required": [
+                    "number"
+                ],
+                "properties": {
+                    "number": {
+                        "description": "Номер заказа",
+                        "type": "string",
+                        "maxLength": 9,
+                        "minLength": 9,
+                        "example": "000000001"
+                    }
+                },
+                "type": "object"
+            },
+            "OrderStatesRequest": {
+                "required": [
+                    "numbers"
+                ],
+                "properties": {
+                    "numbers": {
+                        "description": "Номера заказов",
+                        "type": "array",
+                        "items": {},
+                        "example": [
+                            "000000001"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "BrandRequest": {
+                "required": [
+                    "partNumber"
+                ],
+                "properties": {
+                    "partNumber": {
+                        "description": "Артикул товара",
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "example": {
+                    "partNumber": "gdb1550"
+                }
+            },
+            "ProductDeliveryIntervalsRequest": {
+                "required": [
+                    "products"
+                ],
+                "properties": {
+                    "products": {
+                        "description": "Массив запрашиваемых товаров",
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "brand",
+                                "partNumber",
+                                "quantity",
+                                "priceListUuid"
+                            ],
+                            "properties": {
+                                "brand": {
+                                    "description": "Название бренда",
+                                    "type": "string",
+                                    "maxLength": 100
+                                },
+                                "partNumber": {
+                                    "description": "Артикул товара",
+                                    "type": "string",
+                                    "maxLength": 100
+                                },
+                                "quantity": {
+                                    "description": "Количество товара",
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "priceListUuid": {
+                                    "description": "Идентификатор прайс-листа",
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "clientUuid": {
+                        "description": "Идентификатор магазина",
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object",
+                "example": {
+                    "products": [
+                        {
+                            "brand": "trw_moto",
+                            "partNumber": "gdb1550",
+                            "quantity": "1",
+                            "priceListUuid": "25"
+                        },
+                        {
+                            "brand": "TRW",
+                            "partNumber": "GDB1553",
+                            "quantity": "1",
+                            "priceListUuid": "25"
+                        }
+                    ],
+                    "clientUuid": "7da05072-6539-11e2-8d57-9c8e99fbf56a"
+                }
+            },
+            "ProductOffersRequest": {
+                "required": [
+                    "products"
+                ],
+                "properties": {
+                    "products": {
+                        "description": "Массив (объект с ключами) запрашиваемых товаров, пары бренд/артикул",
+                        "anyOf": [
+                            {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "brand",
+                                        "partNumber"
+                                    ],
+                                    "properties": {
+                                        "brand": {
+                                            "description": "Название бренда",
+                                            "type": "string",
+                                            "maxLength": 100
+                                        },
+                                        "partNumber": {
+                                            "description": "Артикул товара",
+                                            "type": "string",
+                                            "maxLength": 100
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            },
+                            {
+                                "properties": {
+                                    "KEY_NAME": {
+                                        "required": [
+                                            "brand",
+                                            "partNumber"
+                                        ],
+                                        "properties": {
+                                            "brand": {
+                                                "description": "Название бренда",
+                                                "type": "string",
+                                                "maxLength": 100
+                                            },
+                                            "partNumber": {
+                                                "description": "Артикул товара",
+                                                "type": "string",
+                                                "maxLength": 100
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        ]
+                    },
+                    "filter": {
+                        "properties": {
+                            "partnerOffers": {
+                                "description": "Фильтрация предложений: `true` - показывать предложения только поставщиков (заказ под заказ), `false` - только наше наличие (АВТОРУСЬ), `null` - показывать все",
+                                "type": "boolean"
+                            },
+                            "priceListUuids": {
+                                "description": "Фильтрация предложений по идентификатору прайс-листа",
+                                "type": "array",
+                                "items": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object",
+                "example": {
+                    "products": {
+                        "1": {
+                            "brand": "trw_moto",
+                            "partNumber": "gdb1550"
+                        },
+                        "2": {
+                            "brand": "TRW",
+                            "partNumber": "GDB1553"
+                        }
+                    },
+                    "filter": {
+                        "partnerOffers": true,
+                        "priceListUuids": [
+                            "15"
+                        ]
+                    }
+                }
+            },
+            "OrderResource": {
+                "description": "Данные заказа",
+                "properties": {
+                    "number": {
+                        "description": "Номер заказа",
+                        "type": "integer"
+                    },
+                    "datetime": {
+                        "description": "Дата и время",
+                        "type": "string",
+                        "format": "Y-m-d H:i"
+                    },
+                    "status": {
+                        "description": "Статус",
+                        "type": "string"
+                    },
+                    "total": {
+                        "description": "Общая стоимость",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "comment": {
+                        "description": "Комментарий",
+                        "type": "string"
+                    },
+                    "delivery": {
+                        "description": "Опции доставки",
+                        "properties": {
+                            "method": {
+                                "description": "Метод",
+                                "type": "string"
+                            },
+                            "store": {
+                                "description": "Магазин доставки",
+                                "type": "string"
+                            },
+                            "address": {
+                                "description": "Адрес доставки",
+                                "type": "string"
+                            },
+                            "date": {
+                                "description": "Дата доставки",
+                                "type": "string",
+                                "format": "Y-m-d"
+                            },
+                            "timeFrom": {
+                                "description": "Время доставки",
+                                "type": "string",
+                                "format": "H:i"
+                            },
+                            "timeTo": {
+                                "description": "Время доставки",
+                                "type": "string",
+                                "format": "H:i"
+                            },
+                            "comment": {
+                                "description": "Комментарий к доставке",
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "payment": {
+                        "description": "Опции оплаты",
+                        "properties": {
+                            "method": {
+                                "description": "Метод оплаты",
+                                "type": "string"
+                            },
+                            "status": {
+                                "description": "Статус оплаты",
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "client": {
+                        "description": "Данные клиента",
+                        "properties": {
+                            "uuid": {
+                                "description": " Идентификатор клиента",
+                                "type": "string",
+                                "format": "UUID"
+                            },
+                            "name": {
+                                "description": "Наименование клиента",
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "contractor": {
+                        "description": "Данные плательщика",
+                        "properties": {
+                            "uuid": {
+                                "description": "Идентификатор плательщика",
+                                "type": "string",
+                                "format": "UUID"
+                            },
+                            "name": {
+                                "description": "Наименование плательщика",
+                                "type": "string"
+                            },
+                            "inn": {
+                                "description": "ИНН плательщика",
+                                "type": "string"
+                            },
+                            "kpp": {
+                                "description": "КПП плательщика",
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "products": {
+                        "description": "Товары",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OrderProductResource"
+                        }
+                    },
+                    "additional": {
+                        "description": "Дополнительные опции к заказу"
+                    },
+                    "errors": {
+                        "description": "Список ошибок при создании заказа",
+                        "properties": {
+                            "products": {
+                                "description": "Массив ошибок по товарам",
+                                "type": "array",
+                                "items": {
+                                    "properties": {
+                                        "product": {
+                                            "description": "Сообщение о существовании позиции",
+                                            "type": "string"
+                                        },
+                                        "price": {
+                                            "description": "Сообщение о цене позиции",
+                                            "type": "string"
+                                        },
+                                        "quantity": {
+                                            "description": "Сообщение о количестве позиции",
+                                            "type": "string"
+                                        },
+                                        "multiplicity": {
+                                            "description": "Сообщение о кратности позиции",
+                                            "type": "string"
+                                        },
+                                        "supplier": {
+                                            "description": "Сообщение о наличии товара у поставщика",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "OrderStatesResource": {
+                "description": "Данные состояния заказа",
+                "properties": {
+                    "number": {
+                        "description": "Номер заказа",
+                        "type": "integer"
+                    },
+                    "datetime": {
+                        "description": "Дата и время",
+                        "type": "string",
+                        "format": "Y-m-d H:i"
+                    },
+                    "status": {
+                        "description": "Статус",
+                        "type": "string"
+                    },
+                    "products": {
+                        "description": "Товары",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OrderProductResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "OrderProductResource": {
+                "properties": {
+                    "index": {
+                        "description": "Номер строки",
+                        "type": "integer"
+                    },
+                    "brand": {
+                        "description": "Производитель",
+                        "type": "string"
+                    },
+                    "partNumber": {
+                        "description": "Артикул",
+                        "type": "string"
+                    },
+                    "priceListUuid": {
+                        "description": "Идентификатор поставщика",
+                        "type": "string"
+                    },
+                    "price": {
+                        "description": "Стоимость",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "quantity": {
+                        "description": "Количество",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "sum": {
+                        "description": "Полная стоимость строки",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "status": {
+                        "description": "Статус",
+                        "type": "string"
+                    },
+                    "deliveryDate": {
+                        "description": "Дата доставки",
+                        "type": "string",
+                        "format": "Y-m-d"
+                    },
+                    "cancelable": {
+                        "description": "Флаг отмены позиции",
+                        "type": "boolean"
+                    },
+                    "title": {
+                        "description": "Наименование",
+                        "type": "string"
+                    },
+                    "comment": {
+                        "description": "Комментарий",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 100
+                    }
+                },
+                "type": "object"
+            },
+            "BrandResource": {
+                "properties": {
+                    "brand": {
+                        "description": "Название производителя",
+                        "type": "string"
+                    },
+                    "partNumber": {
+                        "description": "Артикул товара",
+                        "type": "string"
+                    },
+                    "partNumberOriginal": {
+                        "description": "Оригинальный артикул товара",
+                        "type": "string"
+                    },
+                    "title": {
+                        "description": "Наименование товара",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "DeliveryIntervalResource": {
+                "properties": {
+                    "timeFrom": {
+                        "description": "Начало интервала",
+                        "type": "string",
+                        "format": "H:i"
+                    },
+                    "timeTo": {
+                        "description": "Окончание интервала",
+                        "type": "string",
+                        "format": "H:i"
+                    },
+                    "validToDateTime": {
+                        "description": "Доступность интервала до",
+                        "type": "string",
+                        "format": "Y-m-d H:i"
+                    }
+                },
+                "type": "object"
+            },
+            "DeliveryIntervalCollectionResource": {
+                "type": "object",
+                "example": {
+                    "2025-09-15": [
+                        {
+                            "timeFrom": "10:00",
+                            "timeTo": "20:15",
+                            "validToDateTime": "2025-09-14 20:15"
+                        },
+                        {
+                            "timeFrom": "14:00",
+                            "timeTo": "13:30",
+                            "validToDateTime": "2025-09-14 13:30"
+                        },
+                        {
+                            "timeFrom": "17:20",
+                            "timeTo": "16:50",
+                            "validToDateTime": "2025-09-14 16:50"
+                        },
+                        {
+                            "timeFrom": "18:00",
+                            "timeTo": "17:30",
+                            "validToDateTime": "2025-09-14 17:30"
+                        }
+                    ]
+                },
+                "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/components/schemas/DeliveryIntervalResource"
+                    }
+                }
+            },
+            "OfferResource": {
+                "properties": {
+                    "price": {
+                        "description": "Цена товара",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "quantity": {
+                        "description": "Количество товара",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "availableInHours": {
+                        "description": "Доступность в часах на складе отгрузки",
+                        "type": "integer"
+                    },
+                    "multiplicity": {
+                        "description": "Кратность",
+                        "type": "integer"
+                    },
+                    "returnable": {
+                        "description": "Доступность возврата",
+                        "type": "boolean"
+                    },
+                    "unit": {
+                        "description": "Единица измерения",
+                        "type": "string"
+                    },
+                    "priceListUuid": {
+                        "description": "Идентификатор прайс-листа",
+                        "type": "string"
+                    },
+                    "warehouse": {
+                        "description": "Склад отгрузки",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "ProductResource": {
+                "properties": {
+                    "brand": {
+                        "description": "Название производителя",
+                        "type": "string"
+                    },
+                    "partNumber": {
+                        "description": "Артикул товара",
+                        "type": "string"
+                    },
+                    "title": {
+                        "description": "Наименование товара",
+                        "type": "string"
+                    },
+                    "tax": {
+                        "description": "Ставка налогообложения",
+                        "type": "number",
+                        "format": "float"
+                    },
+                    "offers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfferResource"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "ClientResource": {
+                "properties": {
+                    "name": {
+                        "description": "Наименование",
+                        "type": "string"
+                    },
+                    "schedule": {
+                        "description": "Интервалы доставки",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "08:00:00/20:00:00",
+                            "08:00:00/16:00:00",
+                            "08:00:00/20:00:00",
+                            "08:00:00/20:00:00",
+                            "08:00:00/20:00:00",
+                            "08:00:00/18:00:00",
+                            "/"
+                        ]
+                    },
+                    "uuid": {
+                        "description": "Уникальный идентификатор",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "storeExternalId": {
+                        "description": "Склад отгрузки по умолчанию",
+                        "type": "string",
+                        "example": "23"
+                    },
+                    "address": {
+                        "description": "Адрес доставки",
+                        "type": "string"
+                    },
+                    "coordinates": {
+                        "description": "Координаты адреса доставки",
+                        "properties": {
+                            "latitude": {
+                                "description": "Широта",
+                                "type": "number",
+                                "format": "float",
+                                "example": 55.75396
+                            },
+                            "longitude": {
+                                "description": "Долгота",
+                                "type": "number",
+                                "format": "float",
+                                "example": 37.620393
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "contractors": {
+                        "description": "Контрагенты (плательщики) клиента",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ContractorResource"
+                        }
+                    },
+                    "creditInfo": {
+                        "description": "Кредитный лимит клиента",
+                        "properties": {
+                            "limit": {
+                                "description": "Размер лимита",
+                                "type": "number",
+                                "format": "float"
+                            },
+                            "used": {
+                                "description": "Использовано",
+                                "type": "number",
+                                "format": "float"
+                            },
+                            "available": {
+                                "description": "Доступно к использованию",
+                                "type": "number",
+                                "format": "float"
+                            },
+                            "updatedAt": {
+                                "description": "Дата последнего обновления",
+                                "type": "string",
+                                "example": "21.07.2026"
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "ContractorResource": {
+                "properties": {
+                    "uuid": {
+                        "description": "Уникальный идентификатор",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "description": "Наименования",
+                        "type": "string"
+                    },
+                    "inn": {
+                        "description": "ИНН (идентификационный номер налогоплательщика)",
+                        "type": "string"
+                    },
+                    "kpp": {
+                        "description": "КПП (код причины постановки на учет)",
+                        "type": "string"
+                    },
+                    "balanceInfo": {
+                        "description": "Баланс контрагента",
+                        "properties": {
+                            "balance": {
+                                "description": "Баланс",
+                                "type": "number",
+                                "format": "float"
+                            },
+                            "updatedAt": {
+                                "description": "Дата последнего обновления",
+                                "type": "string",
+                                "example": "21.07.2026"
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "ProfileResource": {
+                "properties": {
+                    "phone": {
+                        "description": "Номер телефона",
+                        "type": "string"
+                    },
+                    "email": {
+                        "description": "Адрес электронной почты",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Имя",
+                        "type": "string"
+                    },
+                    "secondName": {
+                        "description": "Фамилия",
+                        "type": "string"
+                    },
+                    "birthday": {
+                        "description": "Дата рождения",
+                        "type": "string",
+                        "format": "Y-m-d"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Успешно",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "properties": {
+                                "data": {
+                                    "type": "object"
+                                },
+                                "meta": {
+                                    "type": "object"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Пользователь не авторизован",
+                "content": {
+                    "application/json": {
+                        "schema": {},
+                        "example": {
+                            "message": "Пользователь не авторизован"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Записей не найдено",
+                "content": {
+                    "application/json": {
+                        "schema": {},
+                        "example": {
+                            "message": "Записей не найдено"
+                        }
+                    }
+                }
+            },
+            "405": {
+                "description": "Метод не поддерживается",
+                "content": {
+                    "application/json": {
+                        "schema": {},
+                        "example": {
+                            "message": "Метод запроса не поддерживается для данного маршрута."
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Ошибка валидации",
+                "content": {
+                    "application/json": {
+                        "schema": {},
+                        "example": {
+                            "message": "...",
+                            "errors": []
+                        }
+                    }
+                }
+            },
+            "429": {
+                "description": "Слишком много запросов",
+                "content": {
+                    "application/json": {
+                        "schema": {},
+                        "example": {
+                            "message": "Слишком много запросов"
+                        }
+                    }
+                }
+            },
+            "500": {
+                "description": "Ошибка сервера",
+                "content": {
+                    "application/json": {
+                        "schema": {},
+                        "example": {
+                            "message": "Server Error"
+                        }
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Введите токен в формате: Bearer {token}",
+                "in": "header",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "order",
+            "description": "Получение данных о заказах, оформление заказа"
+        },
+        {
+            "name": "product",
+            "description": "Получение данных о товарах, ценах и остатках"
+        },
+        {
+            "name": "profile",
+            "description": "Получение данных о текущем пользователе, контрагентах и клиентах"
+        }
+    ]
+}

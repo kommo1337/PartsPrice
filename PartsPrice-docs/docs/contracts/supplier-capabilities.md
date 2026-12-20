@@ -5,7 +5,7 @@
 **Связанные требования:** PRD-008, PRD-028…PRD-034, SUP-001…SUP-035, ORD-006, ORD-008, ORD-023, ORD-028, SEC-004, SEC-005, SEC-014.  
 **Связанные AT:** AT-04…AT-08, AT-17…AT-27, AT-46…AT-57, AT-70…AT-72.
 
-Модель и fallback приняты. Конкретные внешние возможности не подтверждены, поэтому состояние контракта для включения поставщика — `UNVERIFIED`. Подтверждение модели не означает подтверждение поставщика.
+Модель и fallback приняты. Состояние контракта остаётся `UNVERIFIED` для неподтверждённых поставщиков и capability. Подтверждение модели не означает подтверждение поставщика; Rossko и «АвтоРусь» имеют отдельные VERIFIED read-only объёмы с паспортами 0.3, не распространяющимися на другие операции или источники. Для «АвтоРуси» подтверждён `SEARCH_EXACT` при явной паре бренд/номер; определение бренда в текущем UI и реализация адаптера остаются отдельными обязательными шагами.
 
 ## Общее правило
 
@@ -36,11 +36,11 @@
 
 | Поставщик | Известный источник | Неподтверждённые элементы | Текущее поведение |
 |---|---|---|---|
-| Rossko | https://api.rossko.ru/ и пять проверенных HTTPS/WSDL описывают актуальный SOAP API 2.1; пользователь подтвердил доступ, RUB/PER_UNIT и включённый тестовый режим | Авторизованная read-only проверка, фактические идентификаторы получения, семантика аналогов/multiplicity/offer ID и отдельные проверки заказа | [Паспорт 0.2-documentation](../suppliers/ROSSKO.md); UNVERIFIED, все capability false; HTTP отклоняется; JSON-коннектор не считается реализацией |
-| «АвтоРусь» | https://b2b.autorus.ru/; Security Check на `/` и `/llms.txt`; публичное уведомление предписывает запросить MCP endpoint/Bearer key | Endpoint, ключ, полный integration guide, разрешение автоматизации | [Паспорт-препятствие](../suppliers/AUTORUS.md); не включать; обход/парсинг Security Check запрещён |
+| Rossko | Официальный API 2.1/WSDL и production number-only AT-72 `FB3119`: 2 запроса, 160 предложений и 56 прямых связей на общем PE | USER_UI, `SEARCH_ANALOG_NUMBER`, устойчивый offer ID, семантика multiplicity/delivery и отдельные проверки заказа | [Паспорт 0.3-read-only-verified](../suppliers/ROSSKO.md); production `SEARCH_EXACT=true`, `DIRECT_ANALOGS=true`, остальные capability false |
+| «АвтоРусь» | Официальный REST API v1/OpenAPI 3.1; 2026-12-20 `profile/me`, `brands`, `offers` и повторный production adapter AT-72 успешны; точная карточка, 16 предложений, RUB/PER_UNIT и НДС включён подтверждены пользователем | Сценарный USER_UI, stable offer ID, multiplicity>1 и остальные capability | [Паспорт 0.3-read-only-verified](../suppliers/AUTORUS.md); `SEARCH_EXACT=true`, UI-022 выбор бренда реализован, остальные capability false |
 | Armtek | Актуальный официальный контракт в материалах и проверенных публичных результатах отсутствует | Доступ, протокол, лимиты, операции | [Паспорт-препятствие](../suppliers/ARMTEK.md); запросить официально; старые сторонние описания не использовать |
 
-Отдельные паспорта реальных поставщиков создаются после заполнения `suppliers/TEMPLATE.md` проверяемыми данными. Паспорт Rossko 0.2-documentation дополнен актуальной официальной схемой и заявленным доступом, но остаётся `UNVERIFIED` до авторизованной проверки; записи «АвтоРусь» и Armtek сохраняют прежние препятствия. Ни один текущий профиль не разрешает реальную интеграцию.
+Отдельные паспорта реальных поставщиков создаются после заполнения `suppliers/TEMPLATE.md` проверяемыми данными. Паспорты Rossko и «АвтоРуси» 0.3-read-only-verified подтверждены авторизованными read-only вызовами и production AT-72. Оба адаптера IMPLEMENTED на общем PE `B420E870…62C7C4`, полный AUTO_PASS; USER_UI обоих NOT_RUN. Rossko дополнительно подтверждает `DIRECT_ANALOGS`, вторая фаза и order остаются false. Запись Armtek сохраняет прежние препятствия.
 
 ## Подтверждение поставщика
 
@@ -63,3 +63,7 @@
 | 1.0-candidate | Модель и матрица перенесены из ТЗ v0.3; все внешние профили оставлены неподтверждёнными |
 | R0-T08 | Для Rossko, «АвтоРусь» и Armtek созданы проверенные записи препятствий; внешние возможности не включены, матрица и контракт остаются `UNVERIFIED` |
 | Rossko passport 0.2-documentation | Проверены актуальные официальные API 2.1 и пять HTTPS/WSDL; добавлены заявления пользователя о доступе, RUB/PER_UNIT и тестовом режиме. Общая модель и внешние возможности остаются `UNVERIFIED` до фактических проверок |
+| R2-T06 read-only verification | Rossko переведён в паспорт 0.3-read-only-verified: `SEARCH_EXACT=true`, `DIRECT_ANALOGS=true`; `SEARCH_ANALOG_NUMBER` и остальные capability false. Предварительный AT-72 PASS не заменяет реализацию и повторную проверку адаптера |
+| «АвтоРусь» access verification | Получены официальный REST API v1/OpenAPI 3.1 и подтверждённый Bearer-доступ `profile/me`; паспорт 0.2-access-verified. Поиск `product/offers`, коммерческий mapping и все capability остаются неподтверждёнными |
+| «АвтоРусь» read-only verification | Реальные `brands`/`offers`, UI-022 и production AT-72 подтверждены; адаптер IMPLEMENTED, общий AUTO_PASS на PE `B420E870…62C7C4`, включая регрессию поля номера 52 000. `SEARCH_EXACT=true`, остальные capability false; новый USER_UI NOT_RUN |
+| R2-T06 production adapters | Rossko и «АвтоРусь» IMPLEMENTED на общем PE `B420E870…62C7C4`; полный AUTO и оба AT-72 PASS. Rossko подтверждает 160 предложений/56 прямых связей, АвтоРусь — 16 предложений LUK; USER_UI обоих NOT_RUN |

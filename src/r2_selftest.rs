@@ -20,7 +20,7 @@ fn require(condition: bool, code: &'static str) -> Result<(), StorageError> {
     }
 }
 
-fn group() -> Result<Group, StorageError> {
+pub(crate) fn group() -> Result<Group, StorageError> {
     let batch =
         crate::input::parse("A-1;1").map_err(|error| StorageError::new("R2_FIXTURE", error))?;
     let line = &batch.lines[0];
@@ -35,7 +35,7 @@ fn group() -> Result<Group, StorageError> {
     })
 }
 
-fn test_offer(request: &AdapterRequest, price: i64) -> Result<Offer, StorageError> {
+pub(crate) fn test_offer(request: &AdapterRequest, price: i64) -> Result<Offer, StorageError> {
     let group = request
         .groups
         .first()
@@ -45,10 +45,18 @@ fn test_offer(request: &AdapterRequest, price: i64) -> Result<Offer, StorageErro
         request.source_id,
         "TEST_ONLY_NOT_A_SUPPLIER".to_string(),
         Some("TEST".to_string()),
-        "A-1".to_string(),
-        "OEM".to_string(),
+        group.raw.clone(),
+        if group.selected_type == crate::input::NumberType::Auto {
+            "OEM".to_string()
+        } else {
+            group.selected_type.as_str().to_string()
+        },
         "Test only row".to_string(),
-        crate::offers::MatchType::NumberMatchUnknownType,
+        if group.selected_type == crate::input::NumberType::Auto {
+            crate::offers::MatchType::NumberMatchUnknownType
+        } else {
+            crate::offers::MatchType::Exact
+        },
         price,
         crate::offers::PriceBasis::PerUnit,
         1,
@@ -70,7 +78,7 @@ fn test_offer(request: &AdapterRequest, price: i64) -> Result<Offer, StorageErro
     Ok(offer)
 }
 
-fn source(
+pub(crate) fn source(
     id: u8,
     counter: Arc<AtomicUsize>,
     adapter: impl Fn(AdapterRequest, Cancellation, &dyn Fn(Vec<Offer>)) -> Result<Completion, String>
@@ -89,10 +97,14 @@ fn source(
         ),
         batch_search: false,
         timeout_ms: 5000,
+        search_exact: true,
+        direct_analogs: true,
+        search_analog_number: true,
+        credentials_profile: Some(format!("TEST_PROFILE_{id}")),
     }
 }
 
-fn drain_until(
+pub(crate) fn drain_until(
     _search: &Search,
     receiver: &mpsc::Receiver<Event>,
     view: &mut View,
@@ -456,14 +468,14 @@ fn deadline_tests() -> Result<String, StorageError> {
     ))
 }
 
-fn fixture(search_id: [u8; 16], price: &str, currency: &str) -> String {
+pub(crate) fn fixture(search_id: [u8; 16], price: &str, currency: &str) -> String {
     format!(
         "{{\"schema\":\"{CONTRACT}\",\"search_id\":\"{}\",\"incomplete\":false,\"offers\":[{{\"brand\":\"Toyota\",\"offered_raw\":\"A-1\",\"offered_type\":\"OEM\",\"name\":\"Фильтр\",\"match_type\":\"NUMBER_MATCH_UNKNOWN_TYPE\",\"price\":\"{price}\",\"currency\":\"{currency}\",\"basis\":\"PER_UNIT\",\"package_item_qty\":1,\"availability\":\">10\",\"delivery_unit\":\"CALENDAR_DAYS\",\"delivery_min\":1,\"delivery_max\":3,\"delivery_raw\":\"1-3 дня\",\"moq\":1,\"step\":1,\"observed_utc\":1797196800000,\"offer_id\":\"TEST-ID\",\"warehouse\":null,\"external_url\":null,\"observed_raw\":\"test\",\"expires_utc\":null,\"maximum_qty\":null}}]}}",
         crate::sha256::hex(&search_id)
     )
 }
 
-fn parse_one(
+pub(crate) fn parse_one(
     bytes: &[u8],
     format: WireFormat,
     group: &Group,
@@ -471,12 +483,14 @@ fn parse_one(
     rules: &[crate::pricing::PriceRule],
 ) -> Result<(Vec<Offer>, ParseSummary), String> {
     let cancel = Cancellation::new();
+    let queries = [crate::coordinator::NumberQuery::exact(group)];
     let context = ResponseContext {
         search_id,
         source_attempt_id: [9; 16],
         source_id: [8; 16],
         source_name: "TEST_ONLY_ENVELOPE",
         groups: std::slice::from_ref(group),
+        queries: &queries,
         rules,
         allowed_url_hosts: &["localhost"],
         deadline: crate::response::deadline_from_now(5000)?,
@@ -861,12 +875,12 @@ fn source_settings(storage: &Storage) -> Result<String, StorageError> {
             .all(|capability| !capability.enabled),
         "R2_UNKNOWN_CAPABILITY",
     )?;
-    let rossko = registry
+    let unverified = registry
         .sources()
         .iter()
-        .find(|source| source.supplier == "Rossko")
-        .ok_or_else(|| StorageError::new("R2_SOURCE_REGISTRY", "Rossko missing"))?;
-    let id = rossko.id;
+        .find(|source| source.supplier == "Armtek")
+        .ok_or_else(|| StorageError::new("R2_SOURCE_REGISTRY", "Armtek missing"))?;
+    let id = unverified.id;
     let before = crate::http::network_operations();
     require(
         registry.check_connection(storage, id)?.network_calls == 0
@@ -982,8 +996,14 @@ pub fn run(root: &Path) -> Result<String, StorageError> {
     let parsers = parsers(&storage)?;
     eprintln!("R2 phase: sources");
     let sources = source_settings(&storage)?;
+    eprintln!("R2 phase: Autorus");
+    let autorus = crate::autorus_selftest::run(root)?;
+    eprintln!("R2 phase: Rossko");
+    let rossko = crate::rossko_selftest::run(root)?;
+    eprintln!("R2 phase: direct analogs");
+    let analogs = crate::r2_analogs_selftest::run(&storage)?;
     Ok(format!(
-        "{{\"status\":\"PASS\",\"schema\":5,\"coordinator\":{coordinator},\"deadlines\":{deadlines},\"parsers\":{parsers},\"sources\":{sources},\"external_supplier_calls\":0}}"
+        "{{\"status\":\"PASS\",\"schema\":5,\"coordinator\":{coordinator},\"deadlines\":{deadlines},\"parsers\":{parsers},\"sources\":{sources},\"autorus\":{autorus},\"rossko\":{rossko},\"analogs\":{analogs},\"external_supplier_calls\":0}}"
     ))
 }
 

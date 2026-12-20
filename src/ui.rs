@@ -329,7 +329,9 @@ struct App {
     multiline_input: bool,
     online_search: Option<crate::coordinator::Search>,
     online_receiver: Option<Receiver<crate::coordinator::Event>>,
+    online_sender: Option<mpsc::Sender<crate::coordinator::Event>>,
     online_view: crate::coordinator::View,
+    online_override: Option<Vec<crate::coordinator::SearchSource>>,
 }
 
 impl App {
@@ -372,7 +374,9 @@ impl App {
             multiline_input: true,
             online_search: None,
             online_receiver: None,
+            online_sender: None,
             online_view: crate::coordinator::View::default(),
+            online_override: None,
         }
     }
 
@@ -1222,20 +1226,31 @@ impl App {
         );
     }
 
+    fn online_sources(&self) -> Result<Vec<crate::coordinator::SearchSource>, String> {
+        if let Some(sources) = &self.online_override {
+            return Ok(sources.clone());
+        }
+        let events = self
+            .online_sender
+            .clone()
+            .ok_or_else(|| "SEARCH_NOT_ACTIVE: канал событий источника недоступен".to_string())?;
+        let registry = {
+            let storage = self
+                .storage
+                .lock()
+                .map_err(|_| "Хранилище недоступно".to_string())?;
+            crate::sources::Registry::load(&storage).map_err(|error| error.to_string())?
+        };
+        Ok(registry.searchable_sources(&self.storage, events))
+    }
+
     fn start_online(&mut self) {
         let (sender, receiver) = mpsc::channel();
-        let sources = self
-            .storage
-            .lock()
-            .map_err(|_| "Хранилище недоступно".to_string())
-            .and_then(|storage| {
-                crate::sources::Registry::load(&storage)
-                    .map(|registry| registry.searchable_sources(&storage))
-                    .map_err(|error| error.to_string())
-            });
-        let sources = match sources {
+        self.online_sender = Some(sender.clone());
+        let sources = match self.online_sources() {
             Ok(sources) => sources,
             Err(error) => {
+                self.online_sender = None;
                 self.set_status(&error);
                 return;
             }
@@ -1251,7 +1266,10 @@ impl App {
                 self.online_receiver = Some(receiver);
                 self.online_search = Some(search);
             }
-            Err(error) => self.set_status(&error),
+            Err(error) => {
+                self.online_sender = None;
+                self.set_status(&error);
+            }
         }
     }
 
@@ -1266,10 +1284,98 @@ impl App {
         }
         if let Some(receiver) = self.online_receiver.take() {
             for event in receiver.try_iter() {
-                self.online_view.apply(event);
+                if let Err(error) = self.apply_online_event(event) {
+                    self.set_status(&error);
+                }
             }
         }
+        self.online_sender = None;
         self.merge_online_rows();
+    }
+
+    fn apply_online_event(&mut self, event: crate::coordinator::Event) -> Result<bool, String> {
+        if let crate::coordinator::Event::BrandSelection {
+            search_id,
+            source_id,
+            source_attempt_id,
+            group_id,
+            number,
+            options,
+            response,
+        } = &event
+        {
+            let current = self
+                .online_search
+                .as_ref()
+                .is_some_and(|search| search.id == *search_id)
+                && self.online_view.attempts.get(source_id) == Some(source_attempt_id)
+                && self.draft.groups.iter().any(|group| group.id == *group_id);
+            if !current {
+                response.respond(None);
+                return Ok(false);
+            }
+            let labels: Vec<String> = options.iter().map(|option| option.label.clone()).collect();
+            let Some(initial) = labels.first().cloned() else {
+                response.respond(None);
+                return Err("SOURCE_BRAND_SELECTION_EMPTY".to_string());
+            };
+            self.set_status("АвтоРусь: выберите бренд; запрос предложений ожидает ответа.");
+            match crate::forms::edit(
+                self.window,
+                "АвтоРусь: выбор бренда до запроса предложений",
+                vec![crate::forms::Field::choice_owned(
+                    &format!("Бренд для номера {number}"),
+                    &initial,
+                    labels,
+                )],
+            ) {
+                Ok(Some(values)) => {
+                    let selected = values
+                        .first()
+                        .and_then(|value| options.iter().find(|option| option.label == *value));
+                    if let Some(selected) = selected {
+                        response.respond(Some(selected.id.clone()));
+                        Ok(true)
+                    } else {
+                        response.respond(None);
+                        Err("SOURCE_BRAND_SELECTION_INVALID".to_string())
+                    }
+                }
+                Ok(None) => {
+                    response.respond(None);
+                    Ok(false)
+                }
+                Err(error) => {
+                    response.respond(None);
+                    Err(error)
+                }
+            }
+        } else {
+            let new_links = match &event {
+                crate::coordinator::Event::AnalogLinks { links, .. } => links
+                    .iter()
+                    .filter(|link| {
+                        !self
+                            .online_view
+                            .links
+                            .iter()
+                            .any(|existing| existing.same_observation(link))
+                    })
+                    .cloned()
+                    .collect::<Vec<_>>(),
+                _ => Vec::new(),
+            };
+            let accepted = self.online_view.apply(event);
+            if accepted && !new_links.is_empty() {
+                let storage = self
+                    .storage
+                    .lock()
+                    .map_err(|_| "Хранилище недоступно".to_string())?;
+                crate::analogs::record_online(&storage, new_links)
+                    .map_err(|error| error.to_string())?;
+            }
+            Ok(accepted)
+        }
     }
 
     fn poll_online(&mut self) {
@@ -1280,7 +1386,10 @@ impl App {
             .unwrap_or_default();
         let mut changed = false;
         for event in events {
-            changed |= self.online_view.apply(event);
+            match self.apply_online_event(event) {
+                Ok(applied) => changed |= applied,
+                Err(error) => self.set_status(&error),
+            }
         }
         if changed {
             self.merge_online_rows();
@@ -1344,11 +1453,16 @@ impl App {
                 .online_search
                 .as_ref()
                 .map_or(0, |search| search.remaining_ms());
+            let (analogs, analog_queue) = self
+                .online_search
+                .as_ref()
+                .map_or((0, 0), |search| search.analog_usage());
             let counted: usize = self.online_view.counts.values().sum();
             let mut text = format!(
-                "Источники: {complete}/{total}; активно {active}; очередь {queued}; workers {workers}; строк {}; учтено {counted}; прежних {}; остаток {remaining} мс{}",
+                "Источники: {complete}/{total}; активно {active}; очередь {queued}; workers {workers}; строк {}; учтено {counted}; прежних {}; аналоги {analogs}/200; fan-out в очереди {analog_queue}; связи {}; остаток {remaining} мс{}",
                 self.online_view.rows.len(),
                 self.online_view.previous.len(),
+                self.online_view.links.len(),
                 if self.online_view.incomplete {
                     "; набор неполный"
                 } else {
@@ -1445,7 +1559,9 @@ impl App {
             })
             .collect::<Vec<_>>()
             .join("\n");
-        let fields = vec![
+        let is_rossko = source.supplier == "Rossko";
+        let rossko = source.rossko.clone();
+        let mut fields = vec![
             crate::forms::Field::readonly(
                 "Поставщик / паспорт",
                 format!(
@@ -1458,16 +1574,55 @@ impl App {
                 format!("{} / {:?}", source.source_type, source.last_success_utc),
             ),
             crate::forms::Field::text(
-                "Credentials profile (не секрет)",
-                source.credentials_profile.clone().unwrap_or_default(),
+                if is_rossko {
+                    "KEY1 credentials profile (не секрет)"
+                } else {
+                    "Credentials profile (не секрет)"
+                },
+                if is_rossko && source.credentials_profile.is_none() {
+                    "ROSSKO_KEY1".to_string()
+                } else {
+                    source.credentials_profile.clone().unwrap_or_default()
+                },
             ),
-            crate::forms::Field::password("Новый секрет; пусто — сохранить существующий", ""),
-            crate::forms::Field::text(
-                "Timeout, секунды (5…60)",
-                source.timeout_seconds.to_string(),
-            ),
-            crate::forms::Field::readonly_multiline("Capability: unknown = false", capabilities),
+            crate::forms::Field::password("Новый секрет KEY1; пусто — сохранить существующий", ""),
         ];
+        if is_rossko {
+            fields.push(crate::forms::Field::text(
+                "KEY2 credentials profile (не секрет)",
+                rossko
+                    .as_ref()
+                    .map(|settings| settings.key2_profile.clone())
+                    .unwrap_or_else(|| "ROSSKO_KEY2".to_string()),
+            ));
+            fields.push(crate::forms::Field::password(
+                "Новый секрет KEY2; пусто — сохранить существующий",
+                "",
+            ));
+            fields.push(crate::forms::Field::readonly(
+                "Checkout delivery_id",
+                rossko
+                    .as_ref()
+                    .and_then(|settings| settings.delivery_id.clone())
+                    .unwrap_or_else(|| "Будет получен при проверке соединения".to_string()),
+            ));
+            fields.push(crate::forms::Field::readonly(
+                "Checkout address_id",
+                rossko
+                    .as_ref()
+                    .and_then(|settings| settings.address_id.clone())
+                    .unwrap_or_else(|| "Будет получен при проверке соединения".to_string()),
+            ));
+        }
+        let timeout_index = fields.len();
+        fields.push(crate::forms::Field::text(
+            "Timeout, секунды (5…60)",
+            source.timeout_seconds.to_string(),
+        ));
+        fields.push(crate::forms::Field::readonly_multiline(
+            "Capability: unknown = false",
+            capabilities,
+        ));
         match crate::forms::edit(
             self.window,
             "Источник: включение только после VERIFIED passport",
@@ -1475,7 +1630,7 @@ impl App {
         ) {
             Ok(Some(mut values)) => {
                 let result = (|| {
-                    let timeout = values[4]
+                    let timeout = values[timeout_index]
                         .parse::<u64>()
                         .map_err(|_| "SOURCE_DEADLINE_RANGE: timeout 5…60 секунд".to_string())?;
                     let storage = self
@@ -1486,7 +1641,35 @@ impl App {
                         .save_timeout(&storage, source.id, timeout)
                         .map_err(|error| error.to_string())?;
                     let secret = std::mem::take(&mut values[3]);
-                    if !secret.is_empty() {
+                    if is_rossko {
+                        let secret2 = std::mem::take(&mut values[5]);
+                        let secret1 = if secret.is_empty() {
+                            None
+                        } else {
+                            Some(
+                                crate::security::SecretBuffer::new(secret.into_bytes())
+                                    .map_err(|error| error.to_string())?,
+                            )
+                        };
+                        let secret2 = if secret2.is_empty() {
+                            None
+                        } else {
+                            Some(
+                                crate::security::SecretBuffer::new(secret2.into_bytes())
+                                    .map_err(|error| error.to_string())?,
+                            )
+                        };
+                        registry
+                            .save_rossko_access(
+                                &storage,
+                                source.id,
+                                std::mem::take(&mut values[2]),
+                                secret1,
+                                std::mem::take(&mut values[4]),
+                                secret2,
+                            )
+                            .map_err(|error| error.to_string())?;
+                    } else if !secret.is_empty() {
                         registry
                             .save_access(
                                 &storage,
@@ -1518,7 +1701,7 @@ impl App {
     fn check_source(&mut self) {
         let selected = self.selected_source();
         match selected {
-            Ok(Some((_, source))) => self.start_job(Job::SourceCheck(source.id), "Явная read-only проверка выполняется вне UI; UNVERIFIED паспорт отклоняется до сети…"),
+            Ok(Some((_, source))) => self.start_job(Job::SourceCheck(source.id), "Явная read-only проверка выполняется вне UI; источник без VERIFIED паспорта отклоняется до сети…"),
             Ok(None) => {}
             Err(error) => self.set_status(&error),
         }
@@ -1617,14 +1800,7 @@ impl App {
         };
         let attempt = self.online_view.attempts.get(&id).copied();
         let adapter = self
-            .storage
-            .lock()
-            .ok()
-            .and_then(|storage| {
-                crate::sources::Registry::load(&storage)
-                    .ok()
-                    .map(|registry| registry.searchable_sources(&storage))
-            })
+            .online_sources()
             .unwrap_or_default()
             .into_iter()
             .find(|source| source.id == id);
@@ -1891,7 +2067,7 @@ impl App {
                     self.worker.take();
                     self.receiver = None;
                     match result {
-                        Ok(result) => self.set_status(&format!("{}: {}. Сетевых вызовов: {}. До VERIFIED passport источник не включается.", result.state.as_str(), result.reason, result.network_calls)),
+                        Ok(result) => self.set_status(&format!("{}: {}. Сетевых вызовов: {}. Включение требует VERIFIED passport, успешную проверку и SEARCH_EXACT.", result.state.as_str(), result.reason, result.network_calls)),
                         Err(error) => self.set_status(&error),
                     }
                 }
@@ -4520,15 +4696,36 @@ fn run_job(
             let _ = sender.send(WorkerMessage::StockReady(result));
         }
         Job::SourceCheck(id) => {
-            let result = storage
-                .lock()
-                .map_err(|_| "Хранилище недоступно".to_string())
-                .and_then(|storage| {
-                    crate::sources::Registry::load(&storage)
-                        .map_err(|error| error.to_string())?
-                        .check_connection(&storage, id)
-                        .map_err(|error| error.to_string())
-                });
+            let cancellation = crate::coordinator::Cancellation::new();
+            let trigger = cancellation.clone();
+            let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+            let monitor_stop = Arc::clone(&stop);
+            let job_cancel = Arc::clone(cancel);
+            let monitor = thread::spawn(move || {
+                loop {
+                    if monitor_stop.load(std::sync::atomic::Ordering::Relaxed) {
+                        break;
+                    }
+                    if job_cancel.0.lock().map(|value| *value).unwrap_or(true) {
+                        trigger.cancel();
+                        break;
+                    }
+                    thread::sleep(Duration::from_millis(10));
+                }
+            });
+            let result = (|| {
+                let registry = {
+                    let storage = storage
+                        .lock()
+                        .map_err(|_| "Хранилище недоступно".to_string())?;
+                    crate::sources::Registry::load(&storage).map_err(|error| error.to_string())?
+                };
+                registry
+                    .check_connection_live(storage, id, &cancellation)
+                    .map_err(|error| error.to_string())
+            })();
+            stop.store(true, std::sync::atomic::Ordering::Relaxed);
+            let _ = monitor.join();
             let _ = sender.send(WorkerMessage::SourceChecked(result));
         }
         Job::Sort {
@@ -4710,7 +4907,7 @@ fn set_editor_text(control: Handle, text: &str) -> Result<(), String> {
         .replace("\r\n", "\n")
         .replace('\r', "\n")
         .replace('\n', "\r\n");
-    let limit = text.encode_utf16().count().saturating_add(1);
+    let limit = text.encode_utf16().count().saturating_add(1).max(52_000);
     let text = wide(&text);
     unsafe {
         SendMessageW(control, EM_SETLIMITTEXT, limit, 0);
@@ -5591,6 +5788,21 @@ fn create_menu() -> Result<Handle, String> {
 }
 
 pub fn run(storage: crate::db::Storage, fixture: Option<bool>) -> Result<(), String> {
+    run_with_override(storage, fixture, None)
+}
+
+pub fn run_with_sources(
+    storage: crate::db::Storage,
+    sources: Vec<crate::coordinator::SearchSource>,
+) -> Result<(), String> {
+    run_with_override(storage, None, Some(sources))
+}
+
+fn run_with_override(
+    storage: crate::db::Storage,
+    fixture: Option<bool>,
+    online_override: Option<Vec<crate::coordinator::SearchSource>>,
+) -> Result<(), String> {
     let _com = crate::accessibility::ComApartment::initialize()?;
     unsafe {
         if SetProcessDpiAwarenessContext(-4) == 0 {
@@ -5629,6 +5841,7 @@ pub fn run(storage: crate::db::Storage, fixture: Option<bool>) -> Result<(), Str
     }
     let menu = create_menu()?;
     let mut app = Box::new(App::new(storage, fixture));
+    app.online_override = online_override;
     let window = unsafe {
         CreateWindowExW(
             0,

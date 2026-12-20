@@ -156,9 +156,9 @@
 **Релиз:** 0, 2–3 условно  
 **Контракт:** `contracts/supplier-capabilities.md`  
 **Проверка:** AT-72  
-**Связи:** SEC-007
+**Связи:** SEC-007, UI-022
 
-На дату аудита автоматический запрос к порталу «АвтоРусь» получил Security Check; обход и HTML parsing в этом контексте запрещены. При проверке R0-T08 Security Check также вернулся для `/llms.txt`; публичное уведомление предписывает запросить у поддержки official MCP endpoint и Bearer API key. Сам endpoint, ключ, полный integration guide и разрешение автоматизации не предоставлены. MCP/JSON/HTTP-контракт не существует для приложения, пока не предоставлен и не проверен. Портал: https://b2b.autorus.ru/. Паспорт-препятствие: `suppliers/AUTORUS.md`.
+На дату первоначального аудита автоматический запрос к порталу «АвтоРусь» получил Security Check; обход и HTML parsing в этом контексте запрещены. Проверка R0-T08 также получила Security Check для `/llms.txt`. 2026-12-20 пользователь предоставил официальный REST API v1/OpenAPI 3.1 `https://public.api.autorus.ru/papi/v1/openapi` и сохранил Bearer key в DPAPI-профиле `AUTORUS_KEY`; авторизованный read-only `GET /papi/v1/profile/me` на `public.api.autorus.ru` вернул HTTP 200. Официальная схема документирует `POST /papi/v1/product/offers` для получения предложений. CAPTCHA/Security Check портала по-прежнему не обходятся; включение поиска требует VERIFIED паспорта, фактической сверки `product/offers` и подтверждённого коммерческого mapping. Портал: https://b2b.autorus.ru/. Паспорт: `suppliers/AUTORUS.md`; протокол: `checks/AT-R2-T06-AUTORUS.md`.
 
 ### SUP-017 — Armtek
 **Статус:** ACCEPTED  

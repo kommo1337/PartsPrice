@@ -35,7 +35,7 @@
 - [contracts/order-states.md](contracts/order-states.md) — независимые оси заказа.
 - [contracts/supplier-capabilities.md](contracts/supplier-capabilities.md) — capability и неизвестные внешние возможности.
 - [suppliers/TEMPLATE.md](suppliers/TEMPLATE.md) — шаблон паспорта.
-- Проверенные записи препятствий R0-T08: [Rossko](suppliers/ROSSKO.md), [«АвтоРусь»](suppliers/AUTORUS.md), [Armtek](suppliers/ARMTEK.md); ни один источник не включён.
+- Паспорта поставщиков: [Rossko](suppliers/ROSSKO.md) — VERIFIED read-only поиск/прямые аналоги, [«АвтоРусь»](suppliers/AUTORUS.md) — VERIFIED точный поиск с явным брендом, [Armtek](suppliers/ARMTEK.md) — запись препятствий; источники в приложении ещё не включены.
 
 ## Приёмка
 

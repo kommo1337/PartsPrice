@@ -61,7 +61,7 @@ pub enum FieldKind {
     ReadOnly,
     Multiline,
     ReadOnlyMultiline,
-    Choice(&'static [&'static str]),
+    Choice(Vec<String>),
 }
 
 #[derive(Clone)]
@@ -108,6 +108,13 @@ impl Field {
         }
     }
     pub fn choice(label: &str, value: &str, options: &'static [&'static str]) -> Self {
+        Self {
+            label: label.to_string(),
+            value: value.to_string(),
+            kind: FieldKind::Choice(options.iter().map(|option| (*option).to_string()).collect()),
+        }
+    }
+    pub fn choice_owned(label: &str, value: &str, options: Vec<String>) -> Self {
         Self {
             label: label.to_string(),
             value: value.to_string(),
@@ -256,7 +263,7 @@ impl Form {
             if let FieldKind::Choice(options) = &field.kind {
                 let selected = options
                     .iter()
-                    .position(|option| *option == field.value)
+                    .position(|option| option.as_str() == field.value)
                     .unwrap_or(0);
                 for option in options.iter() {
                     let option = wide(option);

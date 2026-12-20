@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "expected_text": "620316600;1",
+  "scenario": "recent one-character request restores editor, then user types remaining number",
+  "initial": {
+    "process_id": 14508,
+    "window": 2360660,
+    "editor": 3671330,
+    "limit": 52000,
+    "text_length": 0
+  },
+  "after_recent_text": "",
+  "after_recent": {
+    "process_id": 14508,
+    "window": 2360660,
+    "editor": 3671330,
+    "limit": 2,
+    "text_length": 0
+  },
+  "set_text_result": true,
+  "set_text_error": 0,
+  "set_text_length": 11,
+  "actual_text": "620316600;1",
+  "final": {
+    "process_id": 14508,
+    "window": 2360660,
+    "editor": 3671330,
+    "limit": 2,
+    "text_length": 11
+  },
+  "exit_code": 0
+}

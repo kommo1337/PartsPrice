@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "operation": "GET /papi/v1/profile/me",
+  "checked_utc": "2026-12-20T16:49:26.581963+00:00",
+  "http_status": 200,
+  "content_type": "application/json",
+  "network_calls": 1,
+  "retries": 0,
+  "redirects": 0,
+  "cookies": false,
+  "certificate_hostname_validation": true,
+  "credentials_profile": "AUTORUS_KEY",
+  "secret_stored": false,
+  "personal_data_stored": false,
+  "response_bytes": 222,
+  "elapsed_ms": 396.216,
+  "profile": {
+    "schema": "ProfileResource",
+    "known_fields_present": [
+      "birthday",
+      "email",
+      "name",
+      "phone",
+      "secondName"
+    ],
+    "additional_field_count": 1,
+    "personal_values_stored": false
+  }
+}

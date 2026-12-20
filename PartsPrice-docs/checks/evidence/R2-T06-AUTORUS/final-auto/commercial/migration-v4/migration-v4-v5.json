@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "schema_before": 4,
+  "schema_after": 5,
+  "counts": {
+    "settings": 1,
+    "proposals": 3,
+    "proposal_versions": 4,
+    "proposal_groups": 9,
+    "proposal_lines": 13,
+    "export_records": 1,
+    "analog_links": 3,
+    "price_rules": 1,
+    "drafts": 0,
+    "recent_requests": 0
+  },
+  "migration_history": [
+    4,
+    5
+  ],
+  "draft_columns": [
+    "payload",
+    "proposal_id",
+    "proposal_number",
+    "validity_hours",
+    "version_id",
+    "version_number"
+  ],
+  "revision": 0,
+  "pre_migration_backup_schema": 4,
+  "quick_check": "ok",
+  "foreign_key_check": [],
+  "source_unchanged": true,
+  "source_sha256": "ACFEDCE5DD9A6DBEDEECC462E68BB162E70B6F55521009CA4EEC87DCBB66CF0C",
+  "exe_sha256": "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4"
+}

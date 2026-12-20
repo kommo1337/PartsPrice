@@ -1,0 +1,1 @@
+{"status": "PASS", "report": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06\\final-auto-v2\\commercial\\client-export\\client-export-report.json"}

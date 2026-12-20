@@ -1,7 +1,8 @@
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
-use crate::coordinator::Cancellation;
+use crate::analogs::{NetworkAnalogLink, NewNetworkAnalogLink};
+use crate::coordinator::{Cancellation, NumberQuery, SearchMode};
 use crate::db::new_uuid;
 use crate::input::NumberType;
 use crate::offers::{
@@ -27,6 +28,7 @@ pub struct ResponseContext<'a> {
     pub source_id: [u8; 16],
     pub source_name: &'a str,
     pub groups: &'a [Group],
+    pub queries: &'a [NumberQuery],
     pub rules: &'a [PriceRule],
     pub allowed_url_hosts: &'a [&'a str],
     pub deadline: Instant,
@@ -39,10 +41,11 @@ pub struct ParseSummary {
     pub rejected: usize,
     pub incomplete: bool,
     pub diagnostic: Option<String>,
+    pub analog_links: Vec<NetworkAnalogLink>,
 }
 
 #[derive(Clone, Debug)]
-enum Json {
+pub(crate) enum Json {
     Null,
     Bool(bool),
     String(String),
@@ -430,6 +433,25 @@ impl<'a> JsonReader<'a> {
     }
 }
 
+pub(crate) fn parse_json_document(
+    bytes: &[u8],
+    context: &ResponseContext<'_>,
+) -> Result<Json, String> {
+    if bytes.len() > MAX_RESPONSE_BYTES {
+        return Err("RESPONSE_LIMIT: тело ответа превышает 16 МиБ после decompress".to_string());
+    }
+    context.cancel.check()?;
+    if Instant::now() >= context.deadline {
+        return Err("DEADLINE_EXCEEDED: разбор не начат до истечения общего срока".to_string());
+    }
+    let text = std::str::from_utf8(bytes)
+        .map_err(|_| "RESPONSE_CHARSET: поддерживается проверенный UTF-8".to_string())?;
+    let mut reader = JsonReader::new(text, context);
+    let value = reader.value(1)?;
+    reader.end()?;
+    Ok(value)
+}
+
 pub fn parse(
     bytes: &[u8],
     format: WireFormat,
@@ -548,7 +570,34 @@ fn parse_json(
         _ => return reader.error("RESPONSE_SCHEMA"),
     }
     reader.byte(b',')?;
-    if reader.string()? != "offers" {
+    let next = reader.string()?;
+    if next == "analog_links" {
+        reader.byte(b':')?;
+        reader.byte(b'[')?;
+        reader.whitespace()?;
+        if reader.text.as_bytes().get(reader.offset) != Some(&b']') {
+            loop {
+                match reader.value(1)? {
+                    Json::Object(fields) => {
+                        let link = analog_link(fields, context)?;
+                        output.summary.analog_links.push(link);
+                    }
+                    _ => return reader.error("RESPONSE_LINK_SCHEMA"),
+                }
+                reader.whitespace()?;
+                match reader.text.as_bytes().get(reader.offset) {
+                    Some(b',') => reader.offset += 1,
+                    Some(b']') => break,
+                    _ => return reader.error("RESPONSE_FORMAT"),
+                }
+            }
+        }
+        reader.byte(b']')?;
+        reader.byte(b',')?;
+        if reader.string()? != "offers" {
+            return reader.error("RESPONSE_SCHEMA");
+        }
+    } else if next != "offers" {
         return reader.error("RESPONSE_SCHEMA");
     }
     reader.byte(b':')?;
@@ -582,8 +631,11 @@ fn parse_json(
     reader.end()
 }
 
-fn offer(fields: Vec<(String, Json)>, context: &ResponseContext<'_>) -> Result<Offer, String> {
-    const FIELDS: [&str; 26] = [
+pub(crate) fn offer(
+    fields: Vec<(String, Json)>,
+    context: &ResponseContext<'_>,
+) -> Result<Offer, String> {
+    const FIELDS: [&str; 28] = [
         "brand",
         "offered_raw",
         "offered_type",
@@ -610,6 +662,8 @@ fn offer(fields: Vec<(String, Json)>, context: &ResponseContext<'_>) -> Result<O
         "analog_provenance",
         "request_raw",
         "diagnostic",
+        "request_mode",
+        "request_type",
     ];
     let mut map = BTreeMap::new();
     for (key, value) in fields {
@@ -630,29 +684,69 @@ fn offer(fields: Vec<(String, Json)>, context: &ResponseContext<'_>) -> Result<O
         .filter(|number_type| *number_type != NumberType::Auto)
         .ok_or_else(|| "NUMBER_TYPE_INVALID".to_string())?;
     let request_raw = optional_text(&map, "request_raw")?;
-    let group = if context.groups.len() == 1 && request_raw.is_none() {
-        &context.groups[0]
+    let request_mode = optional_text(&map, "request_mode")?
+        .map(|value| match value.as_str() {
+            "EXACT" => Ok(SearchMode::Exact),
+            "ANALOG_NUMBER" => Ok(SearchMode::AnalogNumber),
+            _ => Err("RESPONSE_REQUEST_MODE".to_string()),
+        })
+        .transpose()?;
+    let request_type = optional_text(&map, "request_type")?
+        .map(|value| NumberType::parse(&value).ok_or_else(|| "RESPONSE_REQUEST_TYPE".to_string()))
+        .transpose()?;
+    let query = if context.queries.len() == 1
+        && request_raw.is_none()
+        && request_mode.is_none_or(|mode| context.queries[0].mode == mode)
+        && request_type.is_none_or(|kind| context.queries[0].selected_type == kind)
+    {
+        &context.queries[0]
     } else {
-        let raw = request_raw.ok_or_else(|| "RESPONSE_REQUEST_GROUP".to_string())?;
-        context
-            .groups
-            .iter()
-            .find(|group| group.raw == raw)
-            .ok_or_else(|| "RESPONSE_REQUEST_GROUP".to_string())?
+        let raw = request_raw
+            .as_deref()
+            .ok_or_else(|| "RESPONSE_REQUEST_GROUP".to_string())?;
+        let mut matching = context.queries.iter().filter(|query| {
+            query.raw == raw
+                && request_mode.is_none_or(|mode| query.mode == mode)
+                && request_type.is_none_or(|kind| query.selected_type == kind)
+        });
+        let query = matching
+            .next()
+            .ok_or_else(|| "RESPONSE_REQUEST_GROUP".to_string())?;
+        if matching.next().is_some() {
+            return Err("RESPONSE_REQUEST_GROUP_AMBIGUOUS".to_string());
+        }
+        query
     };
+    let group_id = query
+        .group_ids
+        .first()
+        .ok_or_else(|| "RESPONSE_REQUEST_GROUP".to_string())?;
+    let group = context
+        .groups
+        .iter()
+        .find(|group| group.id == *group_id)
+        .ok_or_else(|| "RESPONSE_REQUEST_GROUP".to_string())?;
     let match_type = MatchType::parse(&text(&map, "match_type")?)
         .ok_or_else(|| "MATCH_TYPE_INVALID".to_string())?;
-    let valid_match = match match_type {
-        MatchType::Exact => {
-            group.normalized == offered_normalized
-                && group.selected_type != NumberType::Auto
-                && group.selected_type == number_type
+    let valid_match = match query.mode {
+        SearchMode::Exact => match match_type {
+            MatchType::Exact => {
+                group.normalized == offered_normalized
+                    && group.selected_type != NumberType::Auto
+                    && group.selected_type == number_type
+            }
+            MatchType::NumberMatchUnknownType => {
+                group.selected_type == NumberType::Auto && group.normalized == offered_normalized
+            }
+            MatchType::DirectAnalog => optional_text(&map, "analog_provenance")?.is_some(),
+            MatchType::SourceReplacementUnknown => true,
+        },
+        SearchMode::AnalogNumber => {
+            match_type == MatchType::Exact
+                && query.selected_type != NumberType::Auto
+                && query.selected_type == number_type
+                && query.normalized == offered_normalized
         }
-        MatchType::NumberMatchUnknownType => {
-            group.selected_type == NumberType::Auto && group.normalized == offered_normalized
-        }
-        MatchType::DirectAnalog => optional_text(&map, "analog_provenance")?.is_some(),
-        MatchType::SourceReplacementUnknown => true,
     };
     if !valid_match {
         return Err("MATCH_NUMBER_MISMATCH".to_string());
@@ -759,6 +853,23 @@ fn offer(fields: Vec<(String, Json)>, context: &ResponseContext<'_>) -> Result<O
         in_proposal: false,
         primary: false,
     };
+    if query.mode == SearchMode::AnalogNumber {
+        let link = query
+            .direct_links
+            .iter()
+            .find(|link| {
+                link.request_group_id == group.id
+                    && link.target_normalized == offer.offered_normalized
+                    && link.target_type == offer.offered_type
+                    && link
+                        .target_brand
+                        .as_ref()
+                        .is_none_or(|brand| offer.brand.as_ref() == Some(brand))
+            })
+            .ok_or_else(|| "ANALOG_PROVENANCE_REJECTED".to_string())?;
+        offer.match_type = MatchType::DirectAnalog;
+        offer.analog_provenance = Some(link.provenance_label(context.source_name));
+    }
     offer.offered_qty = offer.availability.exact.unwrap_or(0);
     if price == 0 {
         offer.diagnostic =
@@ -770,6 +881,83 @@ fn offer(fields: Vec<(String, Json)>, context: &ResponseContext<'_>) -> Result<O
         let _ = crate::pricing::recalculate(&mut offer, context.rules, false);
     }
     Ok(offer)
+}
+
+fn analog_link(
+    fields: Vec<(String, Json)>,
+    context: &ResponseContext<'_>,
+) -> Result<NetworkAnalogLink, String> {
+    const FIELDS: [&str; 12] = [
+        "request_group_id",
+        "source_raw",
+        "source_type",
+        "source_brand",
+        "target_raw",
+        "target_type",
+        "target_brand",
+        "relation_type",
+        "relation_id",
+        "observed_utc",
+        "reversible",
+        "basis",
+    ];
+    let mut map = BTreeMap::new();
+    for (key, value) in fields {
+        if !FIELDS.contains(&key.as_str()) || map.insert(key, value).is_some() {
+            return Err("RESPONSE_LINK_SCHEMA".to_string());
+        }
+    }
+    for required in [
+        "request_group_id",
+        "source_raw",
+        "source_type",
+        "target_raw",
+        "target_type",
+        "observed_utc",
+        "reversible",
+    ] {
+        if !map.contains_key(required) {
+            return Err("RESPONSE_LINK_REQUIRED_FIELD".to_string());
+        }
+    }
+    let reversible = match map.get("reversible") {
+        Some(Json::Bool(value)) => *value,
+        Some(Json::String(value)) if value == "true" => true,
+        Some(Json::String(value)) if value == "false" => false,
+        _ => return Err("RESPONSE_LINK_FIELD_TYPE: reversible".to_string()),
+    };
+    NetworkAnalogLink::new(NewNetworkAnalogLink {
+        request_group_id: hex_id(&text(&map, "request_group_id")?)?,
+        source_id: context.source_id,
+        source_raw: nonempty(&map, "source_raw")?,
+        source_type: text(&map, "source_type")?,
+        source_brand: optional_text(&map, "source_brand")?,
+        target_raw: nonempty(&map, "target_raw")?,
+        target_type: text(&map, "target_type")?,
+        target_brand: optional_text(&map, "target_brand")?,
+        relation_type: optional_text(&map, "relation_type")?
+            .unwrap_or_else(|| "UNKNOWN".to_string()),
+        relation_id: optional_text(&map, "relation_id")?,
+        observed_utc: integer(&map, "observed_utc")?,
+        reversible,
+        provenance: SourceType::OnlineApi,
+        basis: optional_text(&map, "basis")?.unwrap_or_else(|| {
+            "Прямая связь сообщена источником в ответе на исходный номер".to_string()
+        }),
+    })
+    .map_err(|error| error.to_string())
+}
+
+fn hex_id(value: &str) -> Result<[u8; 16], String> {
+    if value.len() != 32 || !value.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return Err("RESPONSE_LINK_GROUP".to_string());
+    }
+    let mut id = [0u8; 16];
+    for (index, byte) in id.iter_mut().enumerate() {
+        *byte = u8::from_str_radix(&value[index * 2..index * 2 + 2], 16)
+            .map_err(|_| "RESPONSE_LINK_GROUP".to_string())?;
+    }
+    Ok(id)
 }
 
 fn checked_text(value: &str) -> Result<(), String> {
@@ -1023,6 +1211,123 @@ impl<'a> XmlReader<'a> {
     }
 }
 
+#[derive(Debug)]
+pub(crate) struct XmlNode {
+    pub name: String,
+    pub namespace: Option<String>,
+    pub text: String,
+    pub children: Vec<XmlNode>,
+}
+
+fn append_xml_node(
+    stack: &mut [(String, XmlNode, BTreeMap<String, String>)],
+    root: &mut Option<XmlNode>,
+    node: XmlNode,
+) -> Result<(), String> {
+    if let Some((_, parent, _)) = stack.last_mut() {
+        parent.children.push(node);
+    } else if root.is_none() {
+        *root = Some(node);
+    } else {
+        return Err("RESPONSE_XML_MULTIPLE_ROOTS".to_string());
+    }
+    Ok(())
+}
+
+pub(crate) fn parse_xml_document(
+    bytes: &[u8],
+    context: &ResponseContext<'_>,
+) -> Result<XmlNode, String> {
+    const MAX_NODES: usize = 50_000;
+    if bytes.len() > MAX_RESPONSE_BYTES {
+        return Err("RESPONSE_LIMIT: тело ответа превышает 16 МиБ после decompress".to_string());
+    }
+    context.cancel.check()?;
+    if Instant::now() >= context.deadline {
+        return Err("DEADLINE_EXCEEDED: XML разбор не начат до истечения общего срока".to_string());
+    }
+    let text = std::str::from_utf8(bytes)
+        .map_err(|_| "RESPONSE_CHARSET: поддерживается проверенный UTF-8".to_string())?;
+    let mut reader = XmlReader::new(text);
+    let mut stack: Vec<(String, XmlNode, BTreeMap<String, String>)> = Vec::new();
+    let mut root = None;
+    let mut nodes = 0usize;
+    let mut events = 0usize;
+    while let Some(event) = reader.next()? {
+        events += 1;
+        if events.is_multiple_of(256) {
+            context.cancel.check()?;
+            if Instant::now() >= context.deadline {
+                return Err("DEADLINE_EXCEEDED: XML разбор превысил общий срок".to_string());
+            }
+        }
+        match event {
+            XmlEvent::Start(raw_name, attributes, self_closing) => {
+                nodes += 1;
+                if nodes > MAX_NODES {
+                    return Err("RESPONSE_XML_NODE_LIMIT".to_string());
+                }
+                if stack.is_empty() && root.is_some() {
+                    return Err("RESPONSE_XML_MULTIPLE_ROOTS".to_string());
+                }
+                let mut namespaces = stack
+                    .last()
+                    .map(|(_, _, namespaces)| namespaces.clone())
+                    .unwrap_or_default();
+                for (key, value) in attributes {
+                    if key == "xmlns" {
+                        namespaces.insert(String::new(), value);
+                    } else if let Some(prefix) = key.strip_prefix("xmlns:") {
+                        namespaces.insert(prefix.to_string(), value);
+                    }
+                }
+                let prefix = raw_name.split_once(':').map_or("", |(prefix, _)| prefix);
+                let namespace = namespaces.get(prefix).cloned();
+                let name = raw_name.rsplit(':').next().unwrap_or(&raw_name).to_string();
+                let node = XmlNode {
+                    name,
+                    namespace,
+                    text: String::new(),
+                    children: Vec::new(),
+                };
+                if self_closing {
+                    append_xml_node(&mut stack, &mut root, node)?;
+                } else {
+                    stack.push((raw_name, node, namespaces));
+                }
+            }
+            XmlEvent::End(_) => {
+                let (_, node, _) = stack
+                    .pop()
+                    .ok_or_else(|| "RESPONSE_XML_NESTING".to_string())?;
+                append_xml_node(&mut stack, &mut root, node)?;
+            }
+            XmlEvent::Text(value) => {
+                let Some((_, node, _)) = stack.last_mut() else {
+                    if value.trim().is_empty() {
+                        continue;
+                    }
+                    return Err("RESPONSE_XML_TEXT_ROOT".to_string());
+                };
+                if node.text.len().saturating_add(value.len()) > MAX_TEXT_BYTES
+                    && (!node.text.trim().is_empty() || !value.trim().is_empty())
+                {
+                    return Err("RESPONSE_TEXT_LIMIT".to_string());
+                }
+                node.text.push_str(&value);
+            }
+        }
+    }
+    if !stack.is_empty() {
+        return Err("RESPONSE_XML_UNCLOSED".to_string());
+    }
+    context.cancel.check()?;
+    if Instant::now() >= context.deadline {
+        return Err("DEADLINE_EXCEEDED: XML разбор превысил общий срок".to_string());
+    }
+    root.ok_or_else(|| "RESPONSE_XML_EMPTY".to_string())
+}
+
 fn xml_decode(text: &str, attribute: bool) -> Result<String, String> {
     let mut result = String::with_capacity(text.len());
     let mut rest = text;
@@ -1141,6 +1446,7 @@ fn parse_xml(
         return Err("RESPONSE_XML_SCHEMA".to_string());
     }
     let mut offers_seen = false;
+    let mut links_seen = false;
     let mut root_closed = false;
     while let Some(event) = reader.next()? {
         context.cancel.check()?;
@@ -1162,6 +1468,48 @@ fn parse_xml(
                     Json::String(value) if value == "false" => false,
                     _ => return Err("RESPONSE_FIELD_TYPE: incomplete".to_string()),
                 };
+            }
+            XmlEvent::Start(name, attributes, false)
+                if name == "analog_links"
+                    && attributes.is_empty()
+                    && !offers_seen
+                    && !links_seen =>
+            {
+                links_seen = true;
+                loop {
+                    match reader.next()? {
+                        Some(XmlEvent::Text(value)) if value.trim().is_empty() => {}
+                        Some(XmlEvent::End(end)) if end == "analog_links" => break,
+                        Some(XmlEvent::Start(name, attributes, empty))
+                            if name == "analog_link" && attributes.is_empty() =>
+                        {
+                            let mut fields = Vec::new();
+                            if !empty {
+                                loop {
+                                    match reader.next()? {
+                                        Some(XmlEvent::Text(value)) if value.trim().is_empty() => {}
+                                        Some(XmlEvent::End(end)) if end == "analog_link" => break,
+                                        Some(XmlEvent::Start(name, attributes, empty))
+                                            if attributes.is_empty() =>
+                                        {
+                                            let field = xml_field(&mut reader, name, empty)?;
+                                            if fields.iter().any(|(key, _)| key == &field.0) {
+                                                return Err("RESPONSE_DUPLICATE_FIELD".to_string());
+                                            }
+                                            fields.push(field);
+                                        }
+                                        _ => return Err("RESPONSE_LINK_SCHEMA".to_string()),
+                                    }
+                                }
+                            }
+                            output
+                                .summary
+                                .analog_links
+                                .push(analog_link(fields, context)?);
+                        }
+                        _ => return Err("RESPONSE_LINK_SCHEMA".to_string()),
+                    }
+                }
             }
             XmlEvent::Start(name, attributes, false)
                 if name == "offers" && attributes.is_empty() && !offers_seen =>

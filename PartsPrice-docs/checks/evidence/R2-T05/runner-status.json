@@ -1,0 +1,134 @@
+{
+  "status": "AUTO_PASS",
+  "phases": {
+    "pe": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 2962.089,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\verify-release.ps1",
+        "-ArtifactName",
+        "r2-t05",
+        "-VerifyExisting"
+      ]
+    },
+    "r2-selftest": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 8005.912,
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t05\\PartsPrice.exe",
+        "--r2-t01-t04",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T05\\selftest"
+      ]
+    },
+    "r2-deadline": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 458.697,
+      "command": [
+        "C:\\PartsPrice\\artifacts\\r2-t05\\PartsPrice.exe",
+        "--r2-t02-deadline"
+      ]
+    },
+    "network": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 58724.971,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\verify-network.ps1",
+        "-ArtifactName",
+        "r2-t05",
+        "-IncludeR2"
+      ]
+    },
+    "commercial": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 63812.863,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\scripts\\verify-r1-commercial.py",
+        "--exe",
+        "C:\\PartsPrice\\artifacts\\r2-t05\\PartsPrice.exe",
+        "--reference",
+        "C:\\PartsPrice\\PartsPrice-docs\\sklad.db",
+        "--v1-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v1-final\\v1-upgrade\\backups\\pre-migration-v1-1797195532780-8928-1.db",
+        "--v2-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\backups\\pre-migration-v2-1797195534382-4648-1.db",
+        "--v3-database",
+        "C:\\PartsPrice\\artifacts\\r1-t03\\migration-v2-final\\v2-upgrade\\partsprice.db",
+        "--previous-exe",
+        "C:\\PartsPrice\\artifacts\\r1-t04-t07\\PartsPrice.exe",
+        "--pdf-tools",
+        "C:\\PartsPrice\\artifacts\\pdf-tools",
+        "--include-ops",
+        "--output",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T05\\commercial"
+      ]
+    },
+    "ui-smoke": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 4407.763,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\scripts\\verify-ui-smoke.py",
+        "--exe",
+        "C:\\PartsPrice\\artifacts\\r2-t05\\PartsPrice.exe",
+        "--fixture",
+        "R2-T01=",
+        "--fixture",
+        "R2-T02=",
+        "--fixture",
+        "R2-T03=",
+        "--fixture",
+        "R2-T04=",
+        "--fixture",
+        "R2-T05=",
+        "--output",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T05\\ui-smoke"
+      ]
+    },
+    "quality": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 7149.702,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\PartsPrice\\scripts\\check-quality.ps1"
+      ]
+    },
+    "docs": {
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_ms": 738.6,
+      "command": [
+        "C:\\Users\\Лиза Блинова\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "C:\\PartsPrice\\PartsPrice-docs\\checks\\check_docs.py"
+      ]
+    }
+  },
+  "private_bytes": {
+    "r2-selftest": {
+      "peak_sampled": 22495232,
+      "limit": 100663296,
+      "scope": "AUTO malformed/parser contour, not full NFR benchmark"
+    }
+  }
+}

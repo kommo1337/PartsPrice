@@ -1,0 +1,37 @@
+{
+  "status": "PREPARED",
+  "user_ui": "NOT_RUN",
+  "executable": {
+    "path": "C:\\PartsPrice\\artifacts\\r2-t06-autorus\\PartsPrice.exe",
+    "size_bytes": 2427904,
+    "sha256": "61D0A167591918A29BFC0637559C0EE73FE5E72E3C042F86F3F9AC4B81B0EFD4"
+  },
+  "auto_evidence": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\final-auto\\r2-acceptance-report.json",
+  "fixture": {
+    "database": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\user-ui\\fixture\\partsprice.db",
+    "sha256": "4727350F51AA3B6B07CC058BE9DC78B3347422955BB8CD8B782330D80FB497BC",
+    "schema": 5,
+    "quick_check": "ok",
+    "foreign_key_violations": 0,
+    "drafts": 0,
+    "enabled_capabilities": 0,
+    "passport_version": "0.3-read-only-verified",
+    "credentials_profile": "AUTORUS_KEY",
+    "secret_format": "DPAPI ciphertext only",
+    "plaintext_copied": false,
+    "working_draft_copied": false
+  },
+  "launch": [
+    "C:\\PartsPrice\\artifacts\\r2-t06-autorus\\PartsPrice.exe",
+    "--r1-ui-smoke",
+    "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-AUTORUS\\user-ui\\fixture"
+  ],
+  "expected_real_calls": {
+    "connection_check_profile": 1,
+    "first_search_brands": 1,
+    "first_search_selected_LUK_offers": 1,
+    "second_search_brands_before_cancel": 1,
+    "INA_offers": 0,
+    "order_calls": 0
+  }
+}

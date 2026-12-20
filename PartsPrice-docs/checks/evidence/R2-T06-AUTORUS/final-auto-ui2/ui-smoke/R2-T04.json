@@ -1,0 +1,32 @@
+{
+  "task": "R2-T04",
+  "scope": "window_create_close_smoke_only",
+  "source": null,
+  "window": {
+    "title": "PartsPrice — локальные предложения",
+    "input_present": true,
+    "status_present": true,
+    "status": "Готово. Выберите sklad.db; сеть не используется.",
+    "native_list_count": 1,
+    "list_row_count": 0,
+    "visible_child_controls": 17,
+    "other_visible_windows": [],
+    "dpi": 96,
+    "monitor_count": 1,
+    "primary_display": [
+      1920,
+      1080
+    ]
+  },
+  "exit_code": 0,
+  "database_after": {
+    "exists": true,
+    "schema": 5,
+    "quick_check": "ok",
+    "foreign_key_check": [],
+    "drafts": 0,
+    "sha256": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B"
+  },
+  "process_exited": true,
+  "status": "PASS"
+}

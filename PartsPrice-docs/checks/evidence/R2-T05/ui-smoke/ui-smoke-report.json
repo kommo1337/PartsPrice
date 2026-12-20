@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "scope": "noninteractive window create/inspect/close only; no USER_UI scenario, HID, visual/DPI acceptance or benchmark",
+  "exe": "C:\\PartsPrice\\artifacts\\r2-t05\\PartsPrice.exe",
+  "exe_sha256": "D5B56FD05E1020C540168FA7B31219C9509C77B867241A38762CFA61AD6E7921",
+  "os": "Windows-10-10.0.19044-SP0",
+  "windows_version": [
+    10,
+    0,
+    19044,
+    2,
+    ""
+  ],
+  "user_ui": "NOT_RUN",
+  "benchmark": "NOT_RUN",
+  "results": [
+    {
+      "task": "R2-T01",
+      "scope": "window_create_close_smoke_only",
+      "source": null,
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Проверка изменений и backup выполняются после открытия окна в фоне…",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    },
+    {
+      "task": "R2-T02",
+      "scope": "window_create_close_smoke_only",
+      "source": null,
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Проверка изменений и backup выполняются после открытия окна в фоне…",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    },
+    {
+      "task": "R2-T03",
+      "scope": "window_create_close_smoke_only",
+      "source": null,
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Готово. Выберите sklad.db; сеть не используется.",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    },
+    {
+      "task": "R2-T04",
+      "scope": "window_create_close_smoke_only",
+      "source": null,
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Проверка изменений и backup выполняются после открытия окна в фоне…",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    },
+    {
+      "task": "R2-T05",
+      "scope": "window_create_close_smoke_only",
+      "source": null,
+      "window": {
+        "title": "PartsPrice — локальные предложения",
+        "input_present": true,
+        "status_present": true,
+        "status": "Готово. Выберите sklad.db; сеть не используется.",
+        "native_list_count": 1,
+        "list_row_count": 0,
+        "visible_child_controls": 17,
+        "other_visible_windows": [],
+        "dpi": 96,
+        "monitor_count": 1,
+        "primary_display": [
+          1920,
+          1080
+        ]
+      },
+      "exit_code": 0,
+      "database_after": {
+        "exists": true,
+        "schema": 5,
+        "quick_check": "ok",
+        "foreign_key_check": [],
+        "drafts": 0,
+        "sha256": "1826B4FB392425DA2A0063F7E423E0507A477E3B7C1219D8992DBAD0781A5E1B"
+      },
+      "process_exited": true,
+      "status": "PASS"
+    }
+  ]
+}

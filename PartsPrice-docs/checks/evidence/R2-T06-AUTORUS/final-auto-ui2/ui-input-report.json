@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "expected_text": "620316600;1",
+  "scenario": "recent one-character invalid request; EM_GETLIMITTEXT and full editor write/read regression",
+  "initial": {
+    "process_id": 13208,
+    "window": 2098718,
+    "editor": 4654328,
+    "limit": 52000,
+    "text_length": 0
+  },
+  "after_recent_text": "",
+  "after_recent": {
+    "process_id": 13208,
+    "window": 2098718,
+    "editor": 4654328,
+    "limit": 52000,
+    "text_length": 0
+  },
+  "set_text_result": true,
+  "set_text_error": 0,
+  "actual_text": "620316600;1",
+  "final": {
+    "process_id": 13208,
+    "window": 2098718,
+    "editor": 4654328,
+    "limit": 52000,
+    "text_length": 11
+  },
+  "exit_code": 0
+}

@@ -690,8 +690,8 @@ fn retry_delay(value: &str) -> Result<Duration, TransportError> {
         .unwrap_or(Duration::ZERO))
 }
 
-fn retryable_status(status: u32) -> bool {
-    matches!(status, 429 | 502 | 503 | 504)
+fn retryable_status(status: u32, temporary_5xx: bool) -> bool {
+    status == 429 || (temporary_5xx && matches!(status, 502..=504))
 }
 
 fn read_body(
@@ -806,6 +806,8 @@ pub struct HttpRequest {
     deadline_ms: u64,
     test_headers: bool,
     expected_content_type: Option<String>,
+    retry_temporary_5xx: bool,
+    allow_not_found: bool,
 }
 
 impl HttpRequest {
@@ -837,26 +839,39 @@ impl HttpRequest {
             deadline_ms,
             test_headers: false,
             expected_content_type: None,
+            retry_temporary_5xx: true,
+            allow_not_found: false,
         }
     }
 
-    pub fn header(mut self, name: &str, value: Vec<u8>) -> Result<Self, TransportError> {
+    pub fn header(self, name: &str, value: Vec<u8>) -> Result<Self, TransportError> {
+        let value = crate::security::SecretBuffer::new(value)
+            .map_err(|error| TransportError::new("HEADER_REJECTED", error.message))?;
+        self.secret_header(name, value)
+    }
+
+    pub fn secret_header(
+        mut self,
+        name: &str,
+        value: crate::security::SecretBuffer,
+    ) -> Result<Self, TransportError> {
         if name.is_empty()
             || name.len() > 128
             || !name
                 .bytes()
                 .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
-            || value.is_empty()
-            || value.len() > MAX_HEADER as usize
-            || value.iter().any(|byte| matches!(byte, b'\r' | b'\n' | 0))
+            || value.as_bytes().is_empty()
+            || value.as_bytes().len() > MAX_HEADER as usize
+            || value
+                .as_bytes()
+                .iter()
+                .any(|byte| matches!(byte, b'\r' | b'\n' | 0))
         {
             return Err(TransportError::new(
                 "HEADER_REJECTED",
                 "A request header was rejected",
             ));
         }
-        let value = crate::security::SecretBuffer::new(value)
-            .map_err(|error| TransportError::new("HEADER_REJECTED", error.message))?;
         self.headers.push(HttpHeader {
             name: name.to_string(),
             value,
@@ -866,6 +881,16 @@ impl HttpRequest {
 
     pub fn expect_content_type(mut self, value: &str) -> Self {
         self.expected_content_type = Some(value.to_string());
+        self
+    }
+
+    pub fn retry_temporary_5xx(mut self, enabled: bool) -> Self {
+        self.retry_temporary_5xx = enabled;
+        self
+    }
+
+    pub fn allow_not_found(mut self) -> Self {
+        self.allow_not_found = true;
         self
     }
 }
@@ -1123,7 +1148,7 @@ pub fn execute(
                         url = next;
                         continue;
                     }
-                    if retryable_status(exchange.status) {
+                    if retryable_status(exchange.status, request.retry_temporary_5xx) {
                         if retries >= MAX_RETRIES {
                             return Err(TransportError::new(
                                 "RETRY_EXHAUSTED",
@@ -1161,6 +1186,9 @@ pub fn execute(
                             "ACCESS_DENIED",
                             "The source rejected access; this is not an empty result",
                         ));
+                    }
+                    if exchange.status == 404 && request.allow_not_found {
+                        return Ok(exchange);
                     }
                     if !(200..300).contains(&exchange.status) {
                         return Err(TransportError::new(
@@ -1299,6 +1327,21 @@ pub fn r2_diagnostic(url: &str, deadline_ms: u64, post: bool) -> (String, bool) 
             .to_json(Some(&error)),
             false,
         ),
+    }
+}
+
+pub fn r2_supplier_retry_diagnostic(url: &str, deadline_ms: u64) -> (String, bool) {
+    let request = HttpRequest::get(url, deadline_ms).retry_temporary_5xx(false);
+    match execute(request, &["localhost"], &Cancellation::new()) {
+        Ok(response) => (response.report.to_json(None), false),
+        Err(failure) => {
+            let valid = failure.error.code == "HTTP_STATUS"
+                && failure.report.status == Some(503)
+                && failure.report.requests == 1
+                && failure.report.retries == 0
+                && failure.report.redirects == 0;
+            (failure.report.to_json(Some(&failure.error)), valid)
+        }
     }
 }
 

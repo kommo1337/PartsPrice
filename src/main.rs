@@ -2,6 +2,8 @@
 
 mod accessibility;
 mod analogs;
+mod autorus;
+mod autorus_selftest;
 mod bench;
 mod client;
 mod coordinator;
@@ -18,9 +20,12 @@ mod ops_selftest;
 mod pdf;
 mod pricing;
 mod proposals;
+mod r2_analogs_selftest;
 mod r2_selftest;
 mod recovery;
 mod response;
+mod rossko;
+mod rossko_selftest;
 mod security;
 mod selftest;
 mod sha256;
@@ -118,6 +123,67 @@ fn run() -> Result<u8, String> {
     }
     if arguments
         .get(1)
+        .is_some_and(|value| value == "--r2-t06-rossko")
+    {
+        if arguments.len() != 4 {
+            return Err(
+                "Usage: PartsPrice.exe --r2-t06-rossko <absolute-test-directory> <number>"
+                    .to_string(),
+            );
+        }
+        let directory = db::DataDirectory::create(std::path::Path::new(&arguments[2]))
+            .map_err(|error| error.to_string())?;
+        let storage = db::Storage::open(directory).map_err(|error| error.to_string())?;
+        let number = arguments[3]
+            .to_str()
+            .ok_or_else(|| "Number must be Unicode".to_string())?;
+        println!(
+            "{}",
+            rossko::verify_read_only(storage, number).map_err(|error| error.to_string())?
+        );
+        return Ok(0);
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t06-autorus")
+    {
+        if arguments.len() != 5 {
+            return Err(
+                "Usage: PartsPrice.exe --r2-t06-autorus <absolute-test-directory> <brand> <number>"
+                    .to_string(),
+            );
+        }
+        let directory = db::DataDirectory::create(std::path::Path::new(&arguments[2]))
+            .map_err(|error| error.to_string())?;
+        let storage = db::Storage::open(directory).map_err(|error| error.to_string())?;
+        let brand = arguments[3]
+            .to_str()
+            .ok_or_else(|| "Brand must be Unicode".to_string())?;
+        let number = arguments[4]
+            .to_str()
+            .ok_or_else(|| "Number must be Unicode".to_string())?;
+        println!(
+            "{}",
+            autorus::verify_read_only(storage, brand, number).map_err(|error| error.to_string())?
+        );
+        return Ok(0);
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t06-retry")
+    {
+        if arguments.len() != 3 {
+            return Err("Usage: PartsPrice.exe --r2-t06-retry <https-loopback-url>".to_string());
+        }
+        let url = arguments[2]
+            .to_str()
+            .ok_or_else(|| "The URL must be Unicode".to_string())?;
+        let (report, success) = http::r2_supplier_retry_diagnostic(url, 5000);
+        println!("{report}");
+        return Ok(if success { 0 } else { 2 });
+    }
+    if arguments
+        .get(1)
         .is_some_and(|value| value == "--r2-t02-cancel")
     {
         if !(3..=4).contains(&arguments.len()) {
@@ -144,6 +210,47 @@ fn run() -> Result<u8, String> {
         let (report, cancelled) = http::r2_cancel_diagnostic(url, delay_ms);
         println!("{report}");
         return Ok(if cancelled { 2 } else { 1 });
+    }
+    if arguments
+        .get(1)
+        .is_some_and(|value| value == "--r2-t05-ui-prepare")
+    {
+        if arguments.len() != 3 {
+            return Err(
+                "Usage: PartsPrice.exe --r2-t05-ui-prepare <absolute-test-directory>".to_string(),
+            );
+        }
+        let directory = db::DataDirectory::create(std::path::Path::new(&arguments[2]))
+            .map_err(|error| error.to_string())?;
+        let storage = db::Storage::open(directory).map_err(|error| error.to_string())?;
+        r2_analogs_selftest::prepare_ui(&storage).map_err(|error| error.to_string())?;
+        println!("{{\"status\":\"PASS\",\"fixture\":\"R2-T05\",\"external_supplier_calls\":0}}");
+        return Ok(0);
+    }
+    if arguments.get(1).is_some_and(|value| value == "--r2-t05-ui") {
+        if arguments.len() != 3 {
+            return Err("Usage: PartsPrice.exe --r2-t05-ui <absolute-test-directory>".to_string());
+        }
+        let directory = db::DataDirectory::create(std::path::Path::new(&arguments[2]))
+            .map_err(|error| error.to_string())?;
+        let storage = db::Storage::open(directory).map_err(|error| error.to_string())?;
+        r2_analogs_selftest::prepare_ui(&storage).map_err(|error| error.to_string())?;
+        ui::run_with_sources(storage, vec![r2_analogs_selftest::ui_source()])
+            .map_err(|error| error.to_string())?;
+        return Ok(0);
+    }
+    if arguments.get(1).is_some_and(|value| value == "--r2-t05") {
+        if arguments.len() != 3 {
+            return Err("Usage: PartsPrice.exe --r2-t05 <absolute-test-directory>".to_string());
+        }
+        let directory = db::DataDirectory::create(std::path::Path::new(&arguments[2]))
+            .map_err(|error| error.to_string())?;
+        let storage = db::Storage::open(directory).map_err(|error| error.to_string())?;
+        println!(
+            "{}",
+            r2_analogs_selftest::run(&storage).map_err(|error| error.to_string())?
+        );
+        return Ok(0);
     }
     if arguments
         .get(1)

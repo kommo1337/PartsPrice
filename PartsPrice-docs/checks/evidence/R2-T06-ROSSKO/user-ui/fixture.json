@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED",
+  "user_ui": "NOT_RUN",
+  "executable": {
+    "path": "C:\\PartsPrice\\artifacts\\r2-t06-suppliers-v2\\PartsPrice.exe",
+    "size_bytes": 2499072,
+    "sha256": "B420E8706EF56D517661EC683014E05C04B3647D3FA2D96E95BB37D29562C7C4"
+  },
+  "auto_evidence": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06\\final-auto-v2\\r2-acceptance-report.json",
+  "fixture": {
+    "database": "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-ROSSKO\\user-ui\\fixture\\partsprice.db",
+    "sha256": "D0C27827021A99F1A70F10E403EBA7316F11DEF52D4FFF96192EE75FB65C9A5B",
+    "initial_state": "Отключён",
+    "schema": 5,
+    "quick_check": "ok",
+    "foreign_key_violations": 0,
+    "drafts": 0,
+    "enabled_capabilities": 0,
+    "profiles": ["ROSSKO_KEY1", "ROSSKO_KEY2"],
+    "secret_format": "DPAPI ciphertext only",
+    "plaintext_copied": false,
+    "working_draft_copied": false
+  },
+  "launch": [
+    "C:\\PartsPrice\\artifacts\\r2-t06-suppliers-v2\\PartsPrice.exe",
+    "--r1-ui-smoke",
+    "C:\\PartsPrice\\PartsPrice-docs\\checks\\evidence\\R2-T06-ROSSKO\\user-ui\\fixture"
+  ],
+  "expected_real_calls": {
+    "checkout": 1,
+    "number_only_search": 1,
+    "analog_second_phase": 0,
+    "order_calls": 0
+  }
+}

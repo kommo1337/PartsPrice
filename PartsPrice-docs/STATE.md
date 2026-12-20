@@ -3,7 +3,7 @@
 **Комплект документации:** ACCEPTED  
 **Базовая версия:** `docs-baseline-1.0` + принятые дополнения `stock-sqlite-1.0`, `development-flow-1.0` и `pe-budget-3mib-1.0`  
 **Репозиторий исходного кода:** создан в корне `PartsPrice`; toolchain и `Cargo.lock` закреплены  
-**Последнее обновление:** паспорт Rossko обновлён до `0.2-documentation`: проверены официальный API 2.1 и пять публичных HTTPS/WSDL, зафиксированы заявления пользователя о доступе, RUB/PER_UNIT и включённом тестовом режиме. Авторизованный read-only AT-72 не выполнялся; профиль UNVERIFIED, все capability false. R2-T01…R2-T04 реализованы; единый `AUTO_PASS` подтверждён на PE `44397F73…18C3`. USER_UI и финальный benchmark — NOT_RUN, все четыре задачи — `IMPLEMENTED`
+**Последнее обновление:** R2-T06 — IMPLEMENTED для «АвтоРуси» и Rossko. Production-адаптеры, DPAPI, checkout/brand selection, exact search и прямые связи реализованы. На общем PE `B420E870…62C7C4` полный AUTO_PASS, включая `ui-input`, семь UI-smoke и регрессии; AT-72 обоих поставщиков PASS: Rossko 160 предложений/56 связей за 2 запроса, АвтоРусь 16 предложений за 3 запроса. Disabled-flow исправлен: проверка соединения сохраняет «Отключён» до отдельного включения. USER_UI обоих поставщиков NOT_RUN; выданы два чек-листа и изолированные fixtures. Финальный benchmark и ACCEPTED NOT_RUN
 
 ## Этапы документации
 
@@ -48,7 +48,8 @@
 | R2-T02 | IMPLEMENTED | Monotonic deadline всех стадий, read-only retry/Retry-After, фактические попытки и отмена WinHTTP проверены loopback; AUTO PASS; отдельный USER_UI не назначен; протокол `checks/AT-R2-T02.md` |
 | R2-T03 | IMPLEMENTED | Потоковые JSON/XML, schema/money/limits/dedup/redaction реализованы; malformed/5 000 строк/DPAPI и sampled private bytes 21 864 448 PASS; полные NFR-серии NOT_RUN; протокол `checks/AT-R2-T03.md` |
 | R2-T04 | IMPLEMENTED | Три источника/30 false capability, настройки timeout, DPAPI/reentry, запрет enable без VERIFIED и ручной HTTPS fallback реализованы; AUTO/UI-smoke PASS; USER_UI/другой пользователь NOT_RUN; протокол `checks/AT-R2-T04.md` |
-| R2-T06 | BLOCKED | Для Rossko проверены официальный API 2.1/HTTPS/WSDL и зафиксирован заявленный доступ; нужны R2-T05, авторизованный read-only AT-72 и `VERIFIED` профиль. «АвтоРусь» и Armtek сохраняют прежние препятствия |
+| R2-T05 | IMPLEMENTED | Сетевые направленные связи, вторая фаза, fan-out 32/200, exact-raw/type/mode/profile дедупликация, provenance/conflicts и общий deadline/cancel реализованы; AUTO/UI-smoke PASS на PE `D5B56FD0…7921`; USER_UI NOT_RUN; AT-72 NOT_APPLICABLE; протокол `checks/AT-R2-T05.md` |
+| R2-T06 | IMPLEMENTED | «АвтоРусь» и Rossko production-адаптеры реализованы; общий AUTO_PASS на PE `B420E870…62C7C4`, включая ui-input и 7 UI-smoke. Rossko AT-72: 160 строк/56 связей, 2 запроса; АвтоРусь: 16 строк, 3 запроса. Disabled-flow и лимит поля 52 000 исправлены. USER_UI обоих NOT_RUN; протоколы `checks/AT-R2-T06-AUTORUS.md`, `checks/AT-R2-T06-ROSSKO.md` |
 | Задачи релизов 0–3 вне списка выше | NOT_STARTED | Для начала нужна отдельная команда пользователя |
 | Все задачи R4 | NOT_STARTED | Только backlog; нужны отдельное решение и проверка ограничений |
 
@@ -58,18 +59,21 @@
 
 ## Итоговый PE текущего этапа
 
-`artifacts/r2-t01-t04/PartsPrice.exe`:
+`artifacts/r2-t06-suppliers-v2/PartsPrice.exe`:
 
-- размер **2 252 288 байта** при пределе **3 145 728**, свободно **893 440 байт**;
-- SHA-256 `44397F73C0071D59F1800EFEAC24F31BA39A2FEF0BF207BB956E27FC50F018C3`;
-- две release-сборки с `cargo clean --release` между ними совпали; файл побайтно совпадает с `target/x86_64-pc-windows-msvc/release/PartsPrice.exe`;
-- AT-67, static CRT, embedded XPRESS-Huffman notices/Noto subset/manifest/resources и runtime notices SHA — PASS;
+- размер **2 499 072 байта** при пределе **3 145 728**, свободно **646 656 байт**;
+- SHA-256 `B420E8706EF56D517661EC683014E05C04B3647D3FA2D96E95BB37D29562C7C4`;
+- две release-сборки с `cargo clean --release` между ними совпали; AT-67, static CRT, imports, resources и runtime notices/smoke — PASS;
 - imports: `ADVAPI32.dll`, `api-ms-win-core-synch-l1-2-0.dll`, `bcrypt.dll`, `bcryptprimitives.dll`, `Cabinet.dll`, `COMCTL32.dll`, `COMDLG32.dll`, `CRYPT32.dll`, `GDI32.dll`, `KERNEL32.dll`, `ntdll.dll`, `ole32.dll`, `SHELL32.dll`, `USER32.dll`, `WINHTTP.dll`;
-- unexpected/dynamic CRT imports отсутствуют; полезная нагрузка ресурсов — 86 147 байт.
+- unexpected/dynamic CRT imports отсутствуют.
 
-`cargo fmt --check` и Clippy `-D warnings` PASS. Единый runner выполнил PE, R2 selftest/deadline, loopback HTTPS, commercial/OPS регрессии R1, четыре UI-smoke, quality и docs. Координатор ограничен четырьмя worker и одним запросом на источник; 5 000 постепенных строк сохраняют primary; поздние callback отбрасываются. Read-only retry ограничен тремя фактическими попытками, Retry-After и отмена ограничены monotonic deadline. JSON/XML limits, lexical money, dedup/conflict и redaction проверены. Схема 5 содержит 26 таблиц; v1/v2/v3/v4→v5 PASS. Offline MVP/OPS и настройки UNVERIFIED источников имеют `network_calls=0`. `sklad.db` SHA-256 `DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5` не изменился. Четыре create-close smoke завершились кодом 0 с quick_check/FK и `drafts=0`. Evidence: `checks/evidence/R2-T01-T04/r2-acceptance-report.json`, `network-report.json`, `commercial/r1-commercial-report.json`, `ui-smoke/ui-smoke-report.json`, `pe-report.json`.
+`cargo fmt --check` и Clippy `-D warnings` PASS. Единый runner выполнил PE, R2 selftest/deadline, Autorus brands/selection/offers, Rossko checkout/search/direct crosses, native `ui-input` recent/limit и direct analog regressions, loopback HTTPS, commercial/OPS и миграции, семь UI-smoke, quality и docs. Production AT-72 АвтоРуси: `profile/me → brands → LUK → offers`, 3 запроса/16 строк. Rossko: `GetCheckoutDetails → GetSearch FB3119`, 2 запроса, 7 исходных + 153 аналоговых предложения и 56 направленных связей. Retry/redirect=0. `SEARCH_EXACT` подтверждена у обоих; Rossko дополнительно `DIRECT_ANALOGS=true`, вторая фаза и order false.
 
-Sampled private bytes: R2 parser/selftest **21 864 448**, loopback HTTPS **5 902 336** байт; предел 96 МиБ соблюдён в AUTO-контуре. Это не полный NFR benchmark и не сценарный USER_UI. Во время серии наблюдались прерывистые `0xc0000005` с модулем `unknown` у PartsPrice и `rustc`/build tools; причина не установлена. Итоговый AUTO_PASS подтверждён повторными проверками финального PE, но не устраняет это наблюдение. Задачи R1-T04…R1-T14 и R2-T01…R2-T04 остаются `IMPLEMENTED` до назначенных пользовательских USER_UI; ACCEPTED отдельно не присваивалось.
+Для обоих адаптеров 503 не повторяется; 429 и временные сетевые ошибки ограничены общей retry-нормой. Disabled-flow исправлен: явная проверка соединения разрешена для disabled-источника и сохраняет «Отключён» до отдельного включения. Поле номера сохраняет лимит 52 000 после короткого программного текста. Общий coordinator сохраняет четыре worker/один запрос на источник, fan-out 32/200, exact raw/type/mode/profile дедупликацию и общий deadline/cancel.
+
+Схема 5 содержит 26 таблиц; v1/v2/v3/v4→v5 PASS. Offline MVP/OPS/selftest имеют `network_calls=0`; реальные AT-72 выполнены только по явным разрешениям на одноразовых БД. `sklad.db` SHA-256 `DAE343B010AAF9312ABE20EF4F3CBFFE97C1AA38999584278FCE6E48878CC9F5` не изменился. Семь create-close smoke завершились кодом 0 с quick_check/FK и `drafts=0`. Docs: 324 requirements, 75 AT, 42 задачи, 350/350 пунктов. Evidence: `checks/evidence/R2-T06/final-auto-v2/r2-acceptance-report.json`, `network-report.json`, `commercial/r1-commercial-report.json`, `ui-smoke/ui-smoke-report.json`, `pe-report.json`, `autorus-real.json`, `rossko-real.json`.
+
+Sampled private bytes: R2 parser/selftest **22 487 040**, loopback HTTPS **21 684 224** байт; предел 96 МиБ соблюдён в AUTO-контуре. Это не полный NFR benchmark и не сценарный USER_UI. Во время разработки повторялись известные прерывистые `0xc0000005` и `R2_STAGE_DEADLINE`; окончательный полный runner завершился AUTO_PASS на неизменном PE. R2-T06 остаётся `IMPLEMENTED` до пользовательских USER_UI для обоих поставщиков; ACCEPTED отдельно не присваивалось. Прежние задачи R1-T04…R1-T14 и R2-T01…R2-T05 остаются IMPLEMENTED до назначенных USER_UI.
 
 ## Повторный автоматический контур R1-T04…R1-T12
 
@@ -87,10 +91,11 @@ Sampled private bytes: R2 parser/selftest **21 864 448**, loopback HTTPS **5 902
 | `contracts/sqlite-schema.md` | VERIFIED | Логическая схема и ограничения; физическая собственная схема обновлена до 5: durable recovery payload, proposal events, backup revision, keyset/history indexes и ограниченные SEC-013/history-delete триггеры; v1/v2/v3/v4→v5 и pre-migration backup проверены |
 | `contracts/proposal-states.md` | VERIFIED | State machine принята ТЗ |
 | `contracts/order-states.md` | VERIFIED | Оси и durable/UNKNOWN алгоритм приняты ТЗ |
-| `contracts/supplier-capabilities.md` | UNVERIFIED | Модель принята, внешние возможности не подтверждены; unknown=false |
-| Rossko | UNVERIFIED | `docs/suppliers/ROSSKO.md` обновлён до 0.2-documentation по официальному API 2.1 и пяти HTTPS/WSDL; доступ/RUB/PER_UNIT/тестовый режим заявлены пользователем, AT-72 NOT_RUN; все capability false |
-| «АвтоРусь», Armtek | UNVERIFIED | `docs/suppliers/AUTORUS.md`, `ARMTEK.md` содержат конкретные препятствия; все capability false |
+| `contracts/supplier-capabilities.md` | UNVERIFIED | Модель принята; unknown=false для неподтверждённых возможностей; Rossko и «АвтоРусь» имеют отдельные VERIFIED read-only объёмы, не распространяющиеся на другие capability/источники |
+| Rossko | VERIFIED | `docs/suppliers/ROSSKO.md` 0.3-read-only-verified: production-адаптер IMPLEMENTED; number-only AT-72 PASS, `SEARCH_EXACT=true`, `DIRECT_ANALOGS=true`, 160 предложений/56 связей; вторая фаза/order false; USER_UI NOT_RUN |
+| «АвтоРусь» | VERIFIED | `docs/suppliers/AUTORUS.md` 0.3-read-only-verified: REST-адаптер и UI-022 IMPLEMENTED; production AT-72 PASS на общем PE; `SEARCH_EXACT=true`, остальные capability false; USER_UI NOT_RUN |
+| Armtek | UNVERIFIED | `docs/suppliers/ARMTEK.md` содержит конкретные препятствия; все capability false |
 
 ## Следующее действие
 
-Для R2-T01 и R2-T04 пользователь выполняет по одному объединённому USER_UI-прогону по `checks/AT-R2-T01.md` и `checks/AT-R2-T04.md` на PE `44397F73…18C3`, используя выданные тестовые БД с зафиксированными SHA-256. Для R2-T02/R2-T03 назначен только AUTO-контур; связанные отображения ошибок и fallback входят в общие чек-листы соседних задач. Автоматические create-close smoke пользовательские результаты не заменяют. Прежние USER_UI R1-T04…R1-T14 остаются NOT_RUN и не считаются закрытыми новым AUTO. После полного AUTO+USER_UI PASS статусы обновляются до TESTED; ACCEPTED остаётся отдельным решением. Реальные адаптеры R2-T06 требуют VERIFIED паспорт/доступ и AT-72. Финальный benchmark R0-T07 и числовые серии AT-64…AT-66 выполняются в конце разработки на финальном release и физическом HDD-стенде; для PDF остаётся проверка на втором Windows-ПК без установленного шрифта.
+Для R2-T01 и R2-T04 пользователь выполняет по одному объединённому USER_UI-прогону по `checks/AT-R2-T01.md` и `checks/AT-R2-T04.md` на PE `44397F73…18C3`; для R2-T05 — один общий прогон по `checks/AT-R2-T05.md` на PE `D5B56FD0…7921` с выданной fixture и зафиксированными SHA-256. Для R2-T02/R2-T03 назначен только AUTO-контур; связанные отображения ошибок и fallback входят в общие чек-листы соседних задач. Автоматические create-close smoke пользовательские результаты не заменяют. Прежние USER_UI R1-T04…R1-T14 остаются NOT_RUN и не считаются закрытыми новым AUTO. После полного AUTO+USER_UI PASS статусы обновляются до TESTED; ACCEPTED остаётся отдельным решением. Для R2-T06/Rossko пользователь выполняет USER_UI по `checks/AT-R2-T06-ROSSKO.md` на PE `B420E870…62C7C4` из начального состояния «Отключён», fixture SHA-256 `D0C27827…C9A5B`. Для R2-T06/«АвтоРусь» пользователь выполняет один новый общий USER_UI по `checks/AT-R2-T06-AUTORUS.md` на PE `B420E870…62C7C4` с fixture SHA-256 `9BEEFE95…F68DB`; прежний UI-04 FAIL сохранён как регрессия, новый USER_UI NOT_RUN и задача IMPLEMENTED. Для Armtek требуются собственные VERIFIED паспорт и доступ. Финальный benchmark R0-T07 и числовые серии AT-64…AT-66 выполняются в конце разработки на финальном release и физическом HDD-стенде; для PDF остаётся проверка на втором Windows-ПК без установленного шрифта.
